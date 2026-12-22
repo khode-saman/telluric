@@ -7,7 +7,26 @@ Every day a workflow records the previous UTC day's earthquakes (USGS) and geoma
 ## Latest observation
 
 <!-- live:start -->
-No observation recorded yet.
+**2026-12-21** (UTC), day 20808
+
+<img src="docs/latest.svg" width="260" alt="Drawing generated from the latest day's measurements">
+
+| Metric | Value |
+|---|---|
+| Earthquakes M4.5+ | 11 |
+| Strongest magnitude | 5.50 |
+| Peak Kp | 2.33 |
+| Mean Kp | 1.79 |
+| Base transactions (thousands) | 12,023 |
+| Base block space used (%) | 10.65 |
+| Median Base fee (gwei) | 0.005000 |
+| Peak Base fee (gwei) | 0.006860 |
+
+Latest [base/base](https://github.com/base/base) release: [v1.7.0](https://github.com/base/base/releases/tag/v1.7.0)
+
+Merkle root: `0x4c04814bee5d6a4ee603357e90b693506123c4e7196b29b88154edd6cd19de8e`
+
+No forecast has been scored yet.
 <!-- live:end -->
 
 ## Contracts

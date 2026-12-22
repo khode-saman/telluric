@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-18",
+  "day": 20805,
+  "root": "0x25b02ccce183e5855e022a348fb2d503f70617b46b12e97cbc92c72e25753e51",
+  "metrics": {
+    "QUAKE_COUNT": 22,
+    "QUAKE_MAX_MAG": 710,
+    "KP_MAX": 167,
+    "KP_MEAN": 83,
+    "BASE_TX": 12689,
+    "BASE_LOAD": 1133,
+    "BASE_FEE": 5000,
+    "BASE_FEE_PEAK": 14442
+  },
+  "proofs": {
+    "BASE_FEE": [
+      "0x2e2afe63ab3cad77262c8fb891c04354556672c6c2af92b84dbe24fe9897e9d4",
+      "0x0df5f6122fc775bfe6717b43cae023d6f7509c30ec6f72a233ec2f3e40542481",
+      "0x61a70eae2e6cd8277647a6375796d2c127f2179e6f9210ba7a1e7dbfe947cb6d"
+    ],
+    "BASE_FEE_PEAK": [
+      "0xfee6d7af92b9165db2ac2d7d55cc7e941a637edc5ebeede1f85411329723e531",
+      "0x0df5f6122fc775bfe6717b43cae023d6f7509c30ec6f72a233ec2f3e40542481",
+      "0x61a70eae2e6cd8277647a6375796d2c127f2179e6f9210ba7a1e7dbfe947cb6d"
+    ],
+    "BASE_LOAD": [
+      "0x6f72cec9cda22d037346d29ec793dfc4c60dfc427e953f147fbcfa81def4b091",
+      "0x9436628453655e3745c7314a5058f682acaf781410b2caa0d2665ad1ed2d8044",
+      "0x61a70eae2e6cd8277647a6375796d2c127f2179e6f9210ba7a1e7dbfe947cb6d"
+    ],
+    "BASE_TX": [
+      "0x9668a2ec7fa5a3d392ae8ff18d327858a6fee0d90c4b162f28295507f9b63b08",
+      "0x9436628453655e3745c7314a5058f682acaf781410b2caa0d2665ad1ed2d8044",
+      "0x61a70eae2e6cd8277647a6375796d2c127f2179e6f9210ba7a1e7dbfe947cb6d"
+    ],
+    "KP_MAX": [
+      "0x23c86c2166539d8c52f27bc4b1bdb7b189c131d33c5abc13792aced9f65651c2",
+      "0x622d72323d53d7e0a8f16ca90b050497fa5a35612262f9bd456df45663a658cc",
+      "0xa8d2d680b1e3e90cf7a443cf49915c7fcd6c5494323eaac4e2498802d78df86a"
+    ],
+    "KP_MEAN": [
+      "0x82d6a880573a81a75a0d967c8c2cd6174e8f1ebf7e6f621159f42598ae0ceb8c",
+      "0x622d72323d53d7e0a8f16ca90b050497fa5a35612262f9bd456df45663a658cc",
+      "0xa8d2d680b1e3e90cf7a443cf49915c7fcd6c5494323eaac4e2498802d78df86a"
+    ],
+    "QUAKE_COUNT": [
+      "0xca3ab5b37f0a11bc289bcb4e5156dafe8639d689268dae1e53096672354335ab",
+      "0x7401910738138370f8bd5297866d8036cc645c06cd4ad57a33c9c43842515e21",
+      "0xa8d2d680b1e3e90cf7a443cf49915c7fcd6c5494323eaac4e2498802d78df86a"
+    ],
+    "QUAKE_MAX_MAG": [
+      "0x57dd0942d887b5628ab0e486978671d96fbcc42ec902ff9d96a411d6f969c2d4",
+      "0x7401910738138370f8bd5297866d8036cc645c06cd4ad57a33c9c43842515e21",
+      "0xa8d2d680b1e3e90cf7a443cf49915c7fcd6c5494323eaac4e2498802d78df86a"
+    ]
+  },
+  "quakes": [
+    {
+      "id": "us7000u6xp",
+      "mag": 4.5,
+      "place": "277 km SSW of Ambon, Indonesia",
+      "time": 1797558056707,
+      "lat": -5.932,
+      "lon": 127.0568,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u6y7",
+      "mag": 5.2,
+      "place": "59 km ENE of Ossora, Russia",
+      "time": 1797563481365,
+      "lat": 59.425,
+      "lon": 164.0558,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u6ya",
+      "mag": 5.2,
+      "place": "52 km ENE of Ossora, Russia",
+      "time": 1797565523218,
+      "lat": 59.3649,
+      "lon": 163.9563,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u6ye",
+      "mag": 4.8,
+      "place": "98 km WNW of Kirakira, Solomon Islands",
+      "time": 1797567695403,
+      "lat": -10.2636,
+      "lon": 161.043,
+      "depth_km": 59.617
+    },
+    {
+      "id": "us7000u6yw",
+      "mag": 4.6,
+      "place": "south of the Fiji Islands",
+      "time": 1797576730377,
+      "lat": -24.3155,
+      "lon": -179.9781,
+      "depth_km": 523.549
+    },
+    {
+      "id": "us7000u6yx",
+      "mag": 5.9,
+      "place": "76 km SSW of Ende, Indonesia",
+      "time": 1797577608168,
+      "lat": -9.4871,
+      "lon": 121.3981,
+      "depth_km": 104.467
+    },
+    {
+      "id": "us7000u71l",
+      "mag": 4.9,
+      "place": "180 km S of Lata, Solomon Islands",
+      "time": 1797584278713,
+      "lat": -12.3537,
+      "lon": 165.7096,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u71r",
+      "mag": 4.8,
+      "place": "296 km S of Sigatoka, Fiji",
+      "time": 1797588803622,
+      "lat": -20.8146,
+      "lon": 177.2728,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u71v",
+      "mag": 4.5,
+      "place": "48 km SE of San Pedro de Atacama, Chile",
+      "time": 1797589762052,
+      "lat": -23.1834,
+      "lon": -67.831,
+      "depth_km": 119.581
+    },
+    {
+      "id": "us7000u727",
+      "mag": 7.1,
+      "place": "East of Hokkaido, Japan",
+      "time": 1797598485853,
+      "lat": 44.0264,
+      "lon": 147.6085,
+      "depth_km": 79.744
+    },
+    {
+      "id": "us7000u72g",
+      "mag": 4.9,
+      "place": "100 km SSE of Lorengau, Papua New Guinea",
+      "time": 1797600231558,
+      "lat": -2.7961,
+      "lon": 147.7652,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u72q",
+      "mag": 4.5,
+      "place": "11 km SW of Ha, Bhutan",
+      "time": 1797603633848,
+      "lat": 27.3048,
+      "lon": 89.2048,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u72r",
+      "mag": 4.5,
+      "place": "90 km WNW of San Antonio de los Cobres, Argentina",
+      "time": 1797603858411,
+      "lat": -23.8365,
+      "lon": -67.1044,
+      "depth_km": 179.254
+    },
+    {
+      "id": "us7000u74t",
+      "mag": 4.5,
+      "place": "123 km WSW of Gorontalo, Indonesia",
+      "time": 1797617002303,
+      "lat": 0.256,
+      "lon": 121.9855,
+      "depth_km": 193.271
+    },
+    {
+      "id": "us7000u75e",
+      "mag": 5.5,
+      "place": "central Mid-Atlantic Ridge",
+      "time": 1797622975695,
+      "lat": 0.7752,
+      "lon": -26.5406,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u75j",
+      "mag": 4.6,
+      "place": "117 km SSW of Labuan, Indonesia",
+      "time": 1797624122834,
+      "lat": -7.3562,
+      "lon": 105.42,
+      "depth_km": 18.312
+    },
+    {
+      "id": "us7000u76a",
+      "mag": 4.5,
+      "place": "123 km SW of Puerto Madero, Mexico",
+      "time": 1797631527314,
+      "lat": 13.9309,
+      "lon": -93.2239,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u76d",
+      "mag": 5,
+      "place": "57 km WSW of Puerto Madero, Mexico",
+      "time": 1797631883794,
+      "lat": 14.553,
+      "lon": -92.9272,
+      "depth_km": 86.06
+    },
+    {
+      "id": "us7000u76p",
+      "mag": 5.6,
+      "place": "244 km N of Saipan, Northern Mariana Islands",
+      "time": 1797632892078,
+      "lat": 17.4092,
+      "lon": 145.9585,
+      "depth_km": 112.588
+    },
+    {
+      "id": "us7000u76t",
+      "mag": 5.1,
+      "place": "100 km W of El Aguilar, Argentina",
+      "time": 1797633497823,
+      "lat": -23.1934,
+      "lon": -66.6654,
+      "depth_km": 202.816
+    },
+    {
+      "id": "us7000u775",
+      "mag": 5,
+      "place": "central Mid-Atlantic Ridge",
+      "time": 1797634813875,
+      "lat": 1.0695,
+      "lon": -26.4298,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u77a",
+      "mag": 4.9,
+      "place": "17 km WSW of Charikar, Afghanistan",
+      "time": 1797636092707,
+      "lat": 34.9484,
+      "lon": 69.0005,
+      "depth_km": 10
+    }
+  ],
+  "kp": [
+    0.33,
+    1.0,
+    1.67,
+    0.67,
+    0.33,
+    1.0,
+    1.0,
+    0.67
+  ],
+  "base": {
+    "first_block": 71808122,
+    "last_block": 72240121,
+    "sampled_blocks": 600
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-19",
+  "day": 20806,
+  "root": "0xd317b997f91a4202c944aa8d07335ad28947933a0284caa29341a257c70395de",
+  "metrics": {
+    "QUAKE_COUNT": 14,
+    "QUAKE_MAX_MAG": 580,
+    "KP_MAX": 267,
+    "KP_MEAN": 129,
+    "BASE_TX": 11667,
+    "BASE_LOAD": 1188,
+    "BASE_FEE": 5000,
+    "BASE_FEE_PEAK": 13146
+  },
+  "proofs": {
+    "BASE_FEE": [
+      "0x89a75dfb2e1a56f557dc61aad3b1a73ec5f98dc2850b84aeba11a5c04df121c2",
+      "0x21df13863862626cd378189d1662c9bd907e00ed27f1c66b491a7a1e39a3ce72",
+      "0x3cd061014174534baf790ad14d73e7a253c36ba02afcf500c02ea11625fb0406"
+    ],
+    "BASE_FEE_PEAK": [
+      "0xbc82295a591c3ef978ebdf512ca7e888461ee170d475f4d73c56379f95fd9f22",
+      "0x21df13863862626cd378189d1662c9bd907e00ed27f1c66b491a7a1e39a3ce72",
+      "0x3cd061014174534baf790ad14d73e7a253c36ba02afcf500c02ea11625fb0406"
+    ],
+    "BASE_LOAD": [
+      "0xf006a1768e2623a50a833474a708f8dd7acc9f62ceefb5069afd865bec2b0d47",
+      "0x6dab36120a73396b07b9773ce26a13333c85b163495a247402dfe13f0bb3f3ca",
+      "0x3cd061014174534baf790ad14d73e7a253c36ba02afcf500c02ea11625fb0406"
+    ],
+    "BASE_TX": [
+      "0x0fcd5b68ca7d521e7a7c56acc67b8354a7b321d8f979246b1a465e700e191d2d",
+      "0x6dab36120a73396b07b9773ce26a13333c85b163495a247402dfe13f0bb3f3ca",
+      "0x3cd061014174534baf790ad14d73e7a253c36ba02afcf500c02ea11625fb0406"
+    ],
+    "KP_MAX": [
+      "0xb05582fc6d937917d5b18c93209844a7826c2d360ab1cb3946d1b25680e90404",
+      "0x1dcdec48e31e92f4f05ba80cf806a13921e92b15fe45a55f616f00a3b8240334",
+      "0x297c3d9a5a03ed8cbc5f74d07220f1c6b34230fad2812969d20c5c7c1027f260"
+    ],
+    "KP_MEAN": [
+      "0x0ca7f61083dfcdf611dc1f7d91ae7a97e313d30a7f2e1fe6829b1452c5b02a8e",
+      "0x1dcdec48e31e92f4f05ba80cf806a13921e92b15fe45a55f616f00a3b8240334",
+      "0x297c3d9a5a03ed8cbc5f74d07220f1c6b34230fad2812969d20c5c7c1027f260"
+    ],
+    "QUAKE_COUNT": [
+      "0xf137efa1a6eceafd497d5701d583f7901b7b200a279a157b2088ecd1cb821835",
+      "0x26a5075811ff639fa5a2d482ccd45d71f2059c1f8bd227919fc752a279e4ac4f",
+      "0x297c3d9a5a03ed8cbc5f74d07220f1c6b34230fad2812969d20c5c7c1027f260"
+    ],
+    "QUAKE_MAX_MAG": [
+      "0x329d425a50eb15b78d3268c106a7824ae6c3aead06470a6083d9fc2d801f6aad",
+      "0x26a5075811ff639fa5a2d482ccd45d71f2059c1f8bd227919fc752a279e4ac4f",
+      "0x297c3d9a5a03ed8cbc5f74d07220f1c6b34230fad2812969d20c5c7c1027f260"
+    ]
+  },
+  "quakes": [
+    {
+      "id": "us7000u789",
+      "mag": 4.6,
+      "place": "16 km S of Nyaungdon, Burma (Myanmar)",
+      "time": 1797652835529,
+      "lat": 16.9002,
+      "lon": 95.6609,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u78b",
+      "mag": 5.3,
+      "place": "45 km SSE of Champerico, Guatemala",
+      "time": 1797653551922,
+      "lat": 13.8943,
+      "lon": -91.8242,
+      "depth_km": 35
+    },
+    {
+      "id": "us7000u78e",
+      "mag": 5.5,
+      "place": "56 km S of Champerico, Guatemala",
+      "time": 1797656206701,
+      "lat": 13.7809,
+      "lon": -91.9133,
+      "depth_km": 35
+    },
+    {
+      "id": "us7000u78h",
+      "mag": 4.5,
+      "place": "44 km SSE of Champerico, Guatemala",
+      "time": 1797658973637,
+      "lat": 13.9482,
+      "lon": -91.7017,
+      "depth_km": 35
+    },
+    {
+      "id": "us7000u78j",
+      "mag": 5.7,
+      "place": "252 km SE of Masohi, Indonesia",
+      "time": 1797660181622,
+      "lat": -5.059,
+      "lon": 130.4188,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u79d",
+      "mag": 4.5,
+      "place": "170 km ESE of Kimbe, Papua New Guinea",
+      "time": 1797668579141,
+      "lat": -6.181,
+      "lon": 151.5398,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u79f",
+      "mag": 4.6,
+      "place": "43 km SE of Astypálaia, Greece",
+      "time": 1797669045439,
+      "lat": 36.2756,
+      "lon": 26.6955,
+      "depth_km": 127.872
+    },
+    {
+      "id": "us7000u7ac",
+      "mag": 4.5,
+      "place": "45 km S of Jurm, Afghanistan",
+      "time": 1797689638751,
+      "lat": 36.46,
+      "lon": 70.8944,
+      "depth_km": 210.61
+    },
+    {
+      "id": "us7000u7af",
+      "mag": 4.9,
+      "place": "294 km E of Levuka, Fiji",
+      "time": 1797691413467,
+      "lat": -18.1089,
+      "lon": -177.9005,
+      "depth_km": 525.171
+    },
+    {
+      "id": "us7000u7b4",
+      "mag": 4.5,
+      "place": "Kermadec Islands, New Zealand",
+      "time": 1797704999491,
+      "lat": -29.0162,
+      "lon": -178.6966,
+      "depth_km": 213.822
+    },
+    {
+      "id": "us7000u7bi",
+      "mag": 4.7,
+      "place": "181 km SSW of Severo-Kuril’sk, Russia",
+      "time": 1797713599061,
+      "lat": 49.1678,
+      "lon": 155.1675,
+      "depth_km": 61.97
+    },
+    {
+      "id": "us7000u7bn",
+      "mag": 5.8,
+      "place": "34 km ESE of Erciş, Turkey",
+      "time": 1797716182332,
+      "lat": 38.91,
+      "lon": 43.7259,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u7bu",
+      "mag": 4.5,
+      "place": "105 km SSE of Lata, Solomon Islands",
+      "time": 1797717375341,
+      "lat": -11.6288,
+      "lon": 166.0975,
+      "depth_km": 74.967
+    },
+    {
+      "id": "us7000u7bx",
+      "mag": 4.7,
+      "place": "57 km SW of Port-Vila, Vanuatu",
+      "time": 1797718673262,
+      "lat": -18.1242,
+      "lon": 167.9554,
+      "depth_km": 35
+    }
+  ],
+  "kp": [
+    0.67,
+    1.0,
+    1.0,
+    2.67,
+    0.67,
+    1.0,
+    2.0,
+    1.33
+  ],
+  "base": {
+    "first_block": 72240122,
+    "last_block": 72672121,
+    "sampled_blocks": 600
+  }
+}

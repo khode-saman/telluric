@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-21",
+  "day": 20808,
+  "root": "0x4c04814bee5d6a4ee603357e90b693506123c4e7196b29b88154edd6cd19de8e",
+  "metrics": {
+    "QUAKE_COUNT": 11,
+    "QUAKE_MAX_MAG": 550,
+    "KP_MAX": 233,
+    "KP_MEAN": 179,
+    "BASE_TX": 12023,
+    "BASE_LOAD": 1065,
+    "BASE_FEE": 5000,
+    "BASE_FEE_PEAK": 6860
+  },
+  "proofs": {
+    "BASE_FEE": [
+      "0xa7bb6daa409029513342b979a51377d945ccd00b8c92c77ae3e0154609d6872b",
+      "0xc523b50b24018075d27d3aec673e34015ca6ed469aaa58d7835dc7adbdd39558",
+      "0x323268fdf3cd06f28997717d0f3975b790a3784b5defa7423c1e9e2f009a2d29"
+    ],
+    "BASE_FEE_PEAK": [
+      "0x673482f112dbb670f5edf4e78b169150ee6419ecfd288a45a36fee8cd2661083",
+      "0xc523b50b24018075d27d3aec673e34015ca6ed469aaa58d7835dc7adbdd39558",
+      "0x323268fdf3cd06f28997717d0f3975b790a3784b5defa7423c1e9e2f009a2d29"
+    ],
+    "BASE_LOAD": [
+      "0xe87e97ff00af5ef2844ac8341232d1c74a485ebfba31df514d4576d203e15b05",
+      "0xe747308b4f30eb44176b930bea813f09fc37e36f2aacd76f5ab6586010d8bef5",
+      "0x323268fdf3cd06f28997717d0f3975b790a3784b5defa7423c1e9e2f009a2d29"
+    ],
+    "BASE_TX": [
+      "0x3899d0fd6121a65f0edfceb894eafdf9f0b50ce9e9cdc77f2e9929247f2a5652",
+      "0xe747308b4f30eb44176b930bea813f09fc37e36f2aacd76f5ab6586010d8bef5",
+      "0x323268fdf3cd06f28997717d0f3975b790a3784b5defa7423c1e9e2f009a2d29"
+    ],
+    "KP_MAX": [
+      "0x425a8793f7ad72fa138014ac818fa5040217eccb31970fa949835e6936f2153b",
+      "0xc33bc0f0faef1dde959e7774248045af12a9f650d192b81bcf9127061ff52a2a",
+      "0xea3238b425133268237808c9fbc5d21017f3a9f5de91fa2960f226261b093642"
+    ],
+    "KP_MEAN": [
+      "0xd639f3bebba963804d175a66b4fb6f99a9bcfc59243fe6db2175dc6ebf8e554f",
+      "0xc33bc0f0faef1dde959e7774248045af12a9f650d192b81bcf9127061ff52a2a",
+      "0xea3238b425133268237808c9fbc5d21017f3a9f5de91fa2960f226261b093642"
+    ],
+    "QUAKE_COUNT": [
+      "0x0086301688f6d2611ee88328cdeceb0e5d4b2cb1eaab21c5cfe659889da801eb",
+      "0xf07230b52d77de6b6275148e39f9cf23f42b6d800cd4cceb5d37f723052d6875",
+      "0xea3238b425133268237808c9fbc5d21017f3a9f5de91fa2960f226261b093642"
+    ],
+    "QUAKE_MAX_MAG": [
+      "0x1c454e5669904e3b30e018aadecb5f50ba2139a8bb7c5b9f95f0d89721391fed",
+      "0xf07230b52d77de6b6275148e39f9cf23f42b6d800cd4cceb5d37f723052d6875",
+      "0xea3238b425133268237808c9fbc5d21017f3a9f5de91fa2960f226261b093642"
+    ]
+  },
+  "quakes": [
+    {
+      "id": "us7000u7ic",
+      "mag": 4.8,
+      "place": "150 km NW of Puerto Villamil, Ecuador",
+      "time": 1797811579742,
+      "lat": -0.0743,
+      "lon": -92.0008,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u7ir",
+      "mag": 4.9,
+      "place": "132 km NW of Neiafu, Tonga",
+      "time": 1797817725915,
+      "lat": -17.842,
+      "lon": -174.9116,
+      "depth_km": 205.106
+    },
+    {
+      "id": "us7000u7j0",
+      "mag": 4.5,
+      "place": "85 km SSW of Finschhafen, Papua New Guinea",
+      "time": 1797826260728,
+      "lat": -7.2934,
+      "lon": 147.6117,
+      "depth_km": 46.888
+    },
+    {
+      "id": "us7000u7k7",
+      "mag": 4.6,
+      "place": "15 km S of Ōarai, Japan",
+      "time": 1797836046166,
+      "lat": 36.1702,
+      "lon": 140.5808,
+      "depth_km": 40.166
+    },
+    {
+      "id": "us7000u7kb",
+      "mag": 5,
+      "place": "8 km NE of La Cocha, Argentina",
+      "time": 1797837791957,
+      "lat": -27.7143,
+      "lon": -65.5325,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u7lg",
+      "mag": 5.3,
+      "place": "32 km ESE of Erciş, Turkey",
+      "time": 1797856837432,
+      "lat": 38.866,
+      "lon": 43.6766,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u7lr",
+      "mag": 4.5,
+      "place": "20 km SE of Ōfunato, Japan",
+      "time": 1797858954068,
+      "lat": 38.9596,
+      "lon": 141.9074,
+      "depth_km": 56.682
+    },
+    {
+      "id": "us7000u7n8",
+      "mag": 4.9,
+      "place": "28 km W of Liuli, Tanzania",
+      "time": 1797871985186,
+      "lat": -11.1023,
+      "lon": 34.3729,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u7nf",
+      "mag": 4.6,
+      "place": "136 km S of Dampit, Indonesia",
+      "time": 1797872202307,
+      "lat": -9.4352,
+      "lon": 112.8761,
+      "depth_km": 35
+    },
+    {
+      "id": "us7000u7pn",
+      "mag": 5.1,
+      "place": "Izu Islands, Japan region",
+      "time": 1797879331717,
+      "lat": 29.1149,
+      "lon": 141.4622,
+      "depth_km": 54.115
+    },
+    {
+      "id": "us7000u7qu",
+      "mag": 5.5,
+      "place": "54 km W of Atka, Alaska",
+      "time": 1797886024311,
+      "lat": 52.2169,
+      "lon": -174.9995,
+      "depth_km": 118.503
+    }
+  ],
+  "kp": [
+    2.33,
+    2.33,
+    1.0,
+    2.33,
+    1.33,
+    1.67,
+    2.0,
+    1.33
+  ],
+  "base": {
+    "first_block": 73104122,
+    "last_block": 73536121,
+    "sampled_blocks": 600
+  },
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"hsl(243,45%,12%)\"/><ellipse cx=\"200\" cy=\"200\" rx=\"95\" ry=\"67\" transform=\"rotate(71 200 200)\" fill=\"none\" stroke=\"hsl(260,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"130\" ry=\"55\" transform=\"rotate(50 200 200)\" fill=\"none\" stroke=\"hsl(290,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"117\" ry=\"91\" transform=\"rotate(99 200 200)\" fill=\"none\" stroke=\"hsl(300,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"69\" ry=\"105\" transform=\"rotate(21 200 200)\" fill=\"none\" stroke=\"hsl(262,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"125\" ry=\"129\" transform=\"rotate(93 200 200)\" fill=\"none\" stroke=\"hsl(265,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"86\" ry=\"137\" transform=\"rotate(139 200 200)\" fill=\"none\" stroke=\"hsl(251,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"75\" ry=\"74\" transform=\"rotate(118 200 200)\" fill=\"none\" stroke=\"hsl(279,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"111\" ry=\"72\" transform=\"rotate(147 200 200)\" fill=\"none\" stroke=\"hsl(298,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"84\" ry=\"109\" transform=\"rotate(172 200 200)\" fill=\"none\" stroke=\"hsl(252,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"107\" ry=\"98\" transform=\"rotate(10 200 200)\" fill=\"none\" stroke=\"hsl(275,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"137\" ry=\"138\" transform=\"rotate(8 200 200)\" fill=\"none\" stroke=\"hsl(289,80%,65%)\" stroke-opacity=\".5\"/><rect x=\"194\" y=\"8\" width=\"12\" height=\"12\" fill=\"#00f\" stroke=\"#fff\" transform=\"rotate(0 200 200)\"/><rect x=\"194\" y=\"8\" width=\"12\" height=\"12\" fill=\"#00f\" stroke=\"#fff\" transform=\"rotate(180 200 200)\"/><circle cx=\"200\" cy=\"200\" r=\"37\" fill=\"hsl(63,90%,60%)\"/></svg>"
+}
