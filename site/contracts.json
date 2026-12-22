@@ -1,0 +1,10 @@
+{
+  "network": "Base Sepolia",
+  "explorer": "https://sepolia.basescan.org/address/",
+  "addresses": {
+    "TelluricLedger": "",
+    "ForecastArena": "",
+    "ResilienceFund": "",
+    "DaySpirit": ""
+  }
+}

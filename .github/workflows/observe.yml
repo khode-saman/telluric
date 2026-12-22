@@ -41,8 +41,8 @@ jobs:
       - name: Commit
         if: steps.gate.outputs.run == 'true'
         env:
-          NAME: ${{ vars.COMMIT_NAME || 'github-actions[bot]' }}
-          EMAIL: ${{ vars.COMMIT_EMAIL || '41898282+github-actions[bot]@users.noreply.github.com' }}
+          NAME: ${{ vars.COMMIT_NAME || (github.repository == 'khode-saman/telluric' && 'SAM') || 'github-actions[bot]' }}
+          EMAIL: ${{ vars.COMMIT_EMAIL || (github.repository == 'khode-saman/telluric' && '132234591+khode-saman@users.noreply.github.com') || '41898282+github-actions[bot]@users.noreply.github.com' }}
         run: |
           [[ -f "$RUNNER_TEMP/message" ]] || { echo "Nothing new."; exit 0; }
           git config user.name "$NAME"

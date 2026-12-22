@@ -168,6 +168,9 @@ def observe(root, today, get_quakes, get_kp, get_pulse, release=None):
                 print(f"{d}: {e}; will retry on the next run")
                 break
             write(day_path(root, d), rec)
+            picture = root / "docs" / "days" / f"{d}.svg"
+            picture.parent.mkdir(parents=True, exist_ok=True)
+            picture.write_text(spirit.draw(rec["day"], rec["metrics"]))
             score_day(root, rec)
             days.append(rec)
             new.append(rec)
@@ -182,7 +185,6 @@ def observe(root, today, get_quakes, get_kp, get_pulse, release=None):
     if release:
         write(root / "data" / "base-release.json", release)
     write(root / "data" / "latest.json", latest | {"svg": spirit.draw(latest["day"], latest["metrics"])})
-    (root / "docs").mkdir(exist_ok=True)
     (root / "docs" / "latest.svg").write_text(spirit.draw(latest["day"], latest["metrics"]))
     make_forecast(root, today, days)
     for y, w in sorted({date.fromisoformat(r["date"]).isocalendar()[:2] for r in new}):

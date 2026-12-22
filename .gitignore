@@ -4,3 +4,4 @@ broadcast/
 lib/
 __pycache__/
 .env
+public/
