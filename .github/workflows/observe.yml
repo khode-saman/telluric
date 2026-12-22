@@ -1,0 +1,60 @@
+name: Daily observation
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+    - cron: "41 15 * * *" # retry; does nothing if the morning run succeeded
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: observe
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LAST_DAY: ${{ vars.OBSERVE_UNTIL || '2027-12-22' }}
+    steps:
+      - name: Check the end date
+        id: gate
+        run: |
+          if [[ "$(date -u +%F)" > "$LAST_DAY" ]]; then echo "run=false"; else echo "run=true"; fi >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+      - uses: foundry-rs/foundry-toolchain@v1
+        if: steps.gate.outputs.run == 'true'
+      - name: Observe, score and forecast
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BASE_RPC_URL: ${{ secrets.BASE_RPC_URL }}
+        run: python3 -m observer.run --message "$RUNNER_TEMP/message"
+      - name: Run the protocol on today's data
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          [[ -f "$RUNNER_TEMP/message" ]] || exit 0
+          git clone -q --depth 1 --branch v1.9.7 https://github.com/foundry-rs/forge-std lib/forge-std
+          forge test
+      - name: Commit
+        if: steps.gate.outputs.run == 'true'
+        env:
+          NAME: ${{ vars.COMMIT_NAME || 'github-actions[bot]' }}
+          EMAIL: ${{ vars.COMMIT_EMAIL || '41898282+github-actions[bot]@users.noreply.github.com' }}
+        run: |
+          [[ -f "$RUNNER_TEMP/message" ]] || { echo "Nothing new."; exit 0; }
+          git config user.name "$NAME"
+          git config user.email "$EMAIL"
+          git add data docs reports README.md
+          git commit -F "$RUNNER_TEMP/message"
+          git pull --rebase
+          git push
+      - name: Post roots on-chain (only if configured)
+        if: steps.gate.outputs.run == 'true' && vars.LEDGER_ADDRESS != ''
+        env:
+          LEDGER_ADDRESS: ${{ vars.LEDGER_ADDRESS }}
+          RPC_URL: ${{ secrets.RPC_URL }}
+          REPORTER_KEY: ${{ secrets.REPORTER_KEY }}
+        run: observer/post.sh

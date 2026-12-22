@@ -1,0 +1,58 @@
+{
+  "note": "Synthetic example, not a real observation.",
+  "day": 20000,
+  "root": "0x5a3bf5ac9d6256472e4d5d71b30c6b08312fefc0da7d1672ac67b74de4d4cdb1",
+  "metrics": {
+    "QUAKE_COUNT": 17,
+    "QUAKE_MAX_MAG": 640,
+    "KP_MAX": 533,
+    "KP_MEAN": 271,
+    "BASE_TX": 11200,
+    "BASE_LOAD": 4100,
+    "BASE_FEE": 5000,
+    "BASE_FEE_PEAK": 21000
+  },
+  "proofs": {
+    "BASE_FEE": [
+      "0x4556fa14304a0a9b4a2cac75174cc46fce129268b182833c11c70a714f2fc22c",
+      "0xecb645d919ed7a16abcf7fa8d1574139d5702d8f720fa9ba4c8b690187f1c909",
+      "0x11f8b4cf7a4330775fb7bd8d7827366df4cd18df4e47134b25bf16133fcb5441"
+    ],
+    "BASE_FEE_PEAK": [
+      "0xae1ec177a54da241c5f5eedf656a79627f4b2c8104c3f4a9c7c052d9414c9d94",
+      "0xecb645d919ed7a16abcf7fa8d1574139d5702d8f720fa9ba4c8b690187f1c909",
+      "0x11f8b4cf7a4330775fb7bd8d7827366df4cd18df4e47134b25bf16133fcb5441"
+    ],
+    "BASE_LOAD": [
+      "0x78799b161114089434890feaca4632b37b0ab43012e1d0820a612b313db4a1f1",
+      "0x74a4ff79fe4451ffd338e33bbdca4537d73a0559aefb2bbf5f6a80a33fca264e",
+      "0x11f8b4cf7a4330775fb7bd8d7827366df4cd18df4e47134b25bf16133fcb5441"
+    ],
+    "BASE_TX": [
+      "0x4c0243fe8315d4cdebd688b66184041eea2b5e2cdcf00dc0e12d9cb8fbb7c2e6",
+      "0x74a4ff79fe4451ffd338e33bbdca4537d73a0559aefb2bbf5f6a80a33fca264e",
+      "0x11f8b4cf7a4330775fb7bd8d7827366df4cd18df4e47134b25bf16133fcb5441"
+    ],
+    "KP_MAX": [
+      "0x51a600414869e456de0a43937db7c036e5d0c96cdf6e3752eed8f698518c0d4a",
+      "0x37680b9b41d3c7fa67d764662c52e423600048097ca50b0bcb518485a4e4ca98",
+      "0xc7792846354379a3be12400e409806055418b0da923994018a6bf32317b2d4fa"
+    ],
+    "KP_MEAN": [
+      "0x815c10bcdc0deaf396d4bfd81efd11efb660f46a986f43fa38609803957945e9",
+      "0x37680b9b41d3c7fa67d764662c52e423600048097ca50b0bcb518485a4e4ca98",
+      "0xc7792846354379a3be12400e409806055418b0da923994018a6bf32317b2d4fa"
+    ],
+    "QUAKE_COUNT": [
+      "0x23fe3b26c131cb8bc72999a13180ef93d763aa75ff36de64caa3d341f773d488",
+      "0x8d673dc8f7c155dd93371aee0abb6f609207c7e02b4e5e73b39db88ec0741367",
+      "0xc7792846354379a3be12400e409806055418b0da923994018a6bf32317b2d4fa"
+    ],
+    "QUAKE_MAX_MAG": [
+      "0xd2a7ad38a95a7e0a197c1c15db5665b259c3dacd67e02e0033304db8c0a3834d",
+      "0x8d673dc8f7c155dd93371aee0abb6f609207c7e02b4e5e73b39db88ec0741367",
+      "0xc7792846354379a3be12400e409806055418b0da923994018a6bf32317b2d4fa"
+    ]
+  },
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"hsl(273,45%,12%)\"/><ellipse cx=\"200\" cy=\"200\" rx=\"141\" ry=\"79\" transform=\"rotate(173 200 200)\" fill=\"none\" stroke=\"hsl(315,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"88\" ry=\"139\" transform=\"rotate(149 200 200)\" fill=\"none\" stroke=\"hsl(284,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"139\" ry=\"86\" transform=\"rotate(121 200 200)\" fill=\"none\" stroke=\"hsl(297,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"99\" ry=\"53\" transform=\"rotate(79 200 200)\" fill=\"none\" stroke=\"hsl(316,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"140\" ry=\"32\" transform=\"rotate(91 200 200)\" fill=\"none\" stroke=\"hsl(294,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"153\" ry=\"142\" transform=\"rotate(26 200 200)\" fill=\"none\" stroke=\"hsl(318,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"144\" ry=\"86\" transform=\"rotate(103 200 200)\" fill=\"none\" stroke=\"hsl(308,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"87\" ry=\"136\" transform=\"rotate(132 200 200)\" fill=\"none\" stroke=\"hsl(318,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"168\" ry=\"117\" transform=\"rotate(92 200 200)\" fill=\"none\" stroke=\"hsl(288,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"122\" ry=\"140\" transform=\"rotate(136 200 200)\" fill=\"none\" stroke=\"hsl(326,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"104\" ry=\"124\" transform=\"rotate(135 200 200)\" fill=\"none\" stroke=\"hsl(293,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"146\" ry=\"95\" transform=\"rotate(79 200 200)\" fill=\"none\" stroke=\"hsl(303,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"173\" ry=\"126\" transform=\"rotate(122 200 200)\" fill=\"none\" stroke=\"hsl(279,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"114\" ry=\"126\" transform=\"rotate(161 200 200)\" fill=\"none\" stroke=\"hsl(296,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"119\" ry=\"86\" transform=\"rotate(119 200 200)\" fill=\"none\" stroke=\"hsl(291,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"125\" ry=\"134\" transform=\"rotate(24 200 200)\" fill=\"none\" stroke=\"hsl(330,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"177\" ry=\"104\" transform=\"rotate(77 200 200)\" fill=\"none\" stroke=\"hsl(288,80%,65%)\" stroke-opacity=\".5\"/><rect x=\"194\" y=\"8\" width=\"12\" height=\"12\" fill=\"#00f\" stroke=\"#fff\" transform=\"rotate(0 200 200)\"/><rect x=\"194\" y=\"8\" width=\"12\" height=\"12\" fill=\"#00f\" stroke=\"#fff\" transform=\"rotate(45 200 200)\"/><rect x=\"194\" y=\"8\" width=\"12\" height=\"12\" fill=\"#00f\" stroke=\"#fff\" transform=\"rotate(90 200 200)\"/><rect x=\"194\" y=\"8\" width=\"12\" height=\"12\" fill=\"#00f\" stroke=\"#fff\" transform=\"rotate(135 200 200)\"/><rect x=\"194\" y=\"8\" width=\"12\" height=\"12\" fill=\"#00f\" stroke=\"#fff\" transform=\"rotate(180 200 200)\"/><rect x=\"194\" y=\"8\" width=\"12\" height=\"12\" fill=\"#00f\" stroke=\"#fff\" transform=\"rotate(225 200 200)\"/><rect x=\"194\" y=\"8\" width=\"12\" height=\"12\" fill=\"#00f\" stroke=\"#fff\" transform=\"rotate(270 200 200)\"/><rect x=\"194\" y=\"8\" width=\"12\" height=\"12\" fill=\"#00f\" stroke=\"#fff\" transform=\"rotate(315 200 200)\"/><circle cx=\"200\" cy=\"200\" r=\"42\" fill=\"hsl(93,90%,60%)\"/></svg>"
+}

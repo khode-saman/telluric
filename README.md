@@ -1,1 +1,81 @@
-# telluric
+# Telluric
+
+An observatory for two planets, one physical and one digital. It keeps a daily, verifiable diary of **Earth** and of **Base**, and four contracts live off it.
+
+Every day a workflow records the previous UTC day's earthquakes (USGS) and geomagnetic activity (NOAA) together with the pulse of Base mainnet, commits them to a Merkle root, scores yesterday's forecasts, publishes tomorrow's, and draws the day.
+
+## Latest observation
+
+<!-- live:start -->
+No observation recorded yet.
+<!-- live:end -->
+
+## Contracts
+
+| Contract | Role |
+|---|---|
+| [`TelluricLedger`](src/TelluricLedger.sol) | **Memory.** One Merkle root per day, open to correction for 24 hours, then immutable. |
+| [`ForecastArena`](src/ForecastArena.sol) | **Foresight.** Commit–reveal forecasts for non-transferable points. Unrevealed forecasts count against you. |
+| [`ResilienceFund`](src/ResilienceFund.sol) | **Solidarity.** A donated pool that pays a beneficiary when a recorded value crosses a threshold. |
+| [`DaySpirit`](src/DaySpirit.sol) | **Art.** One soulbound token per day, drawn on-chain from that day's measurements and bought with forecasting points. |
+
+```
+USGS + NOAA + Base -> observer -> data/ (git) -> root -> TelluricLedger
+                                                   |-> ForecastArena -> points -> DaySpirit
+                                                   |-> ResilienceFund -> payout
+```
+
+The observer is Python with no dependencies. The Solidity tests replay the observer's newest output through all four contracts, so a mismatch in hashing, proofs or drawing fails the daily run before anything is committed.
+
+## What is automated
+
+Commits marked `Automated-by: telluric-observer` are made by [`observe.yml`](.github/workflows/observe.yml). Commits without that line are not made by the bot. A day whose source data is incomplete is left as a gap, not filled in.
+
+## Data layout
+
+- `data/days/YYYY/MM/DD.json`: raw events, metrics, root and proofs. See the units below.
+- `data/forecasts/`: baseline forecasts, published before the day they describe.
+- `data/scoreboard.json`: cumulative model scores.
+- `reports/`: weekly summaries.
+
+## Metrics
+
+| Key | Source | Unit |
+|---|---|---|
+| `QUAKE_COUNT` | USGS | earthquakes of M4.5 or more |
+| `QUAKE_MAX_MAG` | USGS | magnitude ×100 |
+| `KP_MAX`, `KP_MEAN` | NOAA SWPC | Kp ×100 |
+| `BASE_TX` | Base RPC | thousands of transactions, estimated |
+| `BASE_LOAD` | Base RPC | gas used / gas limit, % ×100 |
+| `BASE_FEE`, `BASE_FEE_PEAK` | Base RPC | median and highest sampled base fee, in thousands of wei |
+
+Base values come from 600 evenly spaced blocks per day. Each day file stores the first and last block, so anyone can repeat the sampling. The day's boundaries are found by timestamp, so changes in block time do not matter.
+
+## Run it
+
+```sh
+git clone --depth 1 --branch v1.9.7 https://github.com/foundry-rs/forge-std lib/forge-std
+forge test
+python3 -m unittest observer.tests.test_observer
+python3 -m observer.run
+```
+
+Deploy to a testnet:
+
+```sh
+GUARDIAN=0x... REPORTER=0x... forge script script/Deploy.s.sol --rpc-url $RPC_URL --broadcast --account <keystore>
+```
+
+## Limits
+
+- Unaudited. Do not put real money in it. The deploy script skips `ResilienceFund` on Base mainnet.
+- An independent project, not affiliated with or endorsed by Base.
+- Base values are estimates from sampled blocks, not full counts.
+- The reporter and guardian are trusted. Anyone can compare a root with the public sources, but the chain cannot.
+- USGS revises its catalogue; the diary keeps what was known on the day it was recorded.
+- Points resist hiding bad forecasts, not one person using many addresses.
+- Fund triggers are global, so they say nothing about damage at a particular place.
+
+## License
+
+MIT
