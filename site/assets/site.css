@@ -60,7 +60,7 @@ th, td { padding: 10px 16px 10px 0; text-align: right; border-bottom: 1px solid 
 th { font-weight: 500; color: var(--soft); font-size: .9375rem; }
 th:first-child, td:first-child, .left { text-align: left; } td.wrap { white-space: normal; }
 
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 24px; padding: 24px 0; border: solid var(--line); border-width: 1px 0; font-variant-numeric: tabular-nums; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 24px; padding: 24px 0; border: solid var(--line); border-width: 1px 0; }
 .status::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; background: var(--soft); }
 .status.live::before { background: var(--base); }
 
