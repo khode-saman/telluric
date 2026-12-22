@@ -59,7 +59,7 @@ Commits marked `Automated-by: telluric-observer` are made by [`observe.yml`](.gi
 - `data/scoreboard.json`: cumulative model scores.
 - `reports/`: weekly summaries.
 - `docs/days/`: one drawing per day.
-- `site/`: the website, a static page built with `node site/build.mjs`.
+- `site/`: the website, static pages built with `node site/build.mjs`.
 
 ## Metrics
 

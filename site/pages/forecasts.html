@@ -1,0 +1,19 @@
+<!-- title: Forecasts -->
+<!-- description: Three simple models try to predict tomorrow's Earth and tomorrow's Base. -->
+<h1>Forecasts</h1>
+<p class="lede">Three simple models predict tomorrow's Earth and tomorrow's Base. Their forecasts are published before the day begins, then scored against what happened.</p>
+<section class="first"><h2 id="ftitle">Next forecast</h2><div class="scroll gap" id="forecast"></div></section>
+<section><h2>Scoreboard</h2><div class="gap" id="board"></div></section>
+<section>
+  <h2>The models</h2>
+  <dl>
+    <dt>Persistence</dt><dd>Tomorrow will be like the last recorded day.</dd>
+    <dt>Climatology</dt><dd>Tomorrow will be like the average of the last 30 days.</dd>
+    <dt>Smoothing</dt><dd>An average in which recent days weigh more.</dd>
+  </dl>
+</section>
+<section>
+  <h2>How a forecast is scored</h2>
+  <p class="gap measure">Each prediction earns 0 to 1000 points. Earth's values lose points with distance from the outcome. Base's values are scored by ratio, because fees and traffic have no natural ceiling: predicting half of what happened earns 500. The <a href="/contracts">ForecastArena</a> contract uses the same rules, so people will be able to compete with the models.</p>
+</section>
+<section id="past" hidden><h2>Past forecasts</h2><div class="scroll gap" id="history"></div></section>

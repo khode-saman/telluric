@@ -1,0 +1,20 @@
+<!-- title: Today -->
+<!-- description: Earthquakes, magnetic storms and the pulse of the Base network, recorded once a day. -->
+<div class="hero">
+  <div>
+    <h1>Two planets, one diary</h1>
+    <p class="lede">Telluric records the Earth and the Base network once a day: earthquakes, magnetic storms, transactions and fees. Each day becomes a Merkle root, a forecast and a drawing.</p>
+    <div id="picker"></div>
+    <p class="key soft">One ring per earthquake. The centre grows with the strongest one, the sky turns from blue to magenta in a magnetic storm, and each blue square is 5% of Base's block space in use.</p>
+  </div>
+  <img id="art" alt="">
+</div>
+<section class="worlds" aria-label="Measurements">
+  <div><h2><a href="/earth">Earth</a></h2><div id="earth"></div><p class="more"><a href="/earth">Map and all earthquakes</a></p></div>
+  <div><h2><a href="/base">Base</a></h2><div id="base"></div><p class="more"><a href="/base">Live blocks and transactions</a></p></div>
+</section>
+<section>
+  <h2>Proof of this day</h2>
+  <p class="soft gap">All eight measurements hash to one Merkle root. Change a single digit and the root no longer matches.</p>
+  <p class="gap"><code id="root"></code></p>
+</section>

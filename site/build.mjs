@@ -10,22 +10,29 @@ const json = (p) => list(p).map(String).filter((f) => f.endsWith(".json")).sort(
 
 const days = json("data/days").map((f) => {
   const d = read(join("data/days", f));
-  const quakes = [...d.quakes].sort((a, b) => b.mag - a.mag).slice(0, 5);
   return {
-    date: d.date, day: d.day, root: d.root, metrics: d.metrics, base: d.base,
-    quakes: quakes.map(({ id, mag, place, depth_km }) => ({ id, mag, place, depth_km })),
+    date: d.date, day: d.day, root: d.root, metrics: d.metrics, kp: d.kp,
+    quakes: d.quakes.map(({ id, mag, place, lat, lon, depth_km }) => ({ id, mag, place, lat, lon, depth_km })),
   };
 });
-const forecast = json("data/forecasts").at(-1);
-
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
-cpSync(join(root, "site/index.html"), join(out, "index.html"));
+cpSync(join(root, "site/assets"), join(out, "assets"), { recursive: true });
+
+const NAV = [["index", "Today"], ["earth", "Earth"], ["base", "Base"], ["forecasts", "Forecasts"], ["archive", "Archive"], ["contracts", "Contracts"]];
+const layout = readFileSync(join(root, "site/layout.html"), "utf8");
+for (const [name] of NAV) {
+  const body = readFileSync(join(root, `site/pages/${name}.html`), "utf8");
+  const meta = (k) => body.match(new RegExp(`<!-- ${k}: (.*) -->`))[1];
+  const nav = NAV.map(([n, t]) => `<a href="/${n === "index" ? "" : n}"${n === name ? ' aria-current="page"' : ""}>${t}</a>`).join("");
+  const fill = { title: meta("title"), description: meta("description"), nav, body, name };
+  writeFileSync(join(out, `${name}.html`), layout.replace(/{{(\w+)}}/g, (_, k) => fill[k]));
+}
 if (existsSync(join(root, "docs/days"))) cpSync(join(root, "docs/days"), join(out, "days"), { recursive: true });
 if (existsSync(join(root, "docs/latest.svg"))) cpSync(join(root, "docs/latest.svg"), join(out, "latest.svg"));
 writeFileSync(join(out, "data.json"), JSON.stringify({
   days,
-  forecast: forecast ? read(join("data/forecasts", forecast)) : null,
+  forecasts: json("data/forecasts").map((f) => read(join("data/forecasts", f))),
   scoreboard: read("data/scoreboard.json"),
   release: read("data/base-release.json"),
   contracts: read("site/contracts.json"),
