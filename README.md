@@ -1,5 +1,7 @@
 # Telluric
 
+**[telluric-seven.vercel.app](https://telluric-seven.vercel.app)**
+
 An observatory for two planets, one physical and one digital. It keeps a daily, verifiable diary of **Earth** and of **Base**, and four contracts live off it.
 
 Every day a workflow records the previous UTC day's earthquakes (USGS) and geomagnetic activity (NOAA) together with the pulse of Base mainnet, commits them to a Merkle root, scores yesterday's forecasts, publishes tomorrow's, and draws the day.
