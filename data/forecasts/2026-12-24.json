@@ -1,0 +1,36 @@
+{
+  "for": "2026-12-24",
+  "made_on": "2026-12-23",
+  "models": {
+    "persistence": {
+      "QUAKE_COUNT": 14,
+      "QUAKE_MAX_MAG": 540,
+      "KP_MAX": 100,
+      "KP_MEAN": 62,
+      "BASE_TX": 14589,
+      "BASE_LOAD": 1267,
+      "BASE_FEE": 5000,
+      "BASE_FEE_PEAK": 10424
+    },
+    "climatology": {
+      "QUAKE_COUNT": 14,
+      "QUAKE_MAX_MAG": 578,
+      "KP_MAX": 217,
+      "KP_MEAN": 121,
+      "BASE_TX": 12972,
+      "BASE_LOAD": 1156,
+      "BASE_FEE": 5000,
+      "BASE_FEE_PEAK": 12218
+    },
+    "smoothing": {
+      "QUAKE_COUNT": 13,
+      "QUAKE_MAX_MAG": 559,
+      "KP_MAX": 202,
+      "KP_MEAN": 118,
+      "BASE_TX": 13240,
+      "BASE_LOAD": 1167,
+      "BASE_FEE": 5000,
+      "BASE_FEE_PEAK": 11449
+    }
+  }
+}
