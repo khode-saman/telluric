@@ -1,7 +1,7 @@
 /* The page takes its colour from the selected day's drawing, so the two share one sky. */
 :root { --hue: 240; --bg: hsl(var(--hue) 45% 12%); --raise: hsl(var(--hue) 38% 17%); --line: hsl(var(--hue) 28% 29%);
   --ink: #f1f0f7; --soft: hsl(var(--hue) 22% 76%); --earth: #c98500; --base: #4a7dff; color-scheme: dark; }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 "Schibsted Grotesk", system-ui, sans-serif; transition: background .4s; }
 header, main, footer { max-width: 1168px; margin: 0 auto; padding: 0 24px; }
 a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--soft); }
