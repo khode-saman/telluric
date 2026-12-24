@@ -1,0 +1,14 @@
+{
+  "persistence": {
+    "days": 1,
+    "points": 6612
+  },
+  "climatology": {
+    "days": 1,
+    "points": 6266
+  },
+  "smoothing": {
+    "days": 1,
+    "points": 6330
+  }
+}

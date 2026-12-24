@@ -9,26 +9,30 @@ Every day a workflow records the previous UTC day's earthquakes (USGS) and geoma
 ## Latest observation
 
 <!-- live:start -->
-**2026-12-22** (UTC), day 20809
+**2026-12-23** (UTC), day 20810
 
 <img src="docs/latest.svg" width="260" alt="Drawing generated from the latest day's measurements">
 
 | Metric | Value |
 |---|---|
 | Earthquakes M4.5+ | 14 |
-| Strongest magnitude | 5.40 |
-| Peak Kp | 1.00 |
-| Mean Kp | 0.62 |
-| Base transactions (thousands) | 14,589 |
-| Base block space used (%) | 12.67 |
+| Strongest magnitude | 5.30 |
+| Peak Kp | 4.67 |
+| Mean Kp | 2.54 |
+| Base transactions (thousands) | 13,552 |
+| Base block space used (%) | 11.60 |
 | Median Base fee (gwei) | 0.005000 |
-| Peak Base fee (gwei) | 0.010424 |
+| Peak Base fee (gwei) | 0.007686 |
 
 Latest [base/base](https://github.com/base/base) release: [v1.7.0](https://github.com/base/base/releases/tag/v1.7.0)
 
-Merkle root: `0x1112ab78d703d05d47ea202621e348476a390340df8e8d48138eca7cb8af0cee`
+Merkle root: `0x997aa294f338df0191a8c6564f319b615ced57b558a1c70150f6da803c319af6`
 
-No forecast has been scored yet.
+| Model | Days scored | Accuracy (0–1000) |
+|---|---|---|
+| persistence | 1 | 826 |
+| smoothing | 1 | 791 |
+| climatology | 1 | 783 |
 <!-- live:end -->
 
 ## Contracts
