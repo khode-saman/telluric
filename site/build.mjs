@@ -20,12 +20,16 @@ mkdirSync(out);
 cpSync(join(root, "site/assets"), join(out, "assets"), { recursive: true });
 
 const NAV = [["index", "Today"], ["earth", "Earth"], ["base", "Base"], ["forecasts", "Forecasts"], ["archive", "Archive"], ["contracts", "Contracts"]];
+// Proves to the Base dashboard that this domain belongs to the project. Empty until the id is set.
+const { appId } = read("site/base.json");
+if (appId && !/^[\w-]+$/.test(appId)) throw new Error("site/base.json: appId has unexpected characters");
+const verify = appId ? `<meta name="base:app_id" content="${appId}">\n` : "";
 const layout = readFileSync(join(root, "site/layout.html"), "utf8");
 for (const [name] of NAV) {
   const body = readFileSync(join(root, `site/pages/${name}.html`), "utf8");
   const meta = (k) => body.match(new RegExp(`<!-- ${k}: (.*) -->`))[1];
   const nav = NAV.map(([n, t]) => `<a href="/${n === "index" ? "" : n}"${n === name ? ' aria-current="page"' : ""}>${t}</a>`).join("");
-  const fill = { title: meta("title"), description: meta("description"), nav, body, name };
+  const fill = { title: meta("title"), description: meta("description"), nav, body, name, verify };
   writeFileSync(join(out, `${name}.html`), layout.replace(/{{(\w+)}}/g, (_, k) => fill[k]));
 }
 if (existsSync(join(root, "docs/days"))) cpSync(join(root, "docs/days"), join(out, "days"), { recursive: true });
