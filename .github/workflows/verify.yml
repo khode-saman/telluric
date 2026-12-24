@@ -1,0 +1,41 @@
+name: Verify deployment
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ETH_RPC_URL: https://mainnet.base.org
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - run: git clone -q --depth 1 --branch v1.9.7 https://github.com/foundry-rs/forge-std lib/forge-std
+      - run: forge build
+      - name: Check how the contracts are wired
+        run: |
+          get() { python3 -c 'import json,sys; d=json.load(open("site/contracts.json")); print({**d["addresses"],**d}[sys.argv[1]])' "$1"; }
+          same() { if [[ "${2,,}" == "${3,,}" ]]; then echo "ok   $1 $2"; else echo "::error::$1 is $2, expected $3"; bad=1; fi; }
+          bad=0
+          L=$(get TelluricLedger) A=$(get ForecastArena) S=$(get DaySpirit) C=$(get DailyCheckIn) G=$(get guardian) R=$(get reporter)
+          same chain "$(cast chain-id)" 8453
+          same guardian "$(cast call "$L" 'guardian()(address)')" "$G"
+          same reporter "$(cast call "$L" 'reporter()(address)')" "$R"
+          same arena.ledger "$(cast call "$A" 'ledger()(address)')" "$L"
+          same spirit.ledger "$(cast call "$S" 'ledger()(address)')" "$L"
+          same spirit.arena "$(cast call "$S" 'arena()(address)')" "$A"
+          echo "check-in today: $(cast call "$C" 'today()(uint32)')"
+          echo "guardian balance: $(cast balance -e "$G")"
+          echo "reporter balance: $(cast balance -e "$R")"
+          exit $bad
+      - name: Publish the source on Sourcify
+        run: |
+          python3 -c 'import json; [print(n, a) for n, a in json.load(open("site/contracts.json"))["addresses"].items()]' |
+          while read -r name address; do
+            forge verify-contract "$address" "src/$name.sol:$name" --chain 8453 --verifier sourcify --watch < /dev/null
+          done

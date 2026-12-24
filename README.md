@@ -44,6 +44,8 @@ Merkle root: `0x997aa294f338df0191a8c6564f319b615ced57b558a1c70150f6da803c319af6
 | [`DaySpirit`](src/DaySpirit.sol) | **Art.** One soulbound token per day, drawn on-chain from that day's measurements and bought with forecasting points. |
 | [`DailyCheckIn`](src/DailyCheckIn.sol) | **Presence.** One signature per address per day, and a streak. |
 
+Live on Base mainnet: [ledger](https://basescan.org/address/0xb9d12842354995a8acC91E256336c4C679cc26A3), [arena](https://basescan.org/address/0x6a1bECdA447A73F90644db514FF5b79171534EE8), [spirits](https://basescan.org/address/0x2C154913ea8D736Af7305CA9C1643F8FBa9AFCa0), [check-in](https://basescan.org/address/0x2275654Cd6c57F439701385B2Ac83d88Cc68A254).
+
 ```
 USGS + NOAA + Base -> observer -> data/ (git) -> root -> TelluricLedger
                                                    |-> ForecastArena -> points -> DaySpirit

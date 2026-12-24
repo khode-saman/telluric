@@ -3,9 +3,11 @@
   "chainId": 8453,
   "explorer": "https://basescan.org/address/",
   "addresses": {
-    "TelluricLedger": "",
-    "ForecastArena": "",
-    "DaySpirit": "",
-    "DailyCheckIn": ""
-  }
+    "TelluricLedger": "0xb9d12842354995a8acC91E256336c4C679cc26A3",
+    "ForecastArena": "0x6a1bECdA447A73F90644db514FF5b79171534EE8",
+    "DaySpirit": "0x2C154913ea8D736Af7305CA9C1643F8FBa9AFCa0",
+    "DailyCheckIn": "0x2275654Cd6c57F439701385B2Ac83d88Cc68A254"
+  },
+  "guardian": "0xd35aEdC0bDd9A68D24D44B1b4237E54F43Efe07f",
+  "reporter": "0xfdB2540417439d4Ef0977005760e6a1C1B4Ec4Bc"
 }
