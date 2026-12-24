@@ -39,3 +39,26 @@ jobs:
           while read -r name address; do
             forge verify-contract "$address" "src/$name.sol:$name" --chain 8453 --verifier sourcify --watch < /dev/null
           done
+      - name: Publish the source on BaseScan
+        env:
+          ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
+        run: |
+          get() { python3 -c 'import json,sys; d=json.load(open("site/contracts.json")); print({**d["addresses"],**d}[sys.argv[1]])' "$1"; }
+          L=$(get TelluricLedger) A=$(get ForecastArena) S=$(get DaySpirit) C=$(get DailyCheckIn)
+          # The ledger was created with its first reporter, not the current one.
+          ledger=$(cast abi-encode 'c(address,address)' "$(get guardian)" "$(get firstReporter)")
+          arena=$(cast abi-encode 'c(address)' "$L")
+          spirit=$(cast abi-encode 'c(address,address)' "$L" "$A")
+          run() {
+            if [[ -z "$ETHERSCAN_API_KEY" ]]; then
+              forge verify-contract "$@" --chain 8453 --show-standard-json-input > /dev/null && echo "ready $2"
+            else
+              forge verify-contract "$@" --chain 8453 --verifier etherscan --etherscan-api-key "$ETHERSCAN_API_KEY" --watch
+              sleep 2
+            fi
+          }
+          run "$L" src/TelluricLedger.sol:TelluricLedger --constructor-args "$ledger"
+          run "$A" src/ForecastArena.sol:ForecastArena --constructor-args "$arena"
+          run "$S" src/DaySpirit.sol:DaySpirit --constructor-args "$spirit"
+          run "$C" src/DailyCheckIn.sol:DailyCheckIn
+          if [[ -z "$ETHERSCAN_API_KEY" ]]; then echo "::warning::ETHERSCAN_API_KEY is not set, so BaseScan was skipped."; fi
