@@ -69,13 +69,49 @@ contract TelluricLedger {
         return keccak256(bytes.concat(keccak256(abi.encode(day, key, value))));
     }
 
+    /// @notice The eight metrics in tree order, which is alphabetical.
+    function keyAt(uint256 i) public pure returns (bytes32) {
+        return [
+            bytes32("BASE_FEE"),
+            "BASE_FEE_PEAK",
+            "BASE_LOAD",
+            "BASE_TX",
+            "KP_MAX",
+            "KP_MEAN",
+            "QUAKE_COUNT",
+            "QUAKE_MAX_MAG"
+        ][i];
+    }
+
+    /// @notice Rebuild a day's root from its eight values, in the order of `keyAt`.
+    function rootOf(uint32 day, uint256[8] calldata values) public pure returns (bytes32) {
+        bytes32[8] memory level;
+        for (uint256 i; i < 8; ++i) {
+            level[i] = leafOf(day, keyAt(i), values[i]);
+        }
+        for (uint256 n = 4; n != 0; n /= 2) {
+            for (uint256 i; i < n; ++i) {
+                level[i] = _pair(level[2 * i], level[2 * i + 1]);
+            }
+        }
+        return level[0];
+    }
+
+    /// @notice True only if the day is final and all eight values are what was recorded.
+    function verifyDay(uint32 day, uint256[8] calldata values) external view returns (bool) {
+        return isFinal(day) && rootOf(day, values) == entries[day].root;
+    }
+
+    function _pair(bytes32 a, bytes32 b) private pure returns (bytes32) {
+        return a < b ? keccak256(abi.encode(a, b)) : keccak256(abi.encode(b, a));
+    }
+
     /// @notice True only if the day is final and `value` is what was recorded.
     function verify(uint32 day, bytes32 key, uint256 value, bytes32[] calldata proof) external view returns (bool) {
         if (!isFinal(day)) return false;
         bytes32 h = leafOf(day, key, value);
         for (uint256 i; i < proof.length; ++i) {
-            bytes32 p = proof[i];
-            h = h < p ? keccak256(abi.encode(h, p)) : keccak256(abi.encode(p, h));
+            h = _pair(h, proof[i]);
         }
         return h == entries[day].root;
     }

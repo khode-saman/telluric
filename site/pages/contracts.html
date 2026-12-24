@@ -1,7 +1,7 @@
 <!-- title: Contracts -->
-<!-- description: Four contracts that give the diary memory, foresight, solidarity and art. -->
+<!-- description: Four contracts that give the diary memory, foresight, art and presence. -->
 <h1>Contracts</h1>
-<p class="lede">Four contracts live off the diary. Only the first one receives data; the other three check everything against it.</p>
+<p class="lede">Four contracts live off the diary. The first receives the data, two check everything against it, and the last counts who came by. None of them holds money.</p>
 <p class="gap soft" id="network"></p>
 <div id="contracts"></div>
 <section>
@@ -10,7 +10,7 @@
     <li>After midnight UTC the bot reads USGS, NOAA and Base for the day that just ended.</li>
     <li>Eight numbers are hashed into one Merkle root, and the raw data is published on GitHub.</li>
     <li>The root is posted to TelluricLedger. For 24 hours a guardian can correct a mistake; then it is frozen.</li>
-    <li>Anyone can prove a single number to the other contracts with a short proof, without posting the rest.</li>
+    <li>Anyone can rebuild the root from the eight numbers, or prove a single one with a short proof.</li>
   </ol>
 </section>
 <section>

@@ -1,0 +1,32 @@
+<!-- title: Take part -->
+<!-- description: Sign the diary, forecast tomorrow and earn the spirit of a day. Free apart from the network fee. -->
+<h1>Take part</h1>
+<p class="lede">Sign the diary, forecast tomorrow and earn the spirit of a day. Free apart from Base's network fee. The contracts are unaudited, but they never hold your money.</p>
+<p id="closed" class="notice" hidden>The contracts are not on Base yet. This page opens when they are.</p>
+<div id="open" hidden>
+  <div class="bar"><p id="who" role="status">Connect a wallet to begin.</p><button id="connect">Connect wallet</button></div>
+  <div id="wallets" class="row"></div>
+  <div class="stats" id="mine" hidden></div>
+  <p id="message" class="notice" role="status" hidden></p>
+  <section>
+    <h2>Sign today's page</h2>
+    <p class="soft gap measure">Once per UTC day. Miss a whole day and the streak starts again.</p>
+    <p class="gap"><button id="checkin" disabled>Check in</button></p>
+  </section>
+  <section>
+    <h2 id="ftitle">Forecast tomorrow</h2>
+    <p class="soft gap measure">The numbers start at the last recorded day. Change what you think will change, then seal. Nobody can read a sealed forecast. Open it about two days later, once the day is measured and final, to collect up to 8000 points.</p>
+    <form id="sheet"><div class="fields" id="fields"></div><button id="seal" disabled>Seal forecast</button></form>
+  </section>
+  <section>
+    <h2>Your sealed forecasts</h2>
+    <p class="soft gap measure">Your numbers are kept only in this browser. Without them a forecast cannot be opened, so download a copy if you may switch devices.</p>
+    <div class="scroll gap" id="sheets"></div>
+    <div class="row gap"><button id="save">Download a copy</button><label class="button">Restore from a copy<input id="restore" type="file" accept="application/json" hidden></label></div>
+  </section>
+  <section>
+    <h2>Summon a spirit</h2>
+    <p class="soft gap measure">Spend 6000 points to hold the drawing of one recorded day. There is only one for each day, and it cannot be sold or moved.</p>
+    <div class="spirit gap"><img id="art" alt=""><div><label for="day">Day</label><select id="day"></select><p id="holder" class="soft gap"></p><button id="summon" class="gap" disabled>Summon</button></div></div>
+  </section>
+</div>

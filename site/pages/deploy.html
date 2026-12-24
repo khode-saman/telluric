@@ -1,0 +1,32 @@
+<!-- title: Deploy -->
+<!-- description: Deploys a copy of the Telluric contracts to Base from your own wallet. -->
+<div dir="rtl" lang="fa" class="deploy">
+  <h1>دیپلوی روی Base</h1>
+  <p class="lede">چهار قرارداد با کیف‌پول خودت روی شبکه‌ی اصلی Base ساخته می‌شوند. کلید خصوصی هیچ‌جا وارد نمی‌شود؛ هر تراکنش را خودت در کیف‌پول تأیید می‌کنی.</p>
+  <p class="notice">قراردادها بعد از دیپلوی قابل تغییر نیستند و audit نشده‌اند.</p>
+  <section>
+    <h2>۱. کیف‌پول مدیر</h2>
+    <p class="soft gap">کیف‌پولی که وصل می‌کنی مدیر دائمی می‌شود. فقط او می‌تواند ربات را عوض کند یا داده‌ی اشتباه را تا ۲۴ ساعت اصلاح کند.</p>
+    <p class="gap"><button id="connect">اتصال کیف‌پول</button></p><div id="wallets" class="row"></div>
+    <p class="gap" id="who" role="status"></p>
+  </section>
+  <section>
+    <h2>۲. آدرس کیف‌پول ربات</h2>
+    <p class="soft gap">یک حساب جدا فقط برای ربات بساز و آدرس عمومی‌اش را بگذار، نه کلید خصوصی.</p>
+    <label class="gap field">آدرس ربات<input id="reporter" dir="ltr" placeholder="0x…" autocomplete="off" spellcheck="false"></label>
+    <p class="gap"><button id="estimate" disabled>محاسبه‌ی هزینه</button></p>
+    <p class="gap" id="cost" role="status"></p>
+  </section>
+  <section>
+    <h2>۳. دیپلوی</h2>
+    <p class="soft gap">چهار تأیید پشت سر هم. اگر وسط کار صفحه بسته شد، برگرد و ادامه بده؛ قراردادهای ساخته‌شده دوباره ساخته نمی‌شوند.</p>
+    <p class="gap"><button id="deploy" disabled>شروع دیپلوی</button></p>
+    <div id="steps" class="gap" dir="ltr"></div>
+    <p id="message" class="notice" role="status" hidden></p>
+  </section>
+  <section id="result" hidden>
+    <h2>۴. این متن را برای Claude بفرست</h2>
+    <pre id="json" dir="ltr"></pre>
+    <button id="copy">کپی</button>
+  </section>
+</div>

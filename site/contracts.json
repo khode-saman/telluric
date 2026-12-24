@@ -1,10 +1,11 @@
 {
-  "network": "Base Sepolia",
-  "explorer": "https://sepolia.basescan.org/address/",
+  "network": "Base",
+  "chainId": 8453,
+  "explorer": "https://basescan.org/address/",
   "addresses": {
     "TelluricLedger": "",
     "ForecastArena": "",
-    "ResilienceFund": "",
-    "DaySpirit": ""
+    "DaySpirit": "",
+    "DailyCheckIn": ""
   }
 }

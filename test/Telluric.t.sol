@@ -4,8 +4,8 @@ pragma solidity 0.8.28;
 import {Test, stdJson} from "forge-std/Test.sol";
 import {TelluricLedger} from "../src/TelluricLedger.sol";
 import {ForecastArena} from "../src/ForecastArena.sol";
-import {ResilienceFund} from "../src/ResilienceFund.sol";
 import {DaySpirit} from "../src/DaySpirit.sol";
+import {DailyCheckIn} from "../src/DailyCheckIn.sol";
 
 /// Runs the whole protocol on the observer's own output: the newest real day
 /// when there is one, otherwise a synthetic fixture.
@@ -14,22 +14,23 @@ contract TelluricTest is Test {
 
     TelluricLedger ledger;
     ForecastArena arena;
-    ResilienceFund fund;
     DaySpirit spirit;
+    DailyCheckIn checkIn;
 
     address guardian = makeAddr("guardian");
     address reporter = makeAddr("reporter");
     address alice = makeAddr("alice");
-    address village = makeAddr("village");
+    address bob = makeAddr("bob");
 
     string json;
     uint32 day;
     bytes32 root;
+    // Tree order, as in ledger.keyAt.
     bytes32[8] keys = [
-        bytes32("QUAKE_COUNT"), "QUAKE_MAX_MAG", "KP_MAX", "KP_MEAN", "BASE_TX", "BASE_LOAD", "BASE_FEE", "BASE_FEE_PEAK"
+        bytes32("BASE_FEE"), "BASE_FEE_PEAK", "BASE_LOAD", "BASE_TX", "KP_MAX", "KP_MEAN", "QUAKE_COUNT", "QUAKE_MAX_MAG"
     ];
     string[8] names =
-        ["QUAKE_COUNT", "QUAKE_MAX_MAG", "KP_MAX", "KP_MEAN", "BASE_TX", "BASE_LOAD", "BASE_FEE", "BASE_FEE_PEAK"];
+        ["BASE_FEE", "BASE_FEE_PEAK", "BASE_LOAD", "BASE_TX", "KP_MAX", "KP_MEAN", "QUAKE_COUNT", "QUAKE_MAX_MAG"];
 
     function setUp() public {
         json = vm.readFile(vm.exists("data/latest.json") ? "data/latest.json" : "test/fixtures/synthetic.json");
@@ -38,8 +39,8 @@ contract TelluricTest is Test {
         vm.warp((uint256(day) - 1) * 1 days);
         ledger = new TelluricLedger(guardian, reporter);
         arena = new ForecastArena(ledger);
-        fund = new ResilienceFund(ledger, guardian);
         spirit = new DaySpirit(ledger, arena);
+        checkIn = new DailyCheckIn();
     }
 
     function value(uint256 i) internal view returns (uint256) {
@@ -48,6 +49,12 @@ contract TelluricTest is Test {
 
     function proof(uint256 i) internal view returns (bytes32[] memory) {
         return json.readBytes32Array(string.concat(".proofs.", names[i]));
+    }
+
+    function values() internal view returns (uint256[8] memory v) {
+        for (uint256 i; i < 8; ++i) {
+            v[i] = value(i);
+        }
     }
 
     function finalizeDay() internal {
@@ -104,143 +111,171 @@ contract TelluricTest is Test {
         ledger.correct(day, "late");
     }
 
+    function test_wholeDayRebuildsTheRoot() public {
+        uint256[8] memory v = values();
+        assertEq(ledger.rootOf(day, v), root);
+        assertFalse(ledger.verifyDay(day, v), "not posted");
+        finalizeDay();
+        assertTrue(ledger.verifyDay(day, v));
+        assertFalse(ledger.verifyDay(day + 1, v));
+        for (uint256 i; i < 8; ++i) {
+            assertEq(ledger.keyAt(i), keys[i]);
+            v[i] += 1;
+            assertFalse(ledger.verifyDay(day, v));
+            v[i] -= 1;
+        }
+    }
+
     // --- arena
 
-    function commitPerfect(address who) internal {
-        vm.startPrank(who);
-        for (uint256 i; i < 8; ++i) {
-            arena.commit(day, keys[i], arena.commitmentOf(who, day, keys[i], value(i), "salt"));
-        }
-        vm.stopPrank();
+    function commit(address who, uint256[8] memory v) internal {
+        bytes32 c = arena.commitmentOf(who, day, v, "salt");
+        vm.prank(who);
+        arena.commit(day, c);
     }
 
-    function revealPerfect(address who) internal {
-        for (uint256 i; i < 8; ++i) {
-            vm.prank(who);
-            arena.reveal(day, keys[i], value(i), "salt", value(i), proof(i));
-        }
-    }
-
-    function test_perfectForecastAndNoDoubleReveal() public {
-        commitPerfect(alice);
+    function test_perfectSheetAndNoDoubleReveal() public {
+        uint256[8] memory v = values();
+        commit(alice, v);
         finalizeDay();
-        revealPerfect(alice);
+        vm.startPrank(alice);
+        assertEq(arena.reveal(day, v, "salt", v), 8000);
         assertEq(arena.pointsOf(alice), 8000);
         assertEq(arena.accuracyOf(alice), 1000);
-        uint256 v = value(0);
-        bytes32[] memory p = proof(0);
-        vm.prank(alice);
         vm.expectRevert(ForecastArena.BadReveal.selector);
-        arena.reveal(day, keys[0], v, "salt", v, p);
-    }
-
-    function test_unrevealedForecastLowersAccuracy() public {
-        commitPerfect(alice);
-        finalizeDay();
-        vm.prank(alice);
-        arena.reveal(day, keys[0], value(0), "salt", value(0), proof(0));
-        assertEq(arena.accuracyOf(alice), 125);
-    }
-
-    function test_cannotCommitOnceDayStarted() public {
-        vm.warp(uint256(day) * 1 days);
+        arena.reveal(day, v, "salt", v);
         vm.expectRevert(ForecastArena.TooLate.selector);
-        arena.commit(day, keys[0], "x");
+        arena.commit(day, "again");
     }
 
-    function test_cannotLieAboutActual() public {
-        commitPerfect(alice);
+    function test_hiddenSheetLowersAccuracy() public {
+        uint256[8] memory v = values();
+        bytes32 c = arena.commitmentOf(alice, day, v, "salt");
+        vm.startPrank(alice);
+        arena.commit(day, c);
+        arena.commit(day + 1, "never opened");
+        vm.stopPrank();
         finalizeDay();
-        uint256 v = value(0);
-        bytes32[] memory p = proof(0);
         vm.prank(alice);
-        vm.expectRevert(ForecastArena.BadProof.selector);
-        arena.reveal(day, keys[0], v, "salt", v + 1, p);
+        arena.reveal(day, v, "salt", v);
+        assertEq(arena.accuracyOf(alice), 500);
+    }
+
+    function test_commitRules() public {
+        vm.expectRevert(ForecastArena.EmptyCommitment.selector);
+        arena.commit(day, 0);
+        arena.commit(day, "x");
+        vm.expectRevert(ForecastArena.AlreadyCommitted.selector);
+        arena.commit(day, "y");
+        vm.warp(uint256(day) * 1 days);
+        vm.prank(bob);
+        vm.expectRevert(ForecastArena.TooLate.selector);
+        arena.commit(day, "x");
+    }
+
+    function test_revealRules() public {
+        uint256[8] memory v = values();
+        commit(alice, v);
+        vm.prank(alice);
+        vm.expectRevert(ForecastArena.WrongValues.selector);
+        arena.reveal(day, v, "salt", v);
+        finalizeDay();
+        vm.prank(bob);
+        vm.expectRevert(ForecastArena.BadReveal.selector);
+        arena.reveal(day, v, "salt", v);
+        uint256[8] memory lie = values();
+        lie[3] += 1;
+        vm.startPrank(alice);
+        vm.expectRevert(ForecastArena.BadReveal.selector);
+        arena.reveal(day, lie, "salt", v);
+        vm.expectRevert(ForecastArena.WrongValues.selector);
+        arena.reveal(day, v, "salt", lie);
+    }
+
+    /// A copied commitment is useless: the committer's address is part of the hash.
+    function test_copiedCommitmentCannotBeRevealed() public {
+        uint256[8] memory v = values();
+        commit(alice, v);
+        bytes32 copied = arena.commitments(alice, day);
+        vm.prank(bob);
+        arena.commit(day, copied);
+        finalizeDay();
+        vm.prank(bob);
+        vm.expectRevert(ForecastArena.BadReveal.selector);
+        arena.reveal(day, v, "salt", v);
     }
 
     function testFuzz_scoreBounded(uint256 f, uint256 a, uint256 i) public view {
-        uint256 s = arena.score(keys[bound(i, 0, 7)], f, a);
+        uint256 s = arena.score(bound(i, 0, 7), f, a);
         assertLe(s, 1000);
         assertEq(s == 1000, f == a);
     }
 
-    // --- fund
-
-    function openCovenant(uint256 threshold) internal returns (uint256 id) {
-        vm.prank(guardian);
-        id = fund.open(payable(village), "KP_MEAN", threshold, 1 ether, 7);
-    }
-
-    function test_paysOncePerCooldown() public {
-        if (value(3) == 0) return; // a perfectly quiet day has nothing to insure
-        uint256 id = openCovenant(value(3));
-        vm.deal(address(fund), 5 ether);
-        finalizeDay();
-        fund.trigger(id, day, value(3), proof(3));
-        assertEq(village.balance, 1 ether);
-        uint256 v = value(3);
-        bytes32[] memory p = proof(3);
-        vm.expectRevert(ResilienceFund.DayNotCovered.selector);
-        fund.trigger(id, day, v, p);
-    }
-
-    function test_calmDayPaysNothing() public {
-        uint256 id = openCovenant(value(3) + 1);
-        vm.deal(address(fund), 5 ether);
-        finalizeDay();
-        uint256 v = value(3);
-        bytes32[] memory p = proof(3);
-        vm.expectRevert(ResilienceFund.BelowThreshold.selector);
-        fund.trigger(id, day, v, p);
-        vm.expectRevert(ResilienceFund.BadProof.selector);
-        fund.trigger(id, day, v + 1, p);
-    }
-
-    function test_cannotInsureTheCurrentDay() public {
-        vm.warp(uint256(day) * 1 days + 1);
-        uint256 id = openCovenant(1);
-        vm.deal(address(fund), 5 ether);
-        finalizeDay();
-        uint256 v = value(3);
-        bytes32[] memory p = proof(3);
-        vm.expectRevert(ResilienceFund.DayNotCovered.selector);
-        fund.trigger(id, day, v, p);
-    }
-
     // --- spirit
 
-    function summon(address who) internal {
-        DaySpirit.Traits memory t = DaySpirit.Traits(uint32(value(0)), uint32(value(1)), uint32(value(2)), uint32(value(5)));
-        bytes32[][4] memory proofs = [proof(0), proof(1), proof(2), proof(5)];
+    function earn(address who) internal {
+        uint256[8] memory v = values();
+        commit(who, v);
+        finalizeDay();
         vm.prank(who);
-        spirit.summon(day, t, proofs);
+        arena.reveal(day, v, "salt", v);
     }
 
     function test_drawingMatchesObserver() public view {
-        DaySpirit.Traits memory t = DaySpirit.Traits(uint32(value(0)), uint32(value(1)), uint32(value(2)), uint32(value(5)));
+        DaySpirit.Traits memory t =
+            DaySpirit.Traits(uint32(value(6)), uint32(value(7)), uint32(value(4)), uint32(value(2)));
         assertEq(spirit.draw(day, t), json.readString(".svg"));
     }
 
     function test_summonSpendsPointsAndIsSoulbound() public {
-        commitPerfect(alice);
-        finalizeDay();
-        revealPerfect(alice);
-        summon(alice);
+        uint256[8] memory v = values();
+        earn(alice);
+        vm.startPrank(alice);
+        spirit.summon(day, v);
         assertEq(spirit.ownerOf(day), alice);
         assertEq(spirit.balanceOf(alice), 1);
         assertEq(spirit.pointsSpent(alice), 6000);
+        (uint32 quakes,, uint32 kp,) = spirit.traits(day);
+        assertEq(quakes, v[6]);
+        assertEq(kp, v[4]);
         assertGt(bytes(spirit.tokenURI(day)).length, 100);
-        vm.prank(alice);
         vm.expectRevert(DaySpirit.Soulbound.selector);
-        spirit.transferFrom(alice, village, day);
+        spirit.transferFrom(alice, bob, day);
+        vm.expectRevert(DaySpirit.AlreadySummoned.selector);
+        spirit.summon(day, v);
     }
 
-    function test_summonNeedsPoints() public {
-        finalizeDay();
-        DaySpirit.Traits memory t = DaySpirit.Traits(uint32(value(0)), uint32(value(1)), uint32(value(2)), uint32(value(5)));
-        bytes32[][4] memory proofs = [proof(0), proof(1), proof(2), proof(5)];
-        vm.prank(alice);
+    function test_summonRules() public {
+        uint256[8] memory v = values();
+        earn(alice);
+        vm.prank(bob);
         vm.expectRevert(DaySpirit.NotEnoughPoints.selector);
-        spirit.summon(day, t, proofs);
+        spirit.summon(day, v);
+        v[0] += 1;
+        vm.prank(alice);
+        vm.expectRevert(DaySpirit.WrongValues.selector);
+        spirit.summon(day, v);
+    }
+
+    // --- check-in
+
+    function test_streak() public {
+        vm.startPrank(alice);
+        assertEq(checkIn.checkIn(), 1);
+        vm.expectRevert(DailyCheckIn.AlreadyCheckedIn.selector);
+        checkIn.checkIn();
+        skip(1 days);
+        assertEq(checkIn.streakOf(alice), 1, "still alive the next day");
+        assertEq(checkIn.checkIn(), 2);
+        skip(2 days);
+        assertEq(checkIn.streakOf(alice), 0, "a whole day was missed");
+        assertEq(checkIn.checkIn(), 1);
+        (uint32 last, uint32 streak, uint32 best, uint32 total) = checkIn.visitors(alice);
+        assertEq(last, checkIn.today());
+        assertEq(streak, 1);
+        assertEq(best, 2);
+        assertEq(total, 3);
+        assertEq(checkIn.signaturesOn(last), 1);
+        assertEq(checkIn.streakOf(bob), 0);
     }
 }

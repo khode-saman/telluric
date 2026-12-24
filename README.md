@@ -41,16 +41,15 @@ Merkle root: `0x997aa294f338df0191a8c6564f319b615ced57b558a1c70150f6da803c319af6
 |---|---|
 | [`TelluricLedger`](src/TelluricLedger.sol) | **Memory.** One Merkle root per day, open to correction for 24 hours, then immutable. |
 | [`ForecastArena`](src/ForecastArena.sol) | **Foresight.** Commit–reveal forecasts for non-transferable points. Unrevealed forecasts count against you. |
-| [`ResilienceFund`](src/ResilienceFund.sol) | **Solidarity.** A donated pool that pays a beneficiary when a recorded value crosses a threshold. |
 | [`DaySpirit`](src/DaySpirit.sol) | **Art.** One soulbound token per day, drawn on-chain from that day's measurements and bought with forecasting points. |
+| [`DailyCheckIn`](src/DailyCheckIn.sol) | **Presence.** One signature per address per day, and a streak. |
 
 ```
 USGS + NOAA + Base -> observer -> data/ (git) -> root -> TelluricLedger
                                                    |-> ForecastArena -> points -> DaySpirit
-                                                   |-> ResilienceFund -> payout
 ```
 
-The observer is Python with no dependencies. The Solidity tests replay the observer's newest output through all four contracts, so a mismatch in hashing, proofs or drawing fails the daily run before anything is committed.
+The observer is Python with no dependencies. The Solidity tests replay the observer's newest output through the contracts, so a mismatch in hashing, proofs or drawing fails the daily run before anything is committed.
 
 ## What is automated
 
@@ -87,21 +86,22 @@ python3 -m unittest observer.tests.test_observer
 python3 -m observer.run
 ```
 
-Deploy to a testnet:
+Deploy your own copy with a browser wallet at [/deploy](https://telluric-seven.vercel.app/deploy), or from the command line:
 
 ```sh
-GUARDIAN=0x... REPORTER=0x... forge script script/Deploy.s.sol --rpc-url $RPC_URL --broadcast --account <keystore>
+GUARDIAN=0x... REPORTER=0x... forge script script/Deploy.s.sol --rpc-url $RPC_URL --broadcast --account <keystore> --sender 0x...
 ```
+
+After changing a contract, run `forge build && python3 site/bytecode.py` so the deploy page stays in step.
 
 ## Limits
 
-- Unaudited. Do not put real money in it. The deploy script skips `ResilienceFund` on Base mainnet.
+- Unaudited. No contract holds money.
 - An independent project, not affiliated with or endorsed by Base.
 - Base values are estimates from sampled blocks, not full counts.
 - The reporter and guardian are trusted. Anyone can compare a root with the public sources, but the chain cannot.
 - USGS revises its catalogue; the diary keeps what was known on the day it was recorded.
 - Points resist hiding bad forecasts, not one person using many addresses.
-- Fund triggers are global, so they say nothing about damage at a particular place.
 
 ## License
 

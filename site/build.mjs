@@ -19,13 +19,14 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
 cpSync(join(root, "site/assets"), join(out, "assets"), { recursive: true });
 
-const NAV = [["index", "Today"], ["earth", "Earth"], ["base", "Base"], ["forecasts", "Forecasts"], ["archive", "Archive"], ["contracts", "Contracts"]];
+const NAV = [["index", "Today"], ["earth", "Earth"], ["base", "Base"], ["forecasts", "Forecasts"], ["archive", "Archive"], ["contracts", "Contracts"], ["play", "Take part"]];
 const layout = readFileSync(join(root, "site/layout.html"), "utf8");
-for (const [name] of NAV) {
+for (const name of [...NAV.map(([n]) => n), "deploy"]) {
   const body = readFileSync(join(root, `site/pages/${name}.html`), "utf8");
   const meta = (k) => body.match(new RegExp(`<!-- ${k}: (.*) -->`))[1];
   const nav = NAV.map(([n, t]) => `<a href="/${n === "index" ? "" : n}"${n === name ? ' aria-current="page"' : ""}>${t}</a>`).join("");
-  const fill = { title: meta("title"), description: meta("description"), nav, body, name };
+  const robots = name === "deploy" ? '<meta name="robots" content="noindex">\n' : "";
+  const fill = { title: meta("title"), description: meta("description"), nav, body, name, robots };
   writeFileSync(join(out, `${name}.html`), layout.replace(/{{(\w+)}}/g, (_, k) => fill[k]));
 }
 if (existsSync(join(root, "docs/days"))) cpSync(join(root, "docs/days"), join(out, "days"), { recursive: true });
@@ -36,5 +37,6 @@ writeFileSync(join(out, "data.json"), JSON.stringify({
   scoreboard: read("data/scoreboard.json"),
   release: read("data/base-release.json"),
   contracts: read("site/contracts.json"),
+  builderCode: read("site/base.json").builderCode,
 }));
 console.log(`built ${days.length} days`);

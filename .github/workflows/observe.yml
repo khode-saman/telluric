@@ -56,10 +56,8 @@ jobs:
           git commit -F "$RUNNER_TEMP/message"
           git pull --rebase
           git push
-      - name: Post roots on-chain (only if configured)
-        if: steps.gate.outputs.run == 'true' && vars.LEDGER_ADDRESS != ''
+      - name: Post roots on-chain
+        if: steps.gate.outputs.run == 'true'
         env:
-          LEDGER_ADDRESS: ${{ vars.LEDGER_ADDRESS }}
-          RPC_URL: ${{ secrets.RPC_URL }}
           REPORTER_KEY: ${{ secrets.REPORTER_KEY }}
         run: observer/post.sh

@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
-# Post recent roots that are not on-chain yet. Needs RPC_URL, LEDGER_ADDRESS, REPORTER_KEY.
+# Post recent roots that are not on-chain yet. Needs REPORTER_KEY; the address comes from site/contracts.json.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+RPC_URL=${RPC_URL:-https://mainnet.base.org}
+LEDGER_ADDRESS=$(python3 -c 'import json; print(json.load(open("site/contracts.json"))["addresses"]["TelluricLedger"])')
+if [[ -z "$LEDGER_ADDRESS" ]]; then echo "The ledger is not deployed yet."; exit 0; fi
+if [[ -z "${REPORTER_KEY:-}" ]]; then echo "::warning::REPORTER_KEY is not set, so nothing is posted on-chain."; exit 0; fi
+
 # ERC-8021 attribution: code, its length, schema 0, marker. Contracts ignore the extra bytes.
 suffix=$(python3 -c '
 import json

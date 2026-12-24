@@ -33,7 +33,7 @@ contract DaySpirit {
 
     error AlreadySummoned();
     error NotEnoughPoints();
-    error BadProof();
+    error WrongValues();
     error NoSuchToken();
     error ZeroAddress();
     error Soulbound();
@@ -44,16 +44,18 @@ contract DaySpirit {
     }
 
     /// @notice Spend forecasting points to summon the spirit of a finished day.
-    function summon(uint32 day, Traits calldata t, bytes32[][4] calldata proofs) external {
+    /// @param values The day's eight measurements, in the order of `ledger.keyAt`.
+    function summon(uint32 day, uint256[8] calldata values) external {
         if (_owners[day] != address(0)) revert AlreadySummoned();
         uint256 spent = pointsSpent[msg.sender] + POINTS_REQUIRED;
         if (arena.pointsOf(msg.sender) < spent) revert NotEnoughPoints();
-        if (
-            !ledger.verify(day, "QUAKE_COUNT", t.quakes, proofs[0])
-                || !ledger.verify(day, "QUAKE_MAX_MAG", t.maxMag, proofs[1])
-                || !ledger.verify(day, "KP_MAX", t.kpMax, proofs[2])
-                || !ledger.verify(day, "BASE_LOAD", t.baseLoad, proofs[3])
-        ) revert BadProof();
+        if (!ledger.verifyDay(day, values)) revert WrongValues();
+        Traits memory t = Traits({
+            quakes: uint32(values[6]),
+            maxMag: uint32(values[7]),
+            kpMax: uint32(values[4]),
+            baseLoad: uint32(values[2])
+        });
         pointsSpent[msg.sender] = spent;
         _owners[day] = msg.sender;
         _balances[msg.sender] += 1;
