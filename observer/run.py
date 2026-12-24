@@ -193,6 +193,15 @@ def observe(root, today, get_quakes, get_kp, get_pulse, release=None):
     return new
 
 
+def overdue(root, today):
+    """A quiet run is normal; falling more than a day behind is not, so make it fail visibly."""
+    days = load_days(root)
+    last = date.fromisoformat(days[-1]["date"]) if days else None
+    if last is None or (today - last).days > 2:
+        return f"The diary is behind: last recorded day is {last}, today is {today}."
+    return None
+
+
 def commit_message(new):
     r = new[-1]
     m = r["metrics"]
@@ -210,6 +219,10 @@ def main():
     print(f"recorded {len(new)} day(s)")
     if new and args.message:
         args.message.write_text(commit_message(new))
+    if not new:
+        problem = overdue(ROOT, today)
+        if problem:
+            raise SystemExit(f"::error::{problem}")
 
 
 if __name__ == "__main__":

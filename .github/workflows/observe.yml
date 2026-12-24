@@ -2,8 +2,13 @@ name: Daily observation
 
 on:
   schedule:
-    - cron: "23 6 * * *"
-    - cron: "41 15 * * *" # retry; does nothing if the morning run succeeded
+    # GitHub often starts scheduled runs hours late and a source can be slow, so
+    # there are several attempts. Once a day is recorded, the rest do nothing.
+    - cron: "17 1 * * *"
+    - cron: "43 4 * * *"
+    - cron: "23 8 * * *"
+    - cron: "41 12 * * *"
+    - cron: "19 16 * * *"
   workflow_dispatch:
 
 permissions:

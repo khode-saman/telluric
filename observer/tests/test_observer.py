@@ -123,6 +123,12 @@ class Observer(unittest.TestCase):
         self.assertEqual(len(run.observe(self.root, self.today, fake_quakes, kp, flaky)), 3)
         self.assertEqual(len(run.observe(self.root, self.today, fake_quakes, kp, fake_pulse)), 2)
 
+    def test_overdue_only_when_more_than_a_day_behind(self):
+        self.observe(self.today)
+        self.assertIsNone(run.overdue(self.root, self.today))
+        self.assertIsNone(run.overdue(self.root, self.today + timedelta(days=1)))
+        self.assertIn("behind", run.overdue(self.root, self.today + timedelta(days=2)))
+
     def test_score_bounds(self):
         self.assertEqual(models.score("BASE_FEE", 50, 100), 500)
         self.assertEqual(models.score("BASE_FEE", 0, 0), 1000)
