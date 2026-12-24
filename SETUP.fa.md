@@ -1,28 +1,35 @@
-# راه‌اندازی
+# راهنمای نگهداری
 
-۱. در گیت‌هاب یک ریپوی **خالی و عمومی** به نام `telluric` بساز و در پوشه‌ی پروژه اجرا کن:
+ربات از قبل راه‌اندازی شده و هر روز خودکار کار می‌کند. برای کار روزانه لازم نیست چیزی تنظیم کنی.
 
-```sh
-git init -b main
-git add .
-git commit -m "Telluric: planetary ledger, forecast arena, resilience fund, day spirits"
-git remote add origin https://github.com/USERNAME/telluric.git
-git push -u origin main
-```
+## چک کردن ربات
 
-۲. در `Settings → Secrets and variables → Actions → Variables` این‌ها را بساز:
+- **Commits:** هر روز یک کامیت با عنوان `data: ...` می‌آید. تاریخ داخل عنوان، روز قبل (UTC) است.
+- **Actions → Daily observation:** قرمز یعنی مشکلی هست. سبز یعنی اجرا بی‌خطا بوده، نه اینکه حتماً کامیت زده.
+- ربات روزی پنج بار تلاش می‌کند. بعد از ثبت داده‌ی روز، بقیه‌ی اجراها کاری نمی‌کنند.
+- گیت‌هاب گاهی اجراها را چند ساعت دیر شروع می‌کند. اگر تا آخر روز کامیتی نیامد، **Run workflow** را بزن.
 
-| نام | مقدار |
+## تنظیمات اختیاری
+
+در `Settings → Secrets and variables → Actions → Variables`:
+
+| نام | کاربرد |
 |---|---|
-| `COMMIT_NAME` | نام خودت |
-| `COMMIT_EMAIL` | ایمیل ثبت‌شده در گیت‌هاب یا ایمیل noreply حساب |
-| `OBSERVE_UNTIL` | اختیاری؛ تاریخ پایان، پیش‌فرض `2027-12-22` |
+| `OBSERVE_UNTIL` | تاریخ پایان کار ربات؛ پیش‌فرض `2027-12-22` |
+| `COMMIT_NAME` و `COMMIT_EMAIL` | نام و ایمیل کامیت‌های روزانه؛ اگر نام ریپو عوض شد، این دو را بساز |
 
-بدون `COMMIT_EMAIL` کامیت‌ها به نام ربات گیت‌هاب ثبت می‌شوند و در نمودار تو نمی‌آیند.
+## ثبت روی بلاکچین
 
-۳. در تب **Actions**، ورک‌فلوی **Daily observation** را باز کن و **Run workflow** را بزن.
+بعد از دیپلوی قراردادها (دستور در README):
 
-## اختیاری: ثبت روی تست‌نت
+| نوع | نام | مقدار |
+|---|---|---|
+| Variable | `LEDGER_ADDRESS` | آدرس قرارداد TelluricLedger |
+| Secret | `RPC_URL` | آدرس RPC همان شبکه |
+| Secret | `REPORTER_KEY` | کلید خصوصی کیف‌پول ربات |
 
-قراردادها را طبق README دیپلوی کن. بعد متغیر `LEDGER_ADDRESS` و دو Secret با نام `RPC_URL` و `REPORTER_KEY` بساز.
-برای `REPORTER_KEY` فقط یک کیف‌پول جدید و مخصوص تست‌نت استفاده کن.
+برای ربات یک کیف‌پول جدا بساز و فقط کمی ETH برای کارمزد در آن بگذار. کلید مدیر (`GUARDIAN`) را هیچ‌وقت به گیت‌هاب نده.
+
+## ثبت در داشبورد Base
+
+مقدار `base:app_id` و Builder Code را در `site/base.json` بگذار. اولی مالکیت دامنه را ثابت می‌کند و دومی تراکنش‌های ربات را به پروژه وصل می‌کند.
