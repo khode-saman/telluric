@@ -1,0 +1,33 @@
+<!-- title: Your mark on Base -->
+<!-- description: Every transaction and every fee your wallet has left on Base, and what the Earth was doing when it arrived. -->
+<div class="intro" id="intro">
+<div>
+  <h1>Your mark on Base</h1>
+  <p class="lede">Connect a wallet to see its whole life on Base: transactions, fees, favourites, and what the Earth was doing on the day it arrived.</p>
+  <p class="gap2"><button class="big" id="connect">Connect wallet</button></p>
+  <div id="wallets" class="row"></div>
+  <p class="soft gap measure">Nothing to sign and nothing to pay. Your public address is looked up through Alchemy, public network nodes, DefiLlama and Sourcify.</p>
+</div>
+<figure><img src="/assets/example.png" width="1200" height="675" alt="Example of a finished image: a planet split between Earth and Base, with a wallet's numbers beside it"><figcaption>An example with made-up numbers. Yours is ready to share.</figcaption></figure>
+</div>
+<p id="message" class="notice" role="status" hidden></p>
+<div id="reading" hidden>
+  <canvas id="planet" class="reader" aria-hidden="true"></canvas>
+  <p id="progress" role="status"></p>
+  <progress id="bar" max="1" value="0"></progress>
+</div>
+<div id="result" hidden>
+  <canvas id="card" class="card" width="1200" height="675" role="img"></canvas>
+  <div class="row gap2" id="share">
+    <button class="big" id="native">Share</button>
+    <button id="x">Post on X</button>
+    <button id="copy">Copy image</button>
+    <button id="save">Download</button>
+  </div>
+  <p class="soft gap measure">Only the first and last characters of your address appear on the image. The numbers can still help someone recognise your wallet.</p>
+  <section><h2>The details</h2><dl class="facts gap" id="facts"></dl></section>
+  <div class="split">
+    <section><h2>Where your fees went</h2><div id="platforms" class="bars gap"></div></section>
+    <section><h2>Your networks</h2><p class="soft gap">Transactions sent from this address.</p><div id="networks" class="bars gap"></div></section>
+  </div>
+</div>

@@ -1,25 +1,15 @@
-import { $, el, load, charts, table, long, fail } from "./lib.js";
+import { $, el, load, charts, table, long, brief, fail } from "./lib.js";
+import { watch } from "./live.js";
 
 // --- live view: reads public RPC endpoints directly from the visitor's browser
-const NODES = ["https://mainnet.base.org", "https://base-rpc.publicnode.com"];
-const EVERY = 4000, KEEP = 10;
-const SCAN = "https://basescan.org/";
-const num = (h) => Number(BigInt(h ?? 0));
-const cut = (h) => h.slice(0, 6) + "…" + h.slice(-4);
-let node = 0, seen = [], paused = false, failures = 0, timer;
-
-async function latest() {
-  const r = await fetch(NODES[node], { method: "POST", headers: { "content-type": "application/json" }, signal: AbortSignal.timeout(8000),
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getBlockByNumber", params: ["latest", true] }) });
-  const { result } = await r.json();
-  if (!result) throw new Error("empty answer");
-  return result;
-}
+const KEEP = 10, SCAN = "https://basescan.org/";
+let seen = [];
 const kind = (t) => (t.type === "0x7e" ? "System" : !t.to ? "New contract" : t.input === "0x" ? "Transfer" : "Contract call");
 const eth = (h) => { const v = Number(BigInt(h)) / 1e18; return v === 0 ? "0" : v < 0.0001 ? "<0.0001" : v.toLocaleString("en-US", { maximumFractionDigits: 4 }); };
-const code = (path, h) => el("a", { href: SCAN + path + h }, el("code", {}, cut(h)));
+const code = (path, h) => el("a", { href: SCAN + path + h }, el("code", {}, brief(h)));
 
 function render(b) {
+  seen = [{ ...b, txs: b.txs.length }, ...seen].slice(0, KEEP);
   const last = seen[0], old = seen.at(-1);
   const perBlock = seen.reduce((s, x) => s + x.txs, 0) / seen.length;
   const rate = seen.length > 1 ? (perBlock * (last.n - old.n)) / ((last.at - old.at) / 1000) : null;
@@ -27,38 +17,40 @@ function render(b) {
   $("stats").replaceChildren(...stats.map(([k, v]) => el("div", {}, el("div", { className: "soft" }, k), el("div", { className: "v" }, v))));
   $("blocks").replaceChildren(table(["Block", "Transactions", "Used"], seen.map((x) => [el("a", { href: SCAN + "block/" + x.n }, x.n.toLocaleString("en-US")), x.txs, x.load.toFixed(1) + "%"])));
   $("txtitle").textContent = `Transactions in block ${last.n.toLocaleString("en-US")}`;
-  $("txs").replaceChildren(table(["Transaction", "Type", "From", "To", "ETH"], b.transactions.slice(-KEEP).reverse().map((t) => [code("tx/", t.hash), kind(t), code("address/", t.from), t.to ? code("address/", t.to) : "–", eth(t.value)]), [1, 2, 3]));
+  $("txs").replaceChildren(table(["Transaction", "Type", "From", "To", "ETH"], b.txs.slice(-KEEP).reverse().map((t) => [code("tx/", t.hash), kind(t), code("address/", t.from), t.to ? code("address/", t.to) : "–", eth(t.value)]), [1, 2, 3]));
 }
-async function tick() {
-  clearTimeout(timer);
-  if (paused || document.hidden) return;
-  try {
-    const b = await latest(), n = num(b.number);
-    if (paused) return;
-    if (n > (seen[0]?.n ?? 0)) {
-      seen = [{ n, at: Date.now(), txs: b.transactions.length, load: (num(b.gasUsed) / num(b.gasLimit)) * 100, fee: num(b.baseFeePerGas) / 1e9 }, ...seen].slice(0, KEEP);
-      render(b);
-    }
-    failures = 0;
-    $("status").textContent = "Live from Base mainnet, one block every 4 seconds";
-    $("status").classList.add("live");
-  } catch {
-    failures++;
-    node = (node + 1) % NODES.length;
-    $("status").classList.remove("live");
-    if (failures > 1) $("status").textContent = "The public Base nodes are not answering. Trying again; the daily record below is unaffected.";
+
+// One square per transaction, dropped into the newest column; columns drift left.
+const cv = $("stream"), ctx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let columns = [];
+function drawStream(t) {
+  const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight, s = 9, gap = 3;
+  if (cv.width !== w * d) { cv.width = w * d; cv.height = h * d; }
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "#fff";
+  const rows = Math.floor(h / (s + gap)), age = (c) => t - c.t;
+  columns = columns.filter((c) => age(c) < (w / 14) * 1000 + 8000);
+  for (const c of columns) for (let i = 0; i < c.n; i++) {
+    const col = Math.floor(i / rows), row = i % rows;
+    const fall = still ? 1 : Math.max(0, Math.min(1, (age(c) - i * 35) / 420));
+    if (!fall) continue;
+    ctx.globalAlpha = c.sys && !i ? 0.5 : 1;
+    ctx.fillRect(w - 50 - age(c) * 0.014 + col * (s + gap), (h - gap - s - row * (s + gap)) * fall * fall, s, s);
   }
-  timer = setTimeout(tick, EVERY * Math.min(1 + failures, 8));
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(drawStream);
 }
-$("pause").onclick = () => {
-  paused = !paused;
-  $("pause").textContent = paused ? "Resume" : "Pause";
-  if (paused) { $("status").textContent = "Paused"; $("status").classList.remove("live"); }
-  // Old samples would distort the rate after a break.
-  else { seen = []; tick(); }
-};
-document.addEventListener("visibilitychange", () => { if (!document.hidden && !paused) { seen = []; tick(); } });
-tick();
+requestAnimationFrame(drawStream);
+
+const STATES = { live: "Live from Base mainnet, one block every 4 seconds", paused: "Paused", lost: "The public Base nodes are not answering. Trying again; the daily record below is unaffected." };
+const feed = watch((b) => { columns.push({ t: performance.now(), n: b.txs.length, sys: true }); render(b); }, (s) => {
+  $("status").textContent = STATES[s];
+  $("status").classList.toggle("live", s === "live");
+});
+// Old samples would distort the rate after a break.
+$("pause").onclick = () => { seen = []; $("pause").textContent = feed.toggle() ? "Resume" : "Pause"; };
+document.addEventListener("visibilitychange", () => { seen = []; });
 
 // --- the daily record
 try {

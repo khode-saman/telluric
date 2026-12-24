@@ -1,4 +1,4 @@
-import { $, el, METRICS, load, table, long, short, fail } from "./lib.js";
+import { $, el, METRICS, load, table, long, short, brief, fail } from "./lib.js";
 import { client, connect, write, explain, suffixOf } from "./chain.js";
 import { parseAbi, encodeAbiParameters, keccak256, toHex } from "./viem.js";
 
@@ -101,7 +101,7 @@ async function holder() {
   $("summon").disabled = true;
   const [final, owner] = await Promise.all([read(at.TelluricLedger, LEDGER, "isFinal", d.day), read(at.DaySpirit, SPIRIT, "ownerOf", BigInt(d.day)).catch(() => null)]);
   if ($("day").value !== d.date) return;
-  $("holder").textContent = owner ? (owner === me?.account ? "You hold this one." : `Held by ${owner.slice(0, 6)}…${owner.slice(-4)}.`) : final ? "Still free." : "Not final on-chain yet.";
+  $("holder").textContent = owner ? (owner === me?.account ? "You hold this one." : `Held by ${brief(owner)}.`) : final ? "Still free." : "Not final on-chain yet.";
   $("summon").disabled = !me || !!owner || !final;
 }
 
@@ -125,7 +125,7 @@ try {
     $("connect").onclick = async () => {
       try {
         me = await connect($("wallets"));
-        $("who").replaceChildren("Connected as ", el("code", {}, me.account));
+        $("who").replaceChildren("Connected as ", el("code", {}, brief(me.account)));
         $("connect").hidden = true;
         await refresh();
       } catch (e) { say(explain(e)); }

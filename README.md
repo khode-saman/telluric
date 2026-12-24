@@ -64,6 +64,7 @@ Commits marked `Automated-by: telluric-observer` are made by [`observe.yml`](.gi
 - `data/scoreboard.json`: cumulative model scores.
 - `reports/`: weekly summaries.
 - `docs/days/`: one drawing per day.
+- `api/wallet.js`: reads one address's public Base history through Alchemy. Set `ALCHEMY_API_KEY` in Vercel; without it the wallet page still shows counts and networks.
 - `site/`: the website, static pages built with `node site/build.mjs`.
 
 ## Metrics

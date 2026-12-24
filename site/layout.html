@@ -5,21 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}} · Telluric</title>
 <meta name="description" content="{{description}}">
-{{robots}}<link rel="icon" href="/latest.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<meta property="og:title" content="{{title}} · Telluric">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="https://telluric-seven.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+{{robots}}<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
+<body data-page="{{name}}">
 <header>
-  <a class="brand" href="/"><img src="/latest.svg" alt="" width="36" height="36">Telluric</a>
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="34" height="34">Telluric</a>
   <nav aria-label="Main">{{nav}}</nav>
 </header>
 <main>{{body}}</main>
-<footer class="soft">
-  <p>Sources: <a href="https://earthquake.usgs.gov">USGS</a>, <a href="https://www.swpc.noaa.gov">NOAA SWPC</a> and Base mainnet. Recorded once a day by a bot, in the open: <a href="https://github.com/khode-saman/telluric">code and data on GitHub</a>.</p>
-  <p>Unaudited and independent; not affiliated with Base.</p>
+<footer>
+  <p class="built"><span aria-hidden="true"></span>Built on Base</p>
+  <p class="soft">Data from <a href="https://earthquake.usgs.gov">USGS</a>, <a href="https://www.swpc.noaa.gov">NOAA</a> and Base mainnet. See <a href="/contracts">the contracts</a>. Unaudited and independent; not affiliated with Base.</p>
 </footer>
 <div id="tip" hidden></div>
 <script type="module" src="/assets/{{name}}.js"></script>

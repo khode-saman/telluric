@@ -22,10 +22,10 @@ export const short = (d) => date(d, { day: "numeric", month: "short" });
 export async function load() {
   const data = await fetch("/data.json").then((r) => r.json());
   if (!data.days.length) throw new Error("no days recorded yet");
-  sky(data.days.at(-1));
   return data;
 }
-export const sky = (d) => document.documentElement.style.setProperty("--hue", 220 + Math.floor(d.metrics.KP_MAX / 10));
+/** 0x1234…abcd. Full addresses never appear on the public pages. */
+export const brief = (a) => a.slice(0, 6) + "…" + a.slice(-4);
 
 export function table(head, rows, left = []) {
   const cls = (i) => (left.includes(i) ? "left" : "");
@@ -56,7 +56,6 @@ export function picker(days, onChange) {
     prev.disabled = i === 0;
     next.disabled = i === days.length - 1;
     if (!silent) history.replaceState(null, "", i === days.length - 1 ? location.pathname : `?d=${days[i].date}`);
-    sky(days[i]);
     onChange(i);
   }
   return { go, start: () => go(at, true) };
@@ -64,7 +63,7 @@ export function picker(days, onChange) {
 
 /** Line chart of one metric. Returns a function that moves the marker to a day. */
 export function line(box, days, key, { height = 64, axis = false, onPick } = {}) {
-  const { label, fmt, world } = METRICS[key];
+  const { label, fmt } = METRICS[key];
   const vals = days.map((d) => d.metrics[key]);
   const lo = Math.min(...vals), hi = Math.max(...vals), n = days.length;
   let marked = n - 1, W = 0;
@@ -73,7 +72,7 @@ export function line(box, days, key, { height = 64, axis = false, onPick } = {})
   const x = (i) => (n === 1 ? (L + W - R) / 2 : L + (i / (n - 1)) * (W - L - R));
   const y = (v) => (hi === lo ? (T + height - B) / 2 : height - B - ((v - lo) / (hi - lo)) * (height - T - B));
   const hair = svg("line", { y1: T, y2: height - B, stroke: "var(--soft)", visibility: "hidden" });
-  const dot = svg("circle", { r: 5, fill: "var(--ink)", stroke: "var(--bg)", "stroke-width": 2 });
+  const dot = svg("circle", { r: 6, fill: "var(--ink)", stroke: "var(--bg)", "stroke-width": 2 });
   function draw() {
     W = box.clientWidth;
     if (!W) return;
@@ -84,7 +83,7 @@ export function line(box, days, key, { height = 64, axis = false, onPick } = {})
       root.append(svg("text", { x: x(0), y: height - 4 }, short(days[0].date)));
       if (n > 1) root.append(svg("text", { x: x(n - 1), y: height - 4, "text-anchor": "end" }, short(days[n - 1].date)));
     }
-    root.append(hair, svg("polyline", { points: vals.map((v, i) => `${x(i)},${y(v)}`).join(" "), fill: "none", stroke: `var(--${world})`, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }), dot);
+    root.append(hair, svg("polyline", { points: vals.map((v, i) => `${x(i)},${y(v)}`).join(" "), fill: "none", stroke: "var(--mark)", "stroke-width": 3, "stroke-linejoin": "round", "stroke-linecap": "round" }), dot);
     mark(marked);
   }
   function mark(i) { marked = i; dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(vals[i])); }

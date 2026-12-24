@@ -8,12 +8,12 @@
   <h2>From a tremor to the chain</h2>
   <ol class="measure gap">
     <li>After midnight UTC the bot reads USGS, NOAA and Base for the day that just ended.</li>
-    <li>Eight numbers are hashed into one Merkle root, and the raw data is published on GitHub.</li>
+    <li>Eight numbers are hashed into one Merkle root, and the raw data is published.</li>
     <li>The root is posted to TelluricLedger. For 24 hours a guardian can correct a mistake; then it is frozen.</li>
     <li>Anyone can rebuild the root from the eight numbers, or prove a single one with a short proof.</li>
   </ol>
 </section>
 <section>
   <h2>What to trust</h2>
-  <p class="gap measure">The bot and the guardian are trusted to report honestly. You can check them, since the sources are public and every day's data is on GitHub, but the chain cannot. The contracts are unaudited.</p>
+  <p class="gap measure">The bot and the guardian are trusted to report honestly. You can check them, since the sources are public and every day's data can be <a href="/data.json">downloaded</a>, but the chain cannot. The contracts are unaudited.</p>
 </section>

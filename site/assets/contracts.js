@@ -1,4 +1,4 @@
-import { $, el, load, fail } from "./lib.js";
+import { $, el, load, brief, fail } from "./lib.js";
 const INFO = [
   ["TelluricLedger", "Memory", "Keeps one Merkle root for every day.", ["Only the bot can post, and only after the day has ended.", "A guardian can correct a root for 24 hours. After that nobody can.", "Any contract can ask it whether a number is true."]],
   ["ForecastArena", "Foresight", "A forecasting contest without money.", ["Forecasts are sealed before the day begins and opened after it is final.", "Points cannot be bought, sold or moved.", "A forecast you never open still counts against your accuracy."]],
@@ -13,7 +13,7 @@ try {
     const a = contracts.addresses[name];
     return el("div", { className: "contract" }, el("div", {}, el("h2", {}, name), el("p", { className: "soft" }, role)),
       el("div", {}, el("p", {}, what), el("ul", { className: "soft" }, ...points.map((p) => el("li", {}, p))),
-        ...(a ? [el("p", {}, el("a", { href: contracts.explorer + a }, el("code", {}, a)))] : []),
-        el("a", { href: `https://github.com/khode-saman/telluric/blob/main/src/${name}.sol` }, "Read the code")));
+        ...(a ? [el("p", {}, el("a", { href: contracts.explorer + a }, el("code", {}, brief(a))))] : []),
+        el("a", { href: contracts.explorer + a + "#code" }, "Read the verified code")));
   }));
 } catch (e) { fail(e); }

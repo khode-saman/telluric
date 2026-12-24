@@ -19,12 +19,12 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
 cpSync(join(root, "site/assets"), join(out, "assets"), { recursive: true });
 
-const NAV = [["index", "Today"], ["earth", "Earth"], ["base", "Base"], ["forecasts", "Forecasts"], ["archive", "Archive"], ["contracts", "Contracts"], ["play", "Take part"]];
+const NAV = [["index", "Today"], ["earth", "Earth"], ["base", "Base"], ["forecasts", "Forecasts"], ["archive", "Archive"], ["play", "Take part"], ["wallet", "My wallet"], ["contracts", ""]];
 const layout = readFileSync(join(root, "site/layout.html"), "utf8");
 for (const name of [...NAV.map(([n]) => n), "deploy", "bot"]) {
   const body = readFileSync(join(root, `site/pages/${name}.html`), "utf8");
   const meta = (k) => body.match(new RegExp(`<!-- ${k}: (.*) -->`))[1];
-  const nav = NAV.map(([n, t]) => `<a href="/${n === "index" ? "" : n}"${n === name ? ' aria-current="page"' : ""}>${t}</a>`).join("");
+  const nav = NAV.filter(([, t]) => t).map(([n, t]) => `<a href="/${n === "index" ? "" : n}"${n === name ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   const robots = ["deploy", "bot"].includes(name) ? '<meta name="robots" content="noindex">\n' : "";
   const fill = { title: meta("title"), description: meta("description"), nav, body, name, robots };
   writeFileSync(join(out, `${name}.html`), layout.replace(/{{(\w+)}}/g, (_, k) => fill[k]));

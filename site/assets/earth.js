@@ -10,7 +10,7 @@ try {
     const d = days[at];
     const list = (all ? days : [d]).flatMap((x) => x.quakes.map((q) => ({ ...q, date: x.date }))).sort((a, b) => b.mag - a.mag);
     dots.replaceChildren(...list.map((q) => {
-      const c = svg("circle", { cx: q.lon + 180, cy: 90 - q.lat, r: 1.5 + (q.mag - 4.5) * 1.6, fill: "var(--earth)", "fill-opacity": .65, stroke: "#ffd27a", "stroke-width": .3 });
+      const c = svg("circle", { cx: q.lon + 180, cy: 90 - q.lat, r: 1.5 + (q.mag - 4.5) * 1.6, fill: "var(--hot)", "fill-opacity": .7, stroke: "#ffd9c7", "stroke-width": .3 });
       const hit = svg("circle", { cx: q.lon + 180, cy: 90 - q.lat, r: 4, fill: "transparent" });
       const show = () => { const b = c.getBoundingClientRect(); tip(b.left + b.width / 2, b.top, "M" + q.mag.toFixed(1), `${q.place ?? "Unnamed place"}, ${short(q.date)}`); };
       hit.addEventListener("pointerenter", show); hit.addEventListener("pointerleave", untip);
@@ -31,7 +31,7 @@ try {
     d.kp.forEach((v, i) => {
       const h = y(0) - y(v), bx = L + i * step + 6, w = step - 12, r = Math.min(4, h);
       const hours = `${String(i * 3).padStart(2, "0")}:00 to ${String(i * 3 + 3).padStart(2, "0")}:00 UTC`;
-      const bar = svg("path", { d: `M${bx} ${y(0)}v${-(h - r)}q0 ${-r} ${r} ${-r}h${w - 2 * r}q${r} 0 ${r} ${r}v${h - r}z`, fill: "var(--earth)" });
+      const bar = svg("path", { d: `M${bx} ${y(0)}v${-(h - r)}q0 ${-r} ${r} ${-r}h${w - 2 * r}q${r} 0 ${r} ${r}v${h - r}z`, fill: "var(--mark)" });
       const hit = svg("rect", { x: L + i * step, y: 0, width: step, height: H - B, fill: "transparent" });
       hit.addEventListener("pointerenter", () => { const b = hit.getBoundingClientRect(); tip(b.left + b.width / 2, b.top + (y(v) / (H - B)) * b.height, "Kp " + v.toFixed(2), hours); });
       hit.addEventListener("pointerleave", untip);
