@@ -1,0 +1,14 @@
+<!-- title: Change the bot -->
+<!-- description: Lets the guardian replace the address that posts to the ledger. -->
+<div dir="rtl" lang="fa" class="deploy">
+  <h1>عوض کردن ربات</h1>
+  <p class="lede">فقط کیف‌پول مدیر می‌تواند این کار را بکند. کلید خصوصی اینجا وارد نمی‌شود.</p>
+  <section>
+    <p>ربات فعلی: <code id="now" dir="ltr">…</code></p>
+    <p class="gap"><button id="connect">اتصال کیف‌پول مدیر</button></p><div id="wallets" class="row"></div>
+    <p class="gap" id="who" role="status"></p>
+    <label class="gap field">آدرس عمومی ربات جدید<input id="next" dir="ltr" placeholder="0x…" autocomplete="off" spellcheck="false"></label>
+    <p class="gap"><button id="change" disabled>عوض کن</button></p>
+    <p id="message" class="notice" role="status" hidden></p>
+  </section>
+</div>
