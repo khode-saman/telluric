@@ -1,0 +1,14 @@
+name: Check
+on: { push: { branches: [check-wallet-page] } }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q playwright && playwright install --with-deps chromium >/dev/null
+      - run: python check/run.py
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add check && git commit -qm "Check results [skip ci]" && git push
