@@ -1,0 +1,211 @@
+== own 2.2s failures={'https://sourcify.dev/server/v2/contract/8453/0x865769a0b98f2c6dd42b3518319c5ee8991da0fd': 404}
+The crack is your history: your first day at the top, today at the bottom, wider where you were busier.
+
+Post on X
+Copy image
+Download
+
+The image appears on your post by itself. Only the first and last characters of your address are shown, but the numbers can still help someone recognise your wallet.
+
+Your place in the crowd
+
+Each picture is 1,000 wallets. You are the orange one, and the green ones are ahead of you.
+
+By transactions
+
+Top 3.8%
+
+About #11 million of 297 million, with 14 sent.
+
+By fees paid
+
+Top 0.8%
+
+About #2.3 million of 297 million, with $0.76 paid.
+
+By age
+
+Top 1%
+
+About #2.9 million of 297 million, with a start on 14 January 2024.
+
+Places are estimates from a random sample of 514,025 transactions and 16,724 wallets across Base's whole history, taken on 25 December 2026. A wallet counts once it has sent a transaction.
+
+M5.8. Worth 92 ordinary wallets.
+
+This is our own score, not a price anyone would pay. Each part is multiplied with the next, and an ordinary wallet comes to 1.
+
+Magnitude works as it does for earthquakes: one step up is about 32 times the worth. An ordinary wallet is M4.5, the smallest earthquake we record.
+
+Transactions	14	× 2.16
+Fees paid	$0.76	× 4.28
+Age	since 14 January 2024	× 3.96
+Other networks	used 2	× 1.24
+Days active	5	× 1.01
+Contracts created	5	× 2.00
+The details
+Transactions sent on Base
+14
+Total fees
+0.0004868 ETH
+$0.76 at today's price
+Favourite token
+BSHEEP
+in 1 of your transactions
+Biggest holding
+ETH
+$0.36, among tokens with a market price
+Favourite network
+Base
+14 transactions; 10 networks checked
+First day on Base
+14 January 2024
+active on 5 days since
+Longest streak
+1 day
+in a row with a transaction
+Busiest day
+24 December 2026
+7 transactions
+The Earth on your first day
+11 earthquakes
+strongest M5.1, 25 km WNW of Ollagüe, Chile
+Where your fees went
+
+Uniswap (2)
+0.000322 ETH
+
+BasicMintModule (1)
+0.0001161 ETH
+
+New contracts (5)
+0.0000427 ETH
+
+MetaMask smart account (3)
+0.000004172 ETH
+
+Contract 0x8657…a0fd (2)
+0.000001839 ETH
+
+Your networks
+
+Transactions sent from this address.
+
+Base
+14
+
+Arbitrum
+3
+
+BNB Chain
+1
+TWEET My wallet is a magnitude 5.8 on @base. Worth 92 ordinary wallets.
+Top 0.8% by fees paid, out of 297 million.
+
+How hard does yours shake? | https://telluric-seven.vercel.app/w/WyJkMzVhZTA3ZiIsMTQsMC4wMDA0ODY4LDAuNzYwNSwiMjAyNC0wMS0xNCIsNSwyLDUsMTEsW1stMjEuMSwtNjguNSw1LjFdLFszOC43LC0yNy4xLDQuOV0sWy0wLjgsLTIyLjEsNC45XSxbLTIwLjMsLTE3OC4zLDQuOF1dLCJVbmlzd2FwIiwiNjA2NjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwYzAwMDBpIl0
+<meta property="og:image" content="https://telluric-seven.vercel.app/api/card?c=WyJkMzVhZTA3ZiIsMTQsMC4wMDA0ODY4LDAuNzYwNSwiMjAyNC0wMS0xNCIsNSwyLDUsMTEsW1stMjEuMSwtNjguNSw1LjFdLFszOC43LC0yNy4xLDQuOV0sWy0wLjgsLTIyLjEsNC45XSxbLTIwLjMsLTE3OC4zLDQuOF1dLCJVbmlzd2FwIiwiNjA2NjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwYzAwMDBpIl0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="M5.8: worth 92 ordinary wallets">
+<meta name="twitter:description" content="Top 3.8% by transactions, Top 0.8% by fees paid, Top 1% by age, among 297 million wallets on Base.">
+<meta name="twitter:image" content="https://telluric-seven.vercel.app/api/card?c=WyJkMzVhZTA3ZiIsMTQsMC4wMDA0ODY4LDAuNzYwNSwiMjAyNC0wMS0xNCIsNSwyLDUsMTEsW1stMjEuMSwtNjguNSw1LjFdLFszOC43LC0yNy4xLDQuOV0sWy0wLjgsLTIyLjEsNC45XSxbLTIwLjMsLTE3OC4zLDQuOF1dLCJVbmlzd2FwIiwiNjA2NjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwYzAwMDBpIl0">
+IMAGE 200 image/png 183844 0.18s
+== busy 12.8s failures={'https://mainnet.base.org/': 429, 'https://sourcify.dev/server/v2/contract/8453/0x256fba2e85cb1623935d38e05ab429a84d699fc3': 404, 'https://sourcify.dev/server/v2/contract/8453/0xb701cc6df8d02b1b8975a0065e171dc8a4994aa4': 404, 'https://sourcify.dev/server/v2/contract/8453/0xeffa9dc0227d18ff941254554b6917b837b433e6': 404}
+The crack is your history: your first day at the top, today at the bottom, wider where you were busier.
+
+Post on X
+Copy image
+Download
+
+The image appears on your post by itself. Only the first and last characters of your address are shown, but the numbers can still help someone recognise your wallet.
+
+Your place in the crowd
+
+Each picture is 1,000 wallets. You are the orange one, and the green ones are ahead of you.
+
+By transactions
+
+Top 0.08%
+
+About #250,000 of 297 million, with 1,380 sent.
+
+By fees paid
+
+Top 0.2%
+
+About #530,000 of 297 million, with $12.70 paid.
+
+By age
+
+Just starting
+
+About #296 million of 297 million, with a start on 17 December 2026.
+
+Places are estimates from a random sample of 514,025 transactions and 16,724 wallets across Base's whole history, taken on 25 December 2026. A wallet counts once it has sent a transaction.
+
+M5.6. Worth 39 ordinary wallets.
+
+This is our own score, not a price anyone would pay. Each part is multiplied with the next, and an ordinary wallet comes to 1.
+
+Magnitude works as it does for earthquakes: one step up is about 32 times the worth. An ordinary wallet is M4.5, the smallest earthquake we record.
+
+Transactions	1,380	× 6.80
+Fees paid	$12.70	× 7.19
+Age	since 17 December 2026	× 0.79
+Other networks	none found	× 1.00
+Days active	4	× 1.01
+Contracts created	0	× 1.00
+The details
+Transactions sent on Base
+1,380
+Total fees
+0.008129 ETH
+$12.70 at today's price
+Biggest holding
+ETH
+$0.84, among tokens with a market price
+Favourite network
+Base
+1,381 transactions; 10 networks checked
+First day on Base
+17 December 2026
+active on 4 days since
+Longest streak
+2 days
+in a row with a transaction
+Busiest day
+25 December 2026
+952 transactions
+The Earth on your first day
+7 earthquakes
+strongest M5.1, 80 km N of Ruteng, Indonesia
+Where your fees went
+
+Contract 0x256f…9fc3 (998)
+0.00661 ETH
+
+Contract 0xeffa…33e6 (228)
+0.001337 ETH
+
+Contract 0xb701…4aa4 (9)
+0.0001812 ETH
+
+Your networks
+
+Transactions sent from this address.
+
+Base
+1,381
+TWEET My wallet is a magnitude 5.6 on @base. Worth 39 ordinary wallets.
+Top 0.08% by transactions, out of 297 million.
+
+How hard does yours shake? | https://telluric-seven.vercel.app/w/WyIwOTA4MjAxNSIsMTM4MCwwLjAwODEyOSwxMi43LCIyMDI2LTEyLTE3Iiw0LDAsMCw3LFtbLTcuOSwxMjAuNCw1LjFdLFstNTIuNywyNS44LDVdLFs1My43LC0xNjEuMiw0LjhdLFstNy44LDEyMC40LDQuOF1dLCIiLCJjMDAwNjA2MDBjNjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDB6enoiXQ
+<meta property="og:image" content="https://telluric-seven.vercel.app/api/card?c=WyIwOTA4MjAxNSIsMTM4MCwwLjAwODEyOSwxMi43LCIyMDI2LTEyLTE3Iiw0LDAsMCw3LFtbLTcuOSwxMjAuNCw1LjFdLFstNTIuNywyNS44LDVdLFs1My43LC0xNjEuMiw0LjhdLFstNy44LDEyMC40LDQuOF1dLCIiLCJjMDAwNjA2MDBjNjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDB6enoiXQ">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="M5.6: worth 39 ordinary wallets">
+<meta name="twitter:description" content="Top 0.08% by transactions, Top 0.2% by fees paid, Just starting by age, among 297 million wallets on Base.">
+<meta name="twitter:image" content="https://telluric-seven.vercel.app/api/card?c=WyIwOTA4MjAxNSIsMTM4MCwwLjAwODEyOSwxMi43LCIyMDI2LTEyLTE3Iiw0LDAsMCw3LFtbLTcuOSwxMjAuNCw1LjFdLFstNTIuNywyNS44LDVdLFs1My43LC0xNjEuMiw0LjhdLFstNy44LDEyMC40LDQuOF1dLCIiLCJjMDAwNjA2MDBjNjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDB6enoiXQ">
+IMAGE 200 image/png 175190 0.17s
