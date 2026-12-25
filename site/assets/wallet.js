@@ -91,9 +91,10 @@ async function read(address) {
   w.part = history.more || history.txs.length > LIMIT ? txs.length : null;
   const cost = await fees(txs.map((t) => t[0]), (n) => step(`Reading ${int(n)} of ${int(txs.length)} transactions`, 0.12 + 0.75 * (n / txs.length)));
   w.missing = txs.length - cost.size;
+  w.read = cost.size;
   if (!cost.size) { w.gap = "upstream"; return w; }
   // When only part of the history was read, the total is scaled up from it.
-  w.fee = (Number([...cost.values()].reduce((a, b) => a + b, 0n)) / 1e18) * (Math.max(nonce, txs.length) / cost.size);
+  w.fee = (Number([...cost.values()].reduce((a, b) => a + b, 0n)) / 1e18) * ((history.more ? Math.max(nonce, txs.length) : history.txs.length) / cost.size);
 
   step("Naming the places you went", 0.9);
   const by = new Map();
@@ -186,7 +187,7 @@ function standing(v, w) {
 
 function details(w) {
   const f = [["Transactions sent on Base", int(w.count), w.smart ? "This is a smart wallet. Most of its activity is sent by others on its behalf and is not counted here." : null]];
-  if (w.fee != null) f.push(["Total fees", eth(w.fee), [w.price && `${usd(w.fee * w.price)} at today's price`, (w.part || w.missing > 0) && `estimated from ${int((w.part ?? w.count) - w.missing)} of your transactions`].filter(Boolean).join("; ")]);
+  if (w.fee != null) f.push(["Total fees", eth(w.fee), [w.price && `${usd(w.fee * w.price)} at today's price`, (w.part || w.missing > 0) && `estimated from ${int(w.read)} of your transactions`].filter(Boolean).join("; ")]);
   if (w.token) f.push(["Favourite token", w.token[1] ?? brief(w.token[0]), `in ${int(w.token[2])} of your transactions`]);
   if (w.top) f.push(["Biggest holding", w.top[0], usd(w.top[1]) + ", among tokens with a market price"]);
   if (w.nets.length && w.nets[0][1]) f.push(["Favourite network", w.nets[0][0], `${int(w.nets[0][1])} transactions; ${w.nets.length} networks checked`]);
