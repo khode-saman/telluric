@@ -1,0 +1,33 @@
+name: Monthly wallet census
+
+on:
+  schedule:
+    - cron: "52 2 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: census
+
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      LAST_DAY: ${{ vars.OBSERVE_UNTIL || '2027-12-22' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Count and commit
+        env:
+          NAME: ${{ vars.COMMIT_NAME || (github.repository == 'khode-saman/telluric' && 'SAM') || 'github-actions[bot]' }}
+          EMAIL: ${{ vars.COMMIT_EMAIL || (github.repository == 'khode-saman/telluric' && '132234591+khode-saman@users.noreply.github.com') || '41898282+github-actions[bot]@users.noreply.github.com' }}
+        run: |
+          [[ "$(date -u +%F)" > "$LAST_DAY" ]] && exit 0
+          python3 -m observer.census
+          git config user.name "$NAME"
+          git config user.email "$EMAIL"
+          git add site/assets/ranks.json
+          git commit -m "Update the wallet census" -m "Automated-by: telluric-observer"
+          git pull --rebase
+          git push

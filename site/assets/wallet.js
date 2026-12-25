@@ -1,8 +1,9 @@
 import { $, el, brief, long } from "./lib.js";
 import { connect, explain } from "./chain.js";
 import { NODES, rpc } from "./live.js";
-import { planet } from "./planet.js";
-import { drawCard } from "./card.js";
+import { planet, landDots, INK } from "./planet.js";
+import { drawCard, W, H } from "./card.js";
+import { appraise, pack, tag, SLICES } from "./score.js";
 import { PLATFORMS, NETWORKS, contractName } from "./names.js";
 
 const LIMIT = 3000, BATCH = 20, DAY = 86400;
@@ -90,7 +91,9 @@ async function read(address) {
   w.part = history.more || history.txs.length > LIMIT ? txs.length : null;
   const cost = await fees(txs.map((t) => t[0]), (n) => step(`Reading ${int(n)} of ${int(txs.length)} transactions`, 0.12 + 0.75 * (n / txs.length)));
   w.missing = txs.length - cost.size;
-  w.fee = Number([...cost.values()].reduce((a, b) => a + b, 0n)) / 1e18;
+  if (!cost.size) { w.gap = "upstream"; return w; }
+  // When only part of the history was read, the total is scaled up from it.
+  w.fee = (Number([...cost.values()].reduce((a, b) => a + b, 0n)) / 1e18) * (Math.max(nonce, txs.length) / cost.size);
 
   step("Naming the places you went", 0.9);
   const by = new Map();
@@ -108,32 +111,82 @@ async function read(address) {
   }));
   w.token = history.tokens[0] ?? null;
 
-  if (!history.more) {
-    const times = history.txs.map((t) => t[2]);
-    w.first = iso(Math.min(...times));
-    w.rhythm = rhythm(times);
-    step("Asking what the Earth was doing", 0.96);
-    w.quakes = await quakesOn(w.first);
-  }
+  const times = history.txs.map((t) => t[2]), begin = history.first ?? Math.min(...times), span = Math.max(DAY, Date.now() / 1000 - begin);
+  w.first = iso(begin);
+  w.rhythm = rhythm(times);
+  w.built = history.txs.filter((t) => !t[1]).length;
+  w.slices = new Array(SLICES).fill(0);
+  for (const t of times) w.slices[Math.max(0, Math.min(SLICES - 1, Math.floor(((t - begin) / span) * SLICES)))]++;
+  step("Asking what the Earth was doing", 0.94);
+  [w.quakes, w.ranks] = await Promise.all([quakesOn(w.first), fetch("/assets/ranks.json").then((r) => r.json())]);
   return w;
 }
 
-const month = (d) => long(d).replace(/^\d+ /, "");
-function cardOf(w) {
-  const rows = [];
-  if (w.fee != null) rows.push([w.part ? `Fees, last ${int(w.part)} transactions` : "Paid in fees, all time", eth(w.fee) + (w.price ? `, ${usd(w.fee * w.price)}` : "")]);
-  if (w.platforms) rows.push(["Paid the most fees at", w.platforms[0][0]]);
-  if (w.token) rows.push(["Favourite token", w.token[1] ?? brief(w.token[0])]);
-  if (w.top) rows.push(["Biggest holding", w.top[0]]);
-  if (w.nets.length && w.nets[0][1]) rows.push(["Favourite network", w.nets[0][0]]);
-  const q = w.quakes;
-  const first = !w.first ? "" : `Arrived ${long(w.first)}.` + (q ? ` The Earth shook ${q.length} ${q.length === 1 ? "time" : "times"} that day.` : "");
-  return { who: brief(w.address), count: w.count, rows, first, quakes: q ?? [], lon: q?.[0] ? -q[0].lon - 32 : -10 };
+/** Everything the card needs and nothing more: this is what travels in a shared link. */
+function essence(w) {
+  const p = w.platforms[0][0];
+  return {
+    who: tag(w.address), count: Math.max(1, w.count), fee: w.fee, usd: w.price ? w.fee * w.price : 0, first: w.first, active: w.rhythm.active,
+    others: w.nets.filter(([name, n]) => name !== "Base" && n > 0).length, built: w.built, shakes: w.quakes?.length ?? 0,
+    quakes: (w.quakes ?? []).slice(0, 4).map((q) => [+q.lat.toFixed(1), +q.lon.toFixed(1), +q.mag.toFixed(1)]),
+    platform: p.startsWith("Wallet 0x") ? "Other wallets" : p.startsWith("Contract 0x") ? "" : p,
+    slices: w.slices.map((n) => Math.min(35, Math.round(6 * Math.log2(1 + n)))),
+  };
+}
+
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** The card tears itself open, then stays alive while it is on screen. */
+function perform(v, dots) {
+  const canvas = $("card"), ctx = canvas.getContext("2d");
+  if (still) return drawCard(ctx, v, { dots });
+  let start = null, visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
+  requestAnimationFrame(function frame(t) {
+    start ??= t;
+    if (visible && !document.hidden) drawCard(ctx, v, { dots, p: Math.min(1, (t - start) / 3200), time: t - start });
+    requestAnimationFrame(frame);
+  });
+}
+
+/** A crowd of 1,000 wallets with this one in its place. It walks in from the back. */
+function crowd(r) {
+  const canvas = el("canvas", { role: "img", ariaLabel: `Of every 1,000 wallets, about ${int(Math.round(r.share * 1000))} are at or above this one` });
+  const cols = 40, rows = 25, u = 10, ctx = canvas.getContext("2d"), goal = Math.min(999, Math.max(0, Math.round(r.share * 1000) - 1));
+  canvas.width = cols * u * 2; canvas.height = rows * u * 2;
+  const draw = (at) => {
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.clearRect(0, 0, cols * u, rows * u);
+    for (let i = 0; i < 1000; i++) {
+      const x = (i % cols) * u, y = Math.floor(i / cols) * u;
+      if (i === at) continue;
+      ctx.fillStyle = i < at ? "#8fe3b8" : "#fff";
+      ctx.globalAlpha = i < at ? 1 : 0.3;
+      ctx.fillRect(x + 1.5, y + 1.5, 7, 7);
+    }
+    ctx.globalAlpha = 1; ctx.fillStyle = INK.quake;
+    ctx.fillRect((at % cols) * u - 3, Math.floor(at / cols) * u - 3, 16, 16);
+  };
+  draw(still ? goal : 999);
+  if (!still) new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return;
+    o.disconnect();
+    const from = performance.now();
+    requestAnimationFrame(function go(t) { const k = Math.min(1, Math.max(0, (t - from) / 2200)); draw(Math.round(999 + (goal - 999) * (1 - (1 - k) ** 4))); if (k < 1) requestAnimationFrame(go); });
+  }, { threshold: 0.4 }).observe(canvas);
+  return canvas;
+}
+
+function standing(v, w) {
+  const mine = { transactions: `${int(v.count)} sent`, fees: `${v.money} paid`, age: `a start on ${v.date}` };
+  $("ranks").replaceChildren(...v.ranks.map((r) => el("div", {}, el("h3", {}, r.by[0].toUpperCase() + r.by.slice(1)), el("p", { className: "place" }, r.top), crowd(r), el("p", { className: "soft" }, `About #${r.place} of ${v.all}, with ${mine[r.key]}.`))));
+  $("worth").textContent = `M${v.magnitude.toFixed(1)}. ${v.says}.`;
+  $("parts").replaceChildren(...v.parts.map(([k, own, x]) => el("tr", {}, el("td", {}, k), el("td", {}, own), el("td", {}, `× ${x >= 100 ? int(Math.round(x)) : x.toFixed(2)}`))));
+  $("census").textContent = `Places are estimates from a random sample of ${int(w.ranks.sample.transactions)} transactions and ${int(w.ranks.sample.wallets)} wallets across Base's whole history, taken on ${long(w.ranks.date)}. A wallet counts once it has sent a transaction.`;
 }
 
 function details(w) {
   const f = [["Transactions sent on Base", int(w.count), w.smart ? "This is a smart wallet. Most of its activity is sent by others on its behalf and is not counted here." : null]];
-  if (w.fee != null) f.push(["Total fees", eth(w.fee), [w.price && `${usd(w.fee * w.price)} at today's price`, w.part && `your latest ${int(w.part)} transactions only`, w.missing > 0 && `${int(w.missing)} could not be read`].filter(Boolean).join("; ")]);
+  if (w.fee != null) f.push(["Total fees", eth(w.fee), [w.price && `${usd(w.fee * w.price)} at today's price`, (w.part || w.missing > 0) && `estimated from ${int((w.part ?? w.count) - w.missing)} of your transactions`].filter(Boolean).join("; ")]);
   if (w.token) f.push(["Favourite token", w.token[1] ?? brief(w.token[0]), `in ${int(w.token[2])} of your transactions`]);
   if (w.top) f.push(["Biggest holding", w.top[0], usd(w.top[1]) + ", among tokens with a market price"]);
   if (w.nets.length && w.nets[0][1]) f.push(["Favourite network", w.nets[0][0], `${int(w.nets[0][1])} transactions; ${w.nets.length} networks checked`]);
@@ -146,16 +199,16 @@ function details(w) {
   bars("networks", w.nets.filter((n) => n[1] > 0), int);
 }
 
-const blob = () => new Promise((ok) => $("card").toBlob(ok, "image/png"));
-async function download() { const url = URL.createObjectURL(await blob()); el("a", { href: url, download: "my-mark-on-base.png" }).click(); setTimeout(() => URL.revokeObjectURL(url), 2000); }
-function share(w) {
-  const link = location.origin + "/wallet";
-  const text = `${int(w.count)} transactions on Base${w.first ? ` since ${month(w.first)}` : ""}. This is my mark.`;
+function share(v, dots, code) {
+  const blob = () => { const c = el("canvas", { width: W, height: H }); drawCard(c.getContext("2d"), v, { dots }); return new Promise((ok) => c.toBlob(ok, "image/png")); };
+  const link = `https://telluric-seven.vercel.app/w/${code}`, best = v.ranks.reduce((a, b) => (b.share < a.share ? b : a));
+  const text = `My wallet is a magnitude ${v.magnitude.toFixed(1)} on @base. ${v.says}.\n${best.top} ${best.by}, out of ${v.all}.\n\nHow hard does yours shake?`;
   $("native").hidden = !navigator.canShare?.({ files: [new File([], "a.png", { type: "image/png" })] });
-  $("native").onclick = async () => { try { await navigator.share({ files: [new File([await blob()], "my-mark-on-base.png", { type: "image/png" })], text: `${text} ${link}` }); } catch (e) { if (e.name !== "AbortError") say("Sharing failed. Download the image instead."); } };
+  $("native").onclick = async () => { try { await navigator.share({ files: [new File([await blob()], "my-mark-on-base.png", { type: "image/png" })], text: `${text}\n${link}` }); } catch (e) { if (e.name !== "AbortError") say("Sharing failed. Download the image instead."); } };
   $("copy").onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob() })]); say("Image copied."); } catch { say("This browser cannot copy images. Download it instead."); } };
-  $("save").onclick = download;
-  $("x").onclick = async () => { window.open("https://x.com/intent/post?" + new URLSearchParams({ text, url: link }), "_blank", "noopener"); await download(); say("The image was downloaded. Attach it to your post."); };
+  $("save").onclick = async () => { const url = URL.createObjectURL(await blob()); el("a", { href: url, download: "my-mark-on-base.png" }).click(); setTimeout(() => URL.revokeObjectURL(url), 2000); };
+  $("x").href = "https://x.com/intent/post?" + new URLSearchParams({ text, url: link });
+  fetch(`/api/card?c=${code}`).catch(() => {}); // printed now, so the post finds it ready
 }
 
 $("connect").onclick = async () => {
@@ -167,13 +220,20 @@ $("connect").onclick = async () => {
     planet($("planet"), { place: (w, h) => ({ cx: w / 2, cy: h / 2, r: Math.min(h * 0.38, w * 0.3) }) }).then((p) => { p.spin(0.05); const t = setInterval(() => ($("reading").hidden ? clearInterval(t) : p.tremor(14)), 900); });
     const w = await read(account.toLowerCase());
     w.address = account;
-    const card = cardOf(w);
+    const whole = Boolean(w.ranks);
+    if (whole) {
+      const dots = await landDots(), data = essence(w), code = pack(data), v = appraise({ ...data, who: brief(account) }, w.ranks);
+      await Promise.all([document.fonts.load("800 40px Bricolage"), document.fonts.load("400 20px Bricolage")]);
+      standing(v, w);
+      $("card").ariaLabel = `${v.who}: magnitude ${v.magnitude.toFixed(1)}. ${v.says}. ${v.ranks.map((r) => `${r.top} ${r.by}`).join(", ")}.`;
+      share(v, dots, code);
+      perform(v, dots);
+    }
+    $("whole").hidden = !whole;
     $("result").hidden = false;
-    await drawCard($("card"), card);
-    $("card").ariaLabel = `${card.who}: ${int(card.count)} transactions on Base. ${card.rows.map((r) => r.join(": ")).join(". ")}. ${card.first}`;
     details(w);
-    share(w);
-    if (w.gap) say(w.gap === "not_configured" ? "Fees, platforms and tokens are not switched on yet. The rest is complete." : "Your transaction history could not be read just now, so fees, platforms and tokens are missing. Try again in a minute.");
+    if (w.gap) say(w.gap === "not_configured" ? "Fees, platforms and tokens are not switched on yet." : "Your transaction history could not be read just now, so ranks and fees are missing. Try again in a minute.");
+    else if (!whole) say("This address has not sent a transaction on Base yet, so there is nothing to rank.");
   } catch (e) { $("intro").hidden = false; say(explain(e)); }
   $("reading").hidden = true;
 };

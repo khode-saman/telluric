@@ -2,11 +2,13 @@
 // `scene` draws a single frame and is shared by the live hero and the wallet card.
 const D = Math.PI / 180;
 export const INK = { earth: "#06363d", sea: "#0b5059", land: "#8fe3b8", quake: "#ff7a45", base: "#0000ff", block: "#ffffff", deep: "#2a2aff" };
-export const landDots = fetch("/assets/land-dots.json").then((r) => r.json()).then((a) => {
+export function dotsFrom(a) {
   const out = new Float32Array((a.length / 2) * 3);
   for (let i = 0; i < a.length / 2; i++) out.set(vector(a[2 * i], a[2 * i + 1]), 3 * i);
   return out;
-});
+}
+let land;
+export const landDots = () => (land ??= fetch("/assets/land-dots.json").then((r) => r.json()).then(dotsFrom));
 function vector(lat, lon) { const c = Math.cos(lat * D); return [c * Math.sin(lon * D), Math.sin(lat * D), c * Math.cos(lon * D)]; }
 
 /** Horizontal offset of the fault at height y: fixed teeth plus the live tremor. */
@@ -122,7 +124,7 @@ export function scene(ctx, w, h, { dots, cx, cy, r, split, lon = 0, tilt = 14, w
 
 /** Live planet on a canvas. `place(w, h)` returns { cx, cy, r }. Drag turns it; near the fault, drag moves the fault. */
 export async function planet(canvas, { place, split = 0.5, lon = -20 }) {
-  const dots = await landDots, ctx = canvas.getContext("2d");
+  const dots = await landDots(), ctx = canvas.getContext("2d");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wave = new Float32Array(130), kick = new Float32Array(130);
   const s = { dots, lon, tilt: 14, wave, quakes: [], sparks: [], time: 0 };

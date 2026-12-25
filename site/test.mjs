@@ -1,0 +1,24 @@
+// Shared cards: a link survives the round trip, junk is refused, and the server prints an image.
+import assert from "node:assert/strict";
+import { appraise, pack, unpack } from "./assets/score.js";
+import { readFileSync } from "node:fs";
+import { GET as card } from "../api/card.js";
+import { GET as page } from "../api/share.js";
+
+const ranks = JSON.parse(readFileSync(new URL("assets/ranks.json", import.meta.url)));
+const d = { who: "1234abcd", count: 420, fee: 0.0123, usd: 19.1, first: "2024-08-03", active: 90, others: 3, built: 1, shakes: 12, quakes: [[-6, 130, 6]], platform: "LI.FI", slices: Array(48).fill(7) };
+const back = unpack(pack(d));
+assert.deepEqual(back, { ...d, who: "0x1234…abcd" });
+const v = appraise(back, ranks);
+assert.ok(v.magnitude > 4.5 && v.magnitude < 10);
+assert.ok(Math.abs(v.parts.reduce((a, p) => a * p[2], 1) - v.worth) < 1e-9);
+const more = appraise({ ...back, count: 4200, fee: 0.5, first: "2023-08-03" }, ranks);
+assert.ok(more.ranks.every((r, i) => r.share <= v.ranks[i].share) && more.worth > v.worth);
+for (const bad of [{ platform: "claim at evil.com" }, { platform: "<b>" }, { who: "x" }, { count: -1 }, { slices: [1] }, { quakes: [[0, 0, "5"]] , first: "now" }]) assert.equal(unpack(pack({ ...d, ...bad })), null, JSON.stringify(bad));
+for (const junk of [null, "", "abc", "x".repeat(2000)]) assert.equal(unpack(junk), null);
+const at = "https://x/?c=" + pack(d);
+const png = Buffer.from(await card(new Request(at)).arrayBuffer());
+assert.equal(png.subarray(1, 4).toString(), "PNG");
+assert.match(await page(new Request(at)).text(), /summary_large_image/);
+assert.equal(page(new Request("https://x/?c=junk")).status, 302);
+console.log("cards ok");

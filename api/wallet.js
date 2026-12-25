@@ -44,6 +44,7 @@ async function balances(address) {
   return out;
 }
 
+const seconds = (t) => Math.floor(Date.parse(t.metadata.blockTimestamp) / 1000);
 const json = (body, status = 200, cache = "no-store") => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": cache } });
 
 export async function GET(request) {
@@ -57,6 +58,7 @@ export async function GET(request) {
       transfers({ toAddress: address, category: ["erc20"], order: "desc" }, 3),
       balances(address),
     ]);
+    const oldest = sent.more ? (await rpc("alchemy_getAssetTransfers", [{ fromBlock: "0x0", toBlock: "latest", excludeZeroValue: false, withMetadata: true, maxCount: "0x1", fromAddress: address, category: ["external"], order: "asc" }])).transfers[0] : sent.list.at(-1);
     const own = new Set(sent.list.map((t) => t.hash));
     // Only tokens moved by the wallet's own transactions count, which leaves airdropped spam out.
     const seen = new Map();
@@ -69,7 +71,8 @@ export async function GET(request) {
     }
     const tokens = [...seen].map(([a, x]) => [a, x.symbol, x.hashes.size]).sort((a, b) => b[2] - a[2]).slice(0, 10);
     return json({
-      txs: sent.list.map((t) => [t.hash, t.to, Math.floor(Date.parse(t.metadata.blockTimestamp) / 1000)]),
+      txs: sent.list.map((t) => [t.hash, t.to, seconds(t)]),
+      first: oldest ? seconds(oldest) : null,
       more: sent.more, tokens, held,
     }, 200, "public, s-maxage=600, stale-while-revalidate=3600");
   } catch (e) {

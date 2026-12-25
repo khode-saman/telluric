@@ -1,0 +1,7 @@
+{
+  "name": "telluric",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node site/build.mjs" },
+  "dependencies": { "@napi-rs/canvas": "1.2.1" }
+}

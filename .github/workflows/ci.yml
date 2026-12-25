@@ -19,4 +19,4 @@ jobs:
       - run: python3 -m unittest observer.tests.test_observer
       - run: forge test --fuzz-seed "${{ github.run_id }}" --fuzz-runs ${{ github.event_name == 'schedule' && 20000 || 512 }}
       - run: forge build && python3 site/bytecode.py --check
-      - run: node site/build.mjs
+      - run: npm ci && node site/test.mjs && node site/build.mjs

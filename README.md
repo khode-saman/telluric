@@ -65,6 +65,9 @@ Commits marked `Automated-by: telluric-observer` are made by [`observe.yml`](.gi
 - `reports/`: weekly summaries.
 - `docs/days/`: one drawing per day.
 - `api/wallet.js`: reads one address's public Base history through Alchemy. Set `ALCHEMY_API_KEY` in Vercel; without it the wallet page still shows counts and networks.
+- `observer/census.py`: estimates once a month how all wallets on Base are spread by transactions, fees and age, from random blocks. The wallet page ranks against `site/assets/ranks.json`.
+- `site/assets/score.js`: the ranks and the magnitude of a wallet. It is a playful score, not a price.
+- `api/card.js`, `api/share.js`: the image and the page behind a shared link. The link carries the numbers and only the first and last four characters of the address. It is not signed, so a card is a souvenir, not proof.
 - `site/`: the website, static pages built with `node site/build.mjs`.
 
 ## Metrics

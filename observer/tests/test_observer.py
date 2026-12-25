@@ -1,8 +1,10 @@
 import tempfile
+import random
 import unittest
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from observer.census import curve
 from observer import base, merkle, models, run, sources
 from observer.keccak import keccak256
 
@@ -134,6 +136,17 @@ class Observer(unittest.TestCase):
         self.assertEqual(models.score("BASE_FEE", 0, 0), 1000)
         self.assertEqual(models.score("KP_MAX", 300, 300), 1000)
         self.assertEqual(models.score("KP_MAX", 0, 400), 0)
+
+
+class CensusTest(unittest.TestCase):
+    def test_curve_recovers_a_known_population(self):
+        r = random.Random(1)
+        everyone = [max(1, int(r.paretovariate(0.9))) for _ in range(100_000)]
+        fair = [(1, n) for n in r.sample(everyone, 5000)]
+        busy = [(n, n) for n in r.choices(everyone, everyone, k=6000)]
+        for x, share in curve(fair, busy, sum(everyone) / len(everyone), [1, 10, 100, 1000]):
+            true = sum(n >= x for n in everyone) / len(everyone)
+            self.assertAlmostEqual(share / true, 1, delta=0.15)
 
 
 if __name__ == "__main__":

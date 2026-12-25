@@ -2,7 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "cleanUrls": true,
-  "installCommand": "",
+  "installCommand": "npm ci",
   "buildCommand": "node site/build.mjs",
-  "outputDirectory": "public"
+  "outputDirectory": "public",
+  "functions": {
+    "api/share.js": { "includeFiles": "site/assets/ranks.json" },
+    "api/card.js": { "includeFiles": "site/assets/{bricolage.ttf,land-dots.json,ranks.json}" }
+  },
+  "rewrites": [{ "source": "/w/:code", "destination": "/api/share?c=:code" }]
 }

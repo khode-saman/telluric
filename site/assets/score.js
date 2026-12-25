@@ -1,0 +1,89 @@
+// Ranks and the worth of a wallet. Runs in the browser and on the server, so both always agree.
+import { PLATFORMS } from "./names.js";
+
+export const SLICES = 48;
+const mix = (a, b, t) => a + (b - a) * t;
+
+/** Share of wallets at or above x, read off a curve of [value, share] on log axes. */
+function atLeast(curve, x) {
+  if (x <= curve[0][0]) return 1;
+  const i = curve.findIndex(([v]) => v >= x);
+  if (i < 0) return curve.at(-1)[1];
+  const [a, p] = curve[i - 1], [b, q] = curve[i];
+  return Math.exp(mix(Math.log(p), Math.log(q), Math.log(x / a) / Math.log(b / a)));
+}
+/** Share of wallets that arrived at or before time t. */
+function before(curve, t) {
+  if (t <= curve[0][0]) return curve[0][1];
+  const i = curve.findIndex(([v]) => v >= t);
+  if (i < 0) return 1;
+  const [a, p] = curve[i - 1], [b, q] = curve[i];
+  return mix(p, q, (t - a) / (b - a || 1));
+}
+
+const big = (n) => (n < 1e3 ? String(Math.round(n)) : n < 1e6 ? Number((n / 1e3).toPrecision(2)) + ",000" : (n / 1e6).toPrecision(n < 1e8 ? 2 : 3).replace(/\.0$/, "") + " million");
+const place = (n) => (n < 1e6 && n >= 1e3 ? Number(n.toPrecision(2)).toLocaleString("en-US") : big(n));
+const top = (s) => {
+  if (s > 0.5) return s > 0.99 ? "Just starting" : `Ahead of ${Math.round((1 - s) * 100)}%`;
+  const p = s * 100;
+  return `Top ${p >= 10 ? Math.ceil(p) : p >= 0.001 ? Number(p.toPrecision(p >= 1 ? 2 : 1)).toFixed(p >= 1 ? 1 : Math.max(1, -Math.floor(Math.log10(p)))) .replace(/\.0$/, "") : "0.001"}%`;
+};
+const int = (n) => n.toLocaleString("en-US");
+const date = (d) => new Date(d + "T00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dollars = (n) => (n < 0.01 ? "< $0.01" : n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: n < 1000 ? 2 : 0 }));
+
+/**
+ * d: { who, count, fee (ETH), usd, first (YYYY-MM-DD), active (days), others (networks), built (contracts),
+ *      shakes, quakes [[lat, lon, mag]], platform, slices [0-35] }
+ */
+export function appraise(d, r) {
+  const money = d.usd > 0 ? dollars(d.usd) : `${Number(d.fee.toPrecision(2))} ETH`;
+  const share = {
+    transactions: atLeast(r.transactions, d.count),
+    fees: atLeast(r.fees, Math.max(d.fee, 1e-12)),
+    age: before(r.first, Date.parse(d.first) / 1000 + 43200),
+  };
+  const ranks = [["transactions", "by transactions"], ["fees", "by fees paid"], ["age", "by age"]].map(([key, by]) => ({ key, by, share: share[key], top: top(share[key]), place: place(Math.max(1, share[key] * r.wallets)) }));
+  // Rarity against an ordinary wallet, which half of all wallets beat.
+  const rare = (key, w) => (0.5 / share[key]) ** w;
+  const parts = [
+    ["Transactions", int(d.count), rare("transactions", 0.3)],
+    ["Fees paid", money, rare("fees", 0.35)],
+    ["Age", `since ${date(d.first)}`, rare("age", 0.35)],
+    ["Other networks", d.others ? `used ${d.others}` : "none found", 1 + 0.12 * d.others],
+    ["Days active", int(d.active), 1 + Math.min(1, d.active / 365)],
+    ["Contracts created", int(d.built), 1 + 0.25 * Math.min(4, d.built)],
+  ];
+  const worth = Math.max(1, parts.reduce((a, [, , x]) => a * x, 1));
+  // As with earthquakes, one step of magnitude is 10^1.5 times the energy.
+  const magnitude = 4.5 + Math.log10(worth) / 1.5;
+  return { ...d, ranks, parts, worth, magnitude, wallets: r.wallets, all: big(r.wallets), money, date: date(d.first),
+    says: worth < 1.5 ? "Worth one ordinary wallet" : `Worth ${worth < 10 ? worth.toFixed(1).replace(".0", "") : place(worth)} ordinary wallets` };
+}
+
+const KNOWN = new Set(Object.values(PLATFORMS));
+const FIELDS = ["who", "count", "fee", "usd", "first", "active", "others", "built", "shakes", "quakes", "platform", "slices"];
+export function pack(d) {
+  const v = FIELDS.map((k) => (k === "slices" ? d.slices.map((n) => n.toString(36)).join("") : k === "fee" || k === "usd" ? Number(d[k].toPrecision(4)) : d[k]));
+  return btoa(JSON.stringify(v)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+}
+/** Links can be typed by anyone, so nothing outside the expected shape is ever drawn. */
+export function unpack(code) {
+  try {
+    if (typeof code !== "string" || code.length > 900) return null;
+    const v = JSON.parse(atob(code.replaceAll("-", "+").replaceAll("_", "/")));
+    const d = Object.fromEntries(FIELDS.map((k, i) => [k, v[i]]));
+    const num = (x, hi, whole = true) => typeof x === "number" && x >= 0 && x <= hi && (!whole || Number.isInteger(x));
+    const ok = v.length === FIELDS.length && /^0x[0-9a-fA-F]{4}…[0-9a-fA-F]{4}$/.test((d.who = `0x${String(d.who).slice(0, 4)}…${String(d.who).slice(4)}`))
+      && num(d.count, 1e9) && d.count > 0 && num(d.fee, 1e5, false) && num(d.usd, 1e9, false) && /^20\d\d-\d\d-\d\d$/.test(d.first) && !Number.isNaN(Date.parse(d.first))
+      && num(d.active, 1e4) && num(d.others, 9) && num(d.built, 1e6) && num(d.shakes, 1000)
+      && Array.isArray(d.quakes) && d.quakes.length <= 6 && d.quakes.every((q) => Array.isArray(q) && Math.abs(q[0]) <= 90 && Math.abs(q[1]) <= 180 && q[2] >= 4 && q[2] < 10)
+      && typeof d.slices === "string" && new RegExp(`^[0-9a-z]{${SLICES}}$`).test(d.slices)
+      && typeof d.platform === "string" && (KNOWN.has(d.platform) || ["New contracts", "Other wallets"].includes(d.platform) || /^[A-Za-z][A-Za-z0-9]{0,27}$/.test(d.platform) || d.platform === "");
+    if (!ok) return null;
+    d.slices = [...d.slices].map((c) => parseInt(c, 36));
+    return d;
+  } catch { return null; }
+}
+/** 0x1234…abcd as the eight characters that travel in a link. */
+export const tag = (address) => address.slice(2, 6) + address.slice(-4);
