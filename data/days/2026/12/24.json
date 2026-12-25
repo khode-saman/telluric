@@ -1,0 +1,218 @@
+{
+  "date": "2026-12-24",
+  "day": 20811,
+  "root": "0x393bc674128552baa035c3158227542516464d8a9d015cef078bdd646b4e3610",
+  "metrics": {
+    "QUAKE_COUNT": 16,
+    "QUAKE_MAX_MAG": 540,
+    "KP_MAX": 567,
+    "KP_MEAN": 475,
+    "BASE_TX": 13904,
+    "BASE_LOAD": 1205,
+    "BASE_FEE": 5000,
+    "BASE_FEE_PEAK": 21125
+  },
+  "proofs": {
+    "BASE_FEE": [
+      "0xdc9a5fc93417b97192d3a7052b425a85b61a4e9be73ac207c0982331cfc83780",
+      "0xaafd8e001b6783e3977873a6b42e1089d0b355c69c0f9e04a28706dfdc42f4d1",
+      "0x7bfcd084ba0a5b0f93bbbbd343cdcbe6ca6b1cef1eb1daf413bc4edd2728733b"
+    ],
+    "BASE_FEE_PEAK": [
+      "0x289e130463f884dd743d860cdb52956f668846cd00a9b5d14dbac9c414ee187a",
+      "0xaafd8e001b6783e3977873a6b42e1089d0b355c69c0f9e04a28706dfdc42f4d1",
+      "0x7bfcd084ba0a5b0f93bbbbd343cdcbe6ca6b1cef1eb1daf413bc4edd2728733b"
+    ],
+    "BASE_LOAD": [
+      "0xd9d0b55f1ec69dd435411be24bab0365834ac32bff891dddde68422c29fe7f78",
+      "0xaddb37878f9a444d6d1a9c5f2fdd8a5031c868292f7da86712cbd4f2205a59a2",
+      "0x7bfcd084ba0a5b0f93bbbbd343cdcbe6ca6b1cef1eb1daf413bc4edd2728733b"
+    ],
+    "BASE_TX": [
+      "0x831ee7b1bb3443a3c1b48414e592a4d9ecc52c79261563e5ca00f266f40e3920",
+      "0xaddb37878f9a444d6d1a9c5f2fdd8a5031c868292f7da86712cbd4f2205a59a2",
+      "0x7bfcd084ba0a5b0f93bbbbd343cdcbe6ca6b1cef1eb1daf413bc4edd2728733b"
+    ],
+    "KP_MAX": [
+      "0xd2957c13b399dc24b37b890ecffe7856dc82e23a828cd23ad05c0fb42d73b990",
+      "0x4a8d720662281ee5dec1a69075c12e48fa4e852f5ec8a37cfcdf9c63bf4d54cd",
+      "0x6cc56d5ef0df61d2a9339a8b88e4f7aa20452e3883aa0cd28c4fe88111d427e1"
+    ],
+    "KP_MEAN": [
+      "0x037d809459193ec17ab4664b65fecdb45752af2500d37363e3b2b01687ba7357",
+      "0x4a8d720662281ee5dec1a69075c12e48fa4e852f5ec8a37cfcdf9c63bf4d54cd",
+      "0x6cc56d5ef0df61d2a9339a8b88e4f7aa20452e3883aa0cd28c4fe88111d427e1"
+    ],
+    "QUAKE_COUNT": [
+      "0xbc858d456e47a5f35deaae3006a9a66994d70b0fe09830afb647e94a6ac6bcb0",
+      "0xc6f5a5fbce1d909220de2e0117dd11c6ae06a6c2acd83d71a28a64d94011f326",
+      "0x6cc56d5ef0df61d2a9339a8b88e4f7aa20452e3883aa0cd28c4fe88111d427e1"
+    ],
+    "QUAKE_MAX_MAG": [
+      "0x569ce131f8319dead5428ca4314085e6987bb8ac61dd8917f12dbd8c8ab1aadf",
+      "0xc6f5a5fbce1d909220de2e0117dd11c6ae06a6c2acd83d71a28a64d94011f326",
+      "0x6cc56d5ef0df61d2a9339a8b88e4f7aa20452e3883aa0cd28c4fe88111d427e1"
+    ]
+  },
+  "quakes": [
+    {
+      "id": "us7000u88z",
+      "mag": 4.5,
+      "place": "9 km WNW of Ōzu, Japan",
+      "time": 1798077345185,
+      "lat": 33.5463,
+      "lon": 132.461,
+      "depth_km": 48.282
+    },
+    {
+      "id": "us7000u890",
+      "mag": 4.6,
+      "place": "254 km SSE of Amahai, Indonesia",
+      "time": 1798077851887,
+      "lat": -5.4834,
+      "lon": 129.7653,
+      "depth_km": 187.454
+    },
+    {
+      "id": "us7000u89g",
+      "mag": 5.1,
+      "place": "88 km SE of Shinmachi, Japan",
+      "time": 1798085189632,
+      "lat": 34.6553,
+      "lon": 141.0788,
+      "depth_km": 42.351
+    },
+    {
+      "id": "us7000u89s",
+      "mag": 4.8,
+      "place": "15 km NNE of Netrakona, Bangladesh",
+      "time": 1798089795754,
+      "lat": 25.0111,
+      "lon": 90.7791,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u89z",
+      "mag": 5.4,
+      "place": "Pacific-Antarctic Ridge",
+      "time": 1798091715373,
+      "lat": -56.6385,
+      "lon": -141.7883,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u8a6",
+      "mag": 4.7,
+      "place": "13 km SSW of Santiago Tepextla, Mexico",
+      "time": 1798095837071,
+      "lat": 16.228,
+      "lon": -98.5026,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u8ac",
+      "mag": 4.5,
+      "place": "83 km ENE of Puerto Ocopa, Peru",
+      "time": 1798098046161,
+      "lat": -10.7401,
+      "lon": -73.6635,
+      "depth_km": 121.268
+    },
+    {
+      "id": "us7000u8b6",
+      "mag": 5,
+      "place": "south of the Fiji Islands",
+      "time": 1798116457365,
+      "lat": -25.8638,
+      "lon": 179.2782,
+      "depth_km": 530.803
+    },
+    {
+      "id": "us7000u8bi",
+      "mag": 5.2,
+      "place": "78 km WSW of Tuapejat, Indonesia",
+      "time": 1798122159831,
+      "lat": -2.1893,
+      "lon": 98.8987,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u8bk",
+      "mag": 5.3,
+      "place": "76 km SSE of Pondaguitan, Philippines",
+      "time": 1798123032397,
+      "lat": 5.6923,
+      "lon": 126.344,
+      "depth_km": 114.925
+    },
+    {
+      "id": "us7000u8bl",
+      "mag": 4.5,
+      "place": "17 km ENE of San Clemente, Chile",
+      "time": 1798123311035,
+      "lat": -35.4832,
+      "lon": -71.3057,
+      "depth_km": 93.186
+    },
+    {
+      "id": "us7000u8bu",
+      "mag": 4.5,
+      "place": "western Indian-Antarctic Ridge",
+      "time": 1798125917666,
+      "lat": -49.758,
+      "lon": 125.5391,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u8c3",
+      "mag": 5,
+      "place": "17 km NNE of Dharamsala, India",
+      "time": 1798129433844,
+      "lat": 32.3667,
+      "lon": 76.39,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u8cb",
+      "mag": 5.1,
+      "place": "130 km S of Kokopo, Papua New Guinea",
+      "time": 1798131597192,
+      "lat": -5.5214,
+      "lon": 152.1982,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u8cg",
+      "mag": 5,
+      "place": "Southwest Indian Ridge",
+      "time": 1798133711036,
+      "lat": -31.2808,
+      "lon": 58.4175,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u8dl",
+      "mag": 4.8,
+      "place": "2 km S of Yamato, Japan",
+      "time": 1798153223005,
+      "lat": 35.4465,
+      "lon": 139.4503,
+      "depth_km": 106.938
+    }
+  ],
+  "kp": [
+    4.33,
+    5.67,
+    4.67,
+    4.0,
+    4.67,
+    5.33,
+    5.67,
+    3.67
+  ],
+  "base": {
+    "first_block": 74400122,
+    "last_block": 74832121,
+    "sampled_blocks": 600
+  }
+}
