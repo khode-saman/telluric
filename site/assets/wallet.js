@@ -3,6 +3,7 @@ import { connect, explain } from "./chain.js";
 import { NODES, rpc } from "./live.js";
 import { planet, landDots, INK } from "./planet.js";
 import { drawCard, W, H } from "./card.js";
+import { SITE } from "./site.js";
 import { appraise, pack, tag, SLICES } from "./score.js";
 import { PLATFORMS, NETWORKS, contractName } from "./names.js";
 
@@ -202,7 +203,7 @@ function details(w) {
 
 function share(v, dots, code) {
   const blob = () => { const c = el("canvas", { width: W, height: H }); drawCard(c.getContext("2d"), v, { dots }); return new Promise((ok) => c.toBlob(ok, "image/png")); };
-  const link = `https://telluric-seven.vercel.app/w/${code}`, best = v.ranks.reduce((a, b) => (b.share < a.share ? b : a));
+  const link = `${SITE}/w/${code}`, best = v.ranks.reduce((a, b) => (b.share < a.share ? b : a));
   const text = `My wallet is a magnitude ${v.magnitude.toFixed(1)} on @base. ${v.says}.\n${best.top} ${best.by}, out of ${v.all}.\n\nHow hard does yours shake?`;
   $("native").hidden = !navigator.canShare?.({ files: [new File([], "a.png", { type: "image/png" })] });
   $("native").onclick = async () => { try { await navigator.share({ files: [new File([await blob()], "my-mark-on-base.png", { type: "image/png" })], text: `${text}\n${link}` }); } catch (e) { if (e.name !== "AbortError") say("Sharing failed. Download the image instead."); } };

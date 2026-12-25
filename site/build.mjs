@@ -1,4 +1,5 @@
 // Turns the repository's data into a static site. No dependencies.
+import { SITE } from "./assets/site.js";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -26,7 +27,7 @@ for (const name of [...NAV.map(([n]) => n), "deploy", "bot"]) {
   const meta = (k) => body.match(new RegExp(`<!-- ${k}: (.*) -->`))[1];
   const nav = NAV.filter(([, t]) => t).map(([n, t]) => `<a href="/${n === "index" ? "" : n}"${n === name ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   const robots = ["deploy", "bot"].includes(name) ? '<meta name="robots" content="noindex">\n' : "";
-  const fill = { title: meta("title"), description: meta("description"), nav, body, name, robots };
+  const fill = { site: SITE, title: meta("title"), description: meta("description"), nav, body, name, robots };
   writeFileSync(join(out, `${name}.html`), layout.replace(/{{(\w+)}}/g, (_, k) => fill[k]));
 }
 if (existsSync(join(root, "docs/days"))) cpSync(join(root, "docs/days"), join(out, "days"), { recursive: true });

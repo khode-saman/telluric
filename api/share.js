@@ -1,6 +1,7 @@
 // The page behind a shared link. X and other apps read its tags and show the card on the post.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { SITE as site } from "../site/assets/site.js";
 import { appraise, unpack } from "../site/assets/score.js";
 
 const ranks = JSON.parse(readFileSync(join(process.cwd(), "site/assets/ranks.json")));
@@ -9,7 +10,7 @@ const safe = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`
 export function GET(request) {
   const url = new URL(request.url), code = url.searchParams.get("c"), d = unpack(code);
   if (!d) return new Response(null, { status: 302, headers: { location: "/wallet" } });
-  const v = appraise(d, ranks), site = "https://telluric-seven.vercel.app";
+  const v = appraise(d, ranks);
   const title = `M${v.magnitude.toFixed(1)}: ${v.says.toLowerCase()}`, image = `${site}/api/card?c=${code}`;
   const about = `${v.ranks.map((r) => `${r.top} ${r.by}`).join(", ")}, among ${v.all} wallets on Base.`;
   return new Response(`<!DOCTYPE html>
