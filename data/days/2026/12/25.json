@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-25",
+  "day": 20812,
+  "root": "0xe340e088638d1a512e03e5e57f2ab86b4539a72193266c4401a1c8d32f4216d9",
+  "metrics": {
+    "QUAKE_COUNT": 7,
+    "QUAKE_MAX_MAG": 550,
+    "KP_MAX": 333,
+    "KP_MEAN": 283,
+    "BASE_TX": 10950,
+    "BASE_LOAD": 958,
+    "BASE_FEE": 5000,
+    "BASE_FEE_PEAK": 6802
+  },
+  "proofs": {
+    "BASE_FEE": [
+      "0xd4d1bdcc6c4304b9c3b28e9442f2614327ddb7fc85e697416d2d9fa219b5c03a",
+      "0xd51691b27c59bb8523a0f76c2554bc4f1bc5470e6d6dd7bc0aa51e4129d26dab",
+      "0x06564e616c1de02c9d825c9e301253fa1616d98e56b11c6d3e1941f1976c3a63"
+    ],
+    "BASE_FEE_PEAK": [
+      "0xb1bd241ca77e2f5fcf8b3cb0c448fe49fbdd4a3b2680a0ef76e5d68f06d9b11b",
+      "0xd51691b27c59bb8523a0f76c2554bc4f1bc5470e6d6dd7bc0aa51e4129d26dab",
+      "0x06564e616c1de02c9d825c9e301253fa1616d98e56b11c6d3e1941f1976c3a63"
+    ],
+    "BASE_LOAD": [
+      "0x9c93faaec19f39f0a99214287fe325347d20739c2804af1b88696f82095d0eeb",
+      "0xbd8943ec31e05fe32eeec34c8e42aa1d5e83e83db66b7dfb2851b207bfbfeb83",
+      "0x06564e616c1de02c9d825c9e301253fa1616d98e56b11c6d3e1941f1976c3a63"
+    ],
+    "BASE_TX": [
+      "0xc24c23d7b9bd3764b6b85510fab196a0c81bfe49e12167c852170a2d900fbe3b",
+      "0xbd8943ec31e05fe32eeec34c8e42aa1d5e83e83db66b7dfb2851b207bfbfeb83",
+      "0x06564e616c1de02c9d825c9e301253fa1616d98e56b11c6d3e1941f1976c3a63"
+    ],
+    "KP_MAX": [
+      "0xb771efff472fb447312e7bf4784866e48f171f571630b4dc7e86318eece35819",
+      "0xa77bde260b5b5eff390c1910f92208bff9982fa8be8275cc34bb6f9d6d7119b0",
+      "0xc8984d85ae1c628fc0dbba6ceb78b78607c6ca1d4d9c7f9a7cbdca720778f9d7"
+    ],
+    "KP_MEAN": [
+      "0x3d3a506ffd6c0d4a41745df75df818898d8da36f5c83a56feb05d80278c3f1f2",
+      "0xa77bde260b5b5eff390c1910f92208bff9982fa8be8275cc34bb6f9d6d7119b0",
+      "0xc8984d85ae1c628fc0dbba6ceb78b78607c6ca1d4d9c7f9a7cbdca720778f9d7"
+    ],
+    "QUAKE_COUNT": [
+      "0xd98f4e4e38af6b1e34507471c0501c361f294806b71a26aa2dcd750583b835ea",
+      "0x73afbf73b838fa75abf0c56f3dcc73a2dc7d12d66feb67b94efbf6abaa3d8fc4",
+      "0xc8984d85ae1c628fc0dbba6ceb78b78607c6ca1d4d9c7f9a7cbdca720778f9d7"
+    ],
+    "QUAKE_MAX_MAG": [
+      "0x42cac200d4e7f230fd1ccdaa4d1b4090f41c082d064e66bc9248b6b4a5b3424a",
+      "0x73afbf73b838fa75abf0c56f3dcc73a2dc7d12d66feb67b94efbf6abaa3d8fc4",
+      "0xc8984d85ae1c628fc0dbba6ceb78b78607c6ca1d4d9c7f9a7cbdca720778f9d7"
+    ]
+  },
+  "quakes": [
+    {
+      "id": "us7000u8ek",
+      "mag": 4.8,
+      "place": "17 km WSW of Orkney, South Africa",
+      "time": 1798166829136,
+      "lat": -27.0567,
+      "lon": 26.5181,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u8ep",
+      "mag": 4.5,
+      "place": "93 km SSW of Atocha, Bolivia",
+      "time": 1798169353181,
+      "lat": -21.6658,
+      "lon": -66.6767,
+      "depth_km": 236.364
+    },
+    {
+      "id": "us7000u8fv",
+      "mag": 5.1,
+      "place": "173 km ESE of Gizo, Solomon Islands",
+      "time": 1798190196739,
+      "lat": -8.9773,
+      "lon": 158.1527,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u8gw",
+      "mag": 5,
+      "place": "South Sandwich Islands region",
+      "time": 1798199156417,
+      "lat": -56.0527,
+      "lon": -27.7758,
+      "depth_km": 114.591
+    },
+    {
+      "id": "us7000u8hq",
+      "mag": 4.5,
+      "place": "74 km E of Kyzyl-Eshme, Kyrgyzstan",
+      "time": 1798210002817,
+      "lat": 39.5516,
+      "lon": 73.1362,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u8i2",
+      "mag": 4.9,
+      "place": "135 km SW of Puerto Madero, Mexico",
+      "time": 1798211896354,
+      "lat": 13.787,
+      "lon": -93.2365,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u8jv",
+      "mag": 5.5,
+      "place": "199 km N of Palu, Indonesia",
+      "time": 1798235543612,
+      "lat": 0.8933,
+      "lon": 119.93,
+      "depth_km": 35
+    }
+  ],
+  "kp": [
+    3.33,
+    2.67,
+    3.33,
+    2.33,
+    3.0,
+    2.67,
+    2.33,
+    3.0
+  ],
+  "base": {
+    "first_block": 74832122,
+    "last_block": 75264121,
+    "sampled_blocks": 600
+  }
+}
