@@ -145,7 +145,7 @@ async function shelf() {
   }));
   const free = list.filter((d) => status.get(d.date).free).length;
   $("shelf").textContent = !me ? `${free} of these days ${free === 1 ? "is" : "are"} still free. Connect your wallet to see if you can claim one.`
-    : !rich ? `You need ${int(PRICE - purse)} more points before you can claim a day. A good forecast earns about 7,000, so one may be enough.`
+    : !rich ? `You need ${int(PRICE - purse)} more points before you can claim a day. A simple forecast has earned about 6,000 on average, so one or two should do.`
     : free ? `${free} ${free === 1 ? "day is" : "days are"} ready for you. Pick one that is lit.` : "No day is free right now. A new one opens every day, after a 24-hour review.";
   $("earn").hidden = rich;
   pose();
