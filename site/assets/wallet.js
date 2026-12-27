@@ -204,7 +204,7 @@ function details(w) {
 function share(v, dots, code) {
   const blob = () => { const c = el("canvas", { width: W, height: H }); drawCard(c.getContext("2d"), v, { dots }); return new Promise((ok) => c.toBlob(ok, "image/png")); };
   const link = `${SITE}/w/${code}`, best = v.ranks.reduce((a, b) => (b.share < a.share ? b : a));
-  const text = `My wallet is a magnitude ${v.magnitude.toFixed(1)} on @base. ${v.says}.\n${best.top} ${best.by}, out of ${v.all}.\n\nHow hard does yours shake?`;
+  const text = `My wallet is a magnitude ${v.magnitude.toFixed(1)} on @base. ${v.says}.\n${best.top} ${best.by}, out of ${v.all}.\n\n${SITE}\n\nHow hard does yours shake?`; // X shows the card of the last link, so the shared link must stay after this one
   $("native").hidden = !navigator.canShare?.({ files: [new File([], "a.png", { type: "image/png" })] });
   $("native").onclick = async () => { try { await navigator.share({ files: [new File([await blob()], "my-mark-on-base.png", { type: "image/png" })], text: `${text}\n${link}` }); } catch (e) { if (e.name !== "AbortError") say("Sharing failed. Download the image instead."); } };
   $("copy").onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob() })]); say("Image copied."); } catch { say("This browser cannot copy images. Download it instead."); } };
