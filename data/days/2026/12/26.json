@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-26",
+  "day": 20813,
+  "root": "0xca2756e33f28588a5693691da40c2aae3bce4d1ab77c57a70e69120c800346cf",
+  "metrics": {
+    "QUAKE_COUNT": 10,
+    "QUAKE_MAX_MAG": 550,
+    "KP_MAX": 233,
+    "KP_MEAN": 129,
+    "BASE_TX": 9458,
+    "BASE_LOAD": 843,
+    "BASE_FEE": 5000,
+    "BASE_FEE_PEAK": 6160
+  },
+  "proofs": {
+    "BASE_FEE": [
+      "0x6c73b457657f7ae141cc3ff736fc7c7cb2185d41cb4312f7007ef343359d4c55",
+      "0xde135af36928754985905b4d4eec64f4bb2ee3bc6d470e934f79f1770c2d3320",
+      "0x85fc4a4cb0d952d1592541749835638a4210bb2f39fbc2bde02493bcfe217bae"
+    ],
+    "BASE_FEE_PEAK": [
+      "0x129ec0d26bee6a64dbe2832708e9bd5c293f63f6e7b0bc072b9b60cdd144f41a",
+      "0xde135af36928754985905b4d4eec64f4bb2ee3bc6d470e934f79f1770c2d3320",
+      "0x85fc4a4cb0d952d1592541749835638a4210bb2f39fbc2bde02493bcfe217bae"
+    ],
+    "BASE_LOAD": [
+      "0x66f492bb4724d0bc746d42d526c56e3308f0398b0386b74e1ed4d9cde507fb6b",
+      "0x10fd6ebd9a5448dc25bd02ee46c50a5a13ded929be88dfc98ec6361b5105a12f",
+      "0x85fc4a4cb0d952d1592541749835638a4210bb2f39fbc2bde02493bcfe217bae"
+    ],
+    "BASE_TX": [
+      "0x5aca0e5864678c098a97b64ee004edaa173b20202f4a29903770c7ce01d5ab90",
+      "0x10fd6ebd9a5448dc25bd02ee46c50a5a13ded929be88dfc98ec6361b5105a12f",
+      "0x85fc4a4cb0d952d1592541749835638a4210bb2f39fbc2bde02493bcfe217bae"
+    ],
+    "KP_MAX": [
+      "0x75d248d5c8c63690960f81110e30a602c42344630ffd162312f24c558b965839",
+      "0x0b2ddf366361d8720eed5a1ec8bbd2b7ffb5634378a0657b3333ddcddb47d55d",
+      "0x5325164a2b088e023a921a0787474ac0c4a2a8d61db00121560fa27c270a092a"
+    ],
+    "KP_MEAN": [
+      "0x14ef580c1df4141afca68d1ad28382d9064c4d464847a38ba5508561285157fe",
+      "0x0b2ddf366361d8720eed5a1ec8bbd2b7ffb5634378a0657b3333ddcddb47d55d",
+      "0x5325164a2b088e023a921a0787474ac0c4a2a8d61db00121560fa27c270a092a"
+    ],
+    "QUAKE_COUNT": [
+      "0x249b585434fd60412494966fabb85af8112fb8c14ab70207eed31f81a53674a3",
+      "0xb944cc7f30898d24d099613ebab453e4fb9e32465eb2481cfee1f0bd32859727",
+      "0x5325164a2b088e023a921a0787474ac0c4a2a8d61db00121560fa27c270a092a"
+    ],
+    "QUAKE_MAX_MAG": [
+      "0x8bf00772a1e654fb4631094b0dbf6976600de4b9be6173a302dfb73f73c5731a",
+      "0xb944cc7f30898d24d099613ebab453e4fb9e32465eb2481cfee1f0bd32859727",
+      "0x5325164a2b088e023a921a0787474ac0c4a2a8d61db00121560fa27c270a092a"
+    ]
+  },
+  "quakes": [
+    {
+      "id": "us7000u8kr",
+      "mag": 4.5,
+      "place": "105 km WSW of Tuapejat, Indonesia",
+      "time": 1798244722141,
+      "lat": -2.2964,
+      "lon": 98.6835,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u8l1",
+      "mag": 4.6,
+      "place": "23 km SE of Kushima, Japan",
+      "time": 1798250036838,
+      "lat": 31.3369,
+      "lon": 131.4107,
+      "depth_km": 48.744
+    },
+    {
+      "id": "us7000u8ly",
+      "mag": 4.6,
+      "place": "183 km SE of Gizo, Solomon Islands",
+      "time": 1798261502791,
+      "lat": -9.2832,
+      "lon": 158.0181,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u8mi",
+      "mag": 4.9,
+      "place": "Mid-Indian Ridge",
+      "time": 1798270899381,
+      "lat": -28.5982,
+      "lon": 74.3125,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u8mn",
+      "mag": 4.6,
+      "place": "49 km NNE of Chamba, India",
+      "time": 1798275365974,
+      "lat": 32.9365,
+      "lon": 76.4055,
+      "depth_km": 21.843
+    },
+    {
+      "id": "us7000u8mq",
+      "mag": 5.1,
+      "place": "0 km WNW of Yunjin, China",
+      "time": 1798275487116,
+      "lat": 29.0843,
+      "lon": 105.6369,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u8nl",
+      "mag": 5,
+      "place": "77 km WNW of Diego de Almagro, Chile",
+      "time": 1798297052650,
+      "lat": -26.248,
+      "lon": -70.8028,
+      "depth_km": 34.676
+    },
+    {
+      "id": "us7000u8pf",
+      "mag": 5.5,
+      "place": "190 km SSE of Baubau, Indonesia",
+      "time": 1798319317510,
+      "lat": -6.9537,
+      "lon": 123.4662,
+      "depth_km": 639.433
+    },
+    {
+      "id": "us7000u8pv",
+      "mag": 5.3,
+      "place": "South Sandwich Islands region",
+      "time": 1798320560884,
+      "lat": -58.7072,
+      "lon": -25.5328,
+      "depth_km": 116.606
+    },
+    {
+      "id": "us7000u8qf",
+      "mag": 4.6,
+      "place": "250 km E of Kuril’sk, Russia",
+      "time": 1798324290477,
+      "lat": 45.1512,
+      "lon": 151.0622,
+      "depth_km": 10
+    }
+  ],
+  "kp": [
+    1.0,
+    1.0,
+    1.33,
+    1.0,
+    0.67,
+    1.33,
+    2.33,
+    1.67
+  ],
+  "base": {
+    "first_block": 75264122,
+    "last_block": 75696121,
+    "sampled_blocks": 600
+  }
+}
