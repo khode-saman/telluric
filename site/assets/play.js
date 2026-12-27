@@ -52,7 +52,8 @@ const DAY = 86400000;
 const today = () => Math.floor(Date.now() / DAY);
 const iso = (d) => new Date(d * DAY).toISOString().slice(0, 10);
 
-let data, at, suffix, me, days, sheets = {}, busy = false, guess, step = 0, sealed = false, sketch, chosen, hush, frozen = 0;
+let data, at, suffix, me, days, sheets = {}, busy = false, guess, step = 0, sealed = false, sketch, chosen, hush, frozen = 0, purse = 0, status = new Map();
+const PRICE = 6000, SHELF = 14;
 try { sheets = JSON.parse(localStorage.getItem(STORE)) ?? {}; } catch { /* storage blocked: sheets last until the tab closes */ }
 const mine = () => (sheets[me.account] ??= {});
 function keep() { try { localStorage.setItem(STORE, JSON.stringify(sheets)); return true; } catch { return false; } }
@@ -91,10 +92,10 @@ async function refresh() {
   ]);
   $("mine").hidden = false;
   $("mine").replaceChildren(...[["Points", int(points - spent)], ["Accuracy", `${Number(accuracy) / 10}%`], ["Streak", `${streak} ${streak === 1 ? "day" : "days"}`]].map(([k, v]) => el("div", {}, el("dt", {}, k), el("dd", {}, v))));
-  const have = Number(points - spent);
+  purse = Number(points - spent);
   $("purse").hidden = false;
-  $("purse").firstElementChild.textContent = have >= 6000 ? `You have ${int(have)} points, enough to claim a day.` : `You have ${int(have)} points. ${int(6000 - have)} to go.`;
-  $("purse").lastElementChild.value = have;
+  $("purse").firstElementChild.textContent = `${int(purse)} of ${int(PRICE)} points`;
+  $("purse").lastElementChild.value = purse;
   const signed = visitor[0] === today();
   $("checkin").disabled = signed;
   $("checkin").textContent = signed ? "Signed today" : "Sign today";
@@ -102,7 +103,7 @@ async function refresh() {
   sealed = BigInt(sent) !== 0n;
   if (sealed && mine()[target()]) { guess = mine()[target()].f.map(Number); step = 8; }
   turn();
-  await Promise.all([list(), holder()]);
+  await Promise.all([list(), shelf()]);
 }
 
 function diary(streak, signed) {
@@ -129,16 +130,35 @@ async function list() {
   $("sheets").replaceChildren(...(cards.length ? cards : [el("p", { className: "soft" }, me ? "None in this browser yet. Your first one starts at the top of this page." : "Connect your wallet to see the forecasts you sealed in this browser.")]));
 }
 
-async function holder() {
-  const d = chosen;
-  easel($("art"))(drawing(d.day, d.metrics));
-  for (const b of $("days").children) b.ariaPressed = String(b.value === d.date);
-  $("summon").disabled = true;
-  $("holder").textContent = `${long(d.date)}. Checking who holds it…`;
-  const [final, owner] = await Promise.all([read(at.TelluricLedger, LEDGER, "isFinal", d.day), read(at.DaySpirit, SPIRIT, "ownerOf", BigInt(d.day)).catch(() => null)]);
-  if (chosen !== d) return;
-  $("holder").textContent = `${long(d.date)}. ${owner ? (owner === me?.account ? "You hold this one." : `Held by ${brief(owner)}.`) : final ? "Nobody holds it yet." : "Still under review, so it cannot be claimed yet."}`;
-  $("summon").disabled = !!owner || !final;
+/** Asks about every day on show at once, so only what can really be claimed lights up. */
+async function shelf() {
+  const list = data.days.slice(-SHELF).reverse();
+  status = new Map(await Promise.all(list.map(async (d) => {
+    const [final, owner] = await Promise.all([read(at.TelluricLedger, LEDGER, "isFinal", d.day), read(at.DaySpirit, SPIRIT, "ownerOf", BigInt(d.day)).catch((e) => { if (/NoSuchToken|reverted/.test(String(e))) return null; throw e; })]);
+    return [d.date, owner ? { mine: owner === me?.account, owner } : { free: final }];
+  })));
+  const rich = Boolean(me) && purse >= PRICE, open = (d) => rich && status.get(d.date).free;
+  if (!chosen || !open(chosen)) chosen = list.find(open) ?? list.find((d) => status.get(d.date).mine) ?? list.find((d) => status.get(d.date).free) ?? list[0];
+  $("days").replaceChildren(...list.map((d) => {
+    const s = status.get(d.date), word = s.mine ? "Yours" : s.owner ? "Taken" : !s.free ? "In review" : rich ? "Claim" : "Free";
+    return el("button", { type: "button", value: d.date, disabled: !open(d), className: s.mine ? "mine" : "", ariaLabel: `${long(d.date)}: ${word}`, onclick: () => { chosen = d; pose(); } }, el("img", { src: `/days/${d.date}.svg`, alt: "" }), el("strong", {}, short(d.date)), el("small", {}, word));
+  }));
+  const free = list.filter((d) => status.get(d.date).free).length;
+  $("shelf").textContent = !me ? `${free} of these days ${free === 1 ? "is" : "are"} still free. Connect your wallet to see if you can claim one.`
+    : !rich ? `You need ${int(PRICE - purse)} more points before you can claim a day. A good forecast earns about 7,000, so one may be enough.`
+    : free ? `${free} ${free === 1 ? "day is" : "days are"} ready for you. Pick one that is lit.` : "No day is free right now. A new one opens every day, after a 24-hour review.";
+  $("earn").hidden = rich;
+  pose();
+}
+
+function pose() {
+  const s = status.get(chosen.date), ready = Boolean(me) && purse >= PRICE && Boolean(s?.free);
+  easel($("art"))(drawing(chosen.day, chosen.metrics));
+  for (const b of $("days").children) b.ariaPressed = String(b.value === chosen.date);
+  $("summon").hidden = !ready;
+  $("summon").disabled = !ready;
+  $("summon").textContent = `Claim ${short(chosen.date)}`;
+  $("holder").textContent = `${long(chosen.date)}${s?.mine ? ", held by you" : ""}`;
 }
 
 // --- the eight questions
@@ -239,8 +259,9 @@ try {
       [`Around ${short(iso(target() + 2))}`, "Open and collect", "Each guess earns up to 1,000 points, 8,000 in all. A forecast you never open earns nothing."],
       ["At 6,000 points", "Claim a day", "Trade points for the one drawing of any recorded day."],
     ].map(([when, title, text]) => el("li", {}, el("p", { className: "when" }, when), el("h3", {}, title), el("p", {}, text))));
-    $("days").append(...data.days.slice(-12).reverse().map((d) => { const b = el("button", { value: d.date, ariaLabel: long(d.date), onclick: () => { chosen = d; holder().catch((e) => say(explain(e))); } }); b.append(el("img", { src: `/days/${d.date}.svg`, alt: "" }), short(d.date)); return b; }));
-    holder().catch(() => { $("holder").textContent = long(chosen.date); });
+    const lost = () => { $("shelf").textContent = "The network did not answer, so free days cannot be shown. Reload the page to try again."; pose(); };
+    shelf().catch(lost);
+    $("earn").onclick = () => { $("stage").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); $("question").focus({ preventScroll: true }); };
 
     $("next").onclick = () => turn(step + 1, true);
     $("back").onclick = () => turn(step - 1, true);

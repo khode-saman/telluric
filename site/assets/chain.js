@@ -5,7 +5,7 @@ import { chooseWallet } from "./connect.js";
 export const CHAIN_ID = 8453;
 const RPC = ["https://mainnet.base.org", "https://base-rpc.publicnode.com"];
 const base = { id: CHAIN_ID, name: "Base", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: { default: { http: RPC } } };
-export const client = createPublicClient({ chain: base, transport: fallback(RPC.map((u) => http(u))), pollingInterval: 1000 });
+export const client = createPublicClient({ chain: base, transport: fallback(RPC.map((u) => http(u, { batch: { batchSize: 10 } }))), pollingInterval: 1000 });
 
 /** ERC-8021 suffix: code, its length, schema 0, marker. */
 export const suffixOf = (code) => (code ? concatHex([toHex(code), toHex(code.length, { size: 1 }), "0x00", `0x${"8021".repeat(8)}`]) : "0x");

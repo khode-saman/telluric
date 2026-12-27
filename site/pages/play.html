@@ -37,14 +37,14 @@
       <div class="row gap"><button id="save">Download a copy</button><label class="button">Restore from a copy<input id="restore" type="file" accept="application/json" hidden></label></div>
     </section>
     <section class="claim">
-      <div id="art" class="spirit-art"></div>
+      <figure><div id="art" class="spirit-art"></div><figcaption id="holder"></figcaption></figure>
       <div>
         <h2>Claim a day</h2>
         <p class="gap">Every recorded day has one drawing, made from its own numbers. For 6,000 points you become its only holder. It can never be sold or moved.</p>
         <div id="purse" class="purse" hidden><p></p><progress max="6000" value="0"></progress></div>
-        <div class="days" id="days" role="group" aria-label="Choose a day"></div>
-        <p id="holder" class="gap" role="status"></p>
-        <button id="summon" class="gap big" disabled>Claim this day</button>
+        <p id="shelf" class="gap" role="status">Checking which days are free…</p>
+        <div class="days" id="days" role="group" aria-label="Days you can claim"></div>
+        <div class="row gap2"><button id="summon" class="big" hidden>Claim</button><button id="earn" class="big" hidden>Guess and earn points</button></div>
       </div>
     </section>
     <section class="diary">
