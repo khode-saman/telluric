@@ -22,3 +22,12 @@ assert.equal(png.subarray(1, 4).toString(), "PNG");
 assert.match(await page(new Request(at)).text(), /summary_large_image/);
 assert.equal(page(new Request("https://x/?c=junk")).status, 302);
 console.log("cards ok");
+// The browser draws a day exactly as the contract and the bot do.
+import { readdirSync } from "node:fs";
+import { drawing } from "./assets/drawing.js";
+const root = new URL("../", import.meta.url);
+for (const f of readdirSync(new URL("data/days", root), { recursive: true }).filter((x) => x.endsWith(".json"))) {
+  const d = JSON.parse(readFileSync(new URL(`data/days/${f}`, root)));
+  assert.equal(drawing(d.day, d.metrics), readFileSync(new URL(`docs/days/${d.date}.svg`, root), "utf8").trim(), d.date);
+}
+console.log("drawings ok");

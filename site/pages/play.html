@@ -1,32 +1,57 @@
-<!-- title: Take part -->
-<!-- description: Sign the diary, forecast tomorrow and earn the spirit of a day. Free apart from the network fee. -->
-<h1>Take part</h1>
-<p class="lede">Sign the diary, forecast tomorrow and earn the spirit of a day. Free apart from Base's network fee. The contracts are unaudited, but they never hold your money.</p>
+<!-- title: Guess tomorrow -->
+<!-- description: Eight quick guesses about tomorrow's Earth and tomorrow's Base. The closer you get, the more points you earn. -->
+<div class="opening">
+  <div><h1>Guess tomorrow</h1>
+  <p class="lede">How hard will the Earth shake, and how busy will Base be? Make eight guesses. The closer you get, the more points you earn, and points buy a drawing that only one person can hold.</p></div>
+  <div class="account"><p id="who" role="status">You can play first and connect a wallet at the end.</p><button id="connect">Connect wallet</button><div class="wallets row"></div><dl id="mine" class="tally" hidden></dl></div>
+</div>
 <p id="closed" class="notice" hidden>The contracts are not on Base yet. This page opens when they are.</p>
-<div id="open" hidden>
-  <div class="bar"><p id="who" role="status">Connect a wallet to begin.</p><button id="connect">Connect wallet</button></div>
-  <div id="wallets" class="row"></div>
-  <div class="stats" id="mine" hidden></div>
-  <p id="message" class="notice" role="status" hidden></p>
-  <section>
-    <h2>Sign today's page</h2>
-    <p class="soft gap measure">Once per UTC day. Miss a whole day and the streak starts again.</p>
-    <p class="gap"><button id="checkin" disabled>Check in</button></p>
-  </section>
-  <section>
-    <h2 id="ftitle">Forecast tomorrow</h2>
-    <p class="soft gap measure">The numbers start at the last recorded day. Change what you think will change, then seal. Nobody can read a sealed forecast. Open it about two days later, once the day is measured and final, to collect up to 8000 points.</p>
-    <form id="sheet"><div class="fields" id="fields"></div><button id="seal" disabled>Seal forecast</button></form>
-  </section>
-  <section>
-    <h2>Your sealed forecasts</h2>
-    <p class="soft gap measure">Your numbers are kept only in this browser. Without them a forecast cannot be opened, so download a copy if you may switch devices.</p>
-    <div class="scroll gap" id="sheets"></div>
-    <div class="row gap"><button id="save">Download a copy</button><label class="button">Restore from a copy<input id="restore" type="file" accept="application/json" hidden></label></div>
-  </section>
-  <section>
-    <h2>Summon a spirit</h2>
-    <p class="soft gap measure">Spend 6000 points to hold the drawing of one recorded day. There is only one for each day, and it cannot be sold or moved.</p>
-    <div class="spirit gap"><img id="art" alt=""><div><label for="day">Day</label><select id="day"></select><p id="holder" class="soft gap"></p><button id="summon" class="gap" disabled>Summon</button></div></div>
-  </section>
+<div id="open" class="bleed" hidden>
+  <form id="stage" class="stage earth" novalidate>
+    <div class="inside">
+      <div class="top"><div id="steps" class="steps"></div><p id="clock"></p></div>
+      <div class="ask">
+        <h2 id="question" tabindex="-1"></h2>
+        <p id="help" class="help"></p>
+        <div id="answer">
+          <div class="dial"><button type="button" id="less" aria-label="Lower">−</button><label><input id="value" inputmode="decimal" autocomplete="off" aria-labelledby="question"><span id="unit"></span></label><button type="button" id="more" aria-label="Higher">+</button></div>
+          <div id="chart" class="guess"></div>
+          <p id="worth" class="help" aria-live="polite"></p>
+        </div>
+        <div id="review" hidden></div>
+        <div class="row moves"><button type="button" id="back">Back</button><button type="button" class="big" id="next">Next</button><button class="big" id="seal" hidden>Seal my forecast</button><div class="wallets row"></div></div>
+      </div>
+      <figure class="preview"><div id="sketch" class="spirit-art" role="img"></div><figcaption id="promise"></figcaption></figure>
+    </div>
+  </form>
+  <div class="column">
+    <section>
+      <h2>What happens next</h2>
+      <ol id="path" class="path"></ol>
+      <p class="soft gap2 measure">Everything here is free apart from Base's network fee, usually well under a cent. The contracts are unaudited, but they never hold your money.</p>
+    </section>
+    <section>
+      <h2>Your forecasts</h2>
+      <div id="sheets" class="sheets"></div>
+      <p class="soft gap2 measure">Your numbers are kept only in this browser until you open them. Without them a forecast cannot be opened, so download a copy if you may switch devices.</p>
+      <div class="row gap"><button id="save">Download a copy</button><label class="button">Restore from a copy<input id="restore" type="file" accept="application/json" hidden></label></div>
+    </section>
+    <section class="claim">
+      <div id="art" class="spirit-art"></div>
+      <div>
+        <h2>Claim a day</h2>
+        <p class="gap">Every recorded day has one drawing, made from its own numbers. For 6,000 points you become its only holder. It can never be sold or moved.</p>
+        <div id="purse" class="purse" hidden><p></p><progress max="6000" value="0"></progress></div>
+        <div class="days" id="days" role="group" aria-label="Choose a day"></div>
+        <p id="holder" class="gap" role="status"></p>
+        <button id="summon" class="gap big" disabled>Claim this day</button>
+      </div>
+    </section>
+    <section class="diary">
+      <div><h2>Sign the diary</h2><p class="soft gap measure">One signature a day keeps your streak alive. Miss a whole UTC day and it starts again.</p></div>
+      <div id="streak" class="streak" role="img" aria-label="Connect a wallet to see your streak"></div>
+      <button id="checkin" class="big">Sign today</button>
+    </section>
+  </div>
+  <p id="message" class="toast" role="status" hidden></p>
 </div>

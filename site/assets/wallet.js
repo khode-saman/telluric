@@ -161,11 +161,11 @@ function crowd(r) {
     for (let i = 0; i < 1000; i++) {
       const x = (i % cols) * u, y = Math.floor(i / cols) * u;
       if (i === at) continue;
-      ctx.fillStyle = i < at ? "#8fe3b8" : "#fff";
+      ctx.fillStyle = i < at ? INK.earth : "#fff";
       ctx.globalAlpha = i < at ? 1 : 0.3;
       ctx.fillRect(x + 1.5, y + 1.5, 7, 7);
     }
-    ctx.globalAlpha = 1; ctx.fillStyle = INK.quake;
+    ctx.globalAlpha = 1; ctx.fillStyle = INK.you;
     ctx.fillRect((at % cols) * u - 3, Math.floor(at / cols) * u - 3, 16, 16);
   };
   draw(still ? goal : 999);

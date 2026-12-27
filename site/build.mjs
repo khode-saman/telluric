@@ -20,7 +20,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
 cpSync(join(root, "site/assets"), join(out, "assets"), { recursive: true });
 
-const NAV = [["index", "Today"], ["earth", "Earth"], ["base", "Base"], ["forecasts", "Forecasts"], ["archive", "Archive"], ["play", "Take part"], ["wallet", "My wallet"], ["contracts", ""]];
+const NAV = [["index", "Today"], ["earth", "Earth"], ["base", "Base"], ["forecasts", "Forecasts"], ["archive", "Archive"], ["play", "Play"], ["wallet", "My wallet"], ["contracts", ""]];
 const layout = readFileSync(join(root, "site/layout.html"), "utf8");
 for (const name of [...NAV.map(([n]) => n), "deploy", "bot"]) {
   const body = readFileSync(join(root, `site/pages/${name}.html`), "utf8");

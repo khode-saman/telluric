@@ -53,7 +53,7 @@ export function drawCard(ctx, v, { dots, p = 1, time = 0 }) {
     text(r.top, X, y, 800, 33);
     text(`#${r.place} ${r.by}`, W - 44, y, 400, 22, { align: "right" });
     for (let c = 0; c < cells; c++) {
-      ctx.fillStyle = c === shown - 1 ? INK.quake : "#fff";
+      ctx.fillStyle = c === shown - 1 ? INK.you : "#fff";
       ctx.globalAlpha = c < shown ? 1 : 0.22;
       ctx.fillRect(X + c * step, y + 13, size, size);
     }

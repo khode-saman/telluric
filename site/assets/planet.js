@@ -1,7 +1,7 @@
 // One planet, two worlds: Earth to the left of the fault, Base to the right.
 // `scene` draws a single frame and is shared by the live hero and the wallet card.
 const D = Math.PI / 180;
-export const INK = { earth: "#06363d", sea: "#0b5059", land: "#8fe3b8", quake: "#ff7a45", base: "#0000ff", block: "#ffffff", deep: "#2a2aff" };
+export const INK = { earth: "#f0401c", sea: "#7a0c22", land: "#ffd23f", quake: "#ffffff", base: "#5a1fff", block: "#efe4ff", deep: "#3a0cb8", you: "#ffd23f" };
 export function dotsFrom(a) {
   const out = new Float32Array((a.length / 2) * 3);
   for (let i = 0; i < a.length / 2; i++) out.set(vector(a[2 * i], a[2 * i + 1]), 3 * i);
