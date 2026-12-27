@@ -1,6 +1,6 @@
 import { $, el, svg, METRICS, load, table, long, short, brief, fail } from "./lib.js";
 import { drawing, easel } from "./drawing.js";
-import { client, connect, write, explain, suffixOf } from "./chain.js";
+import { client, connect, resume, forget, write, explain, suffixOf } from "./chain.js";
 import { parseAbi, encodeAbiParameters, keccak256, toHex } from "./viem.js";
 
 const LEDGER = parseAbi(["function isFinal(uint32) view returns (bool)"]);
@@ -61,11 +61,11 @@ const last = () => data.days.at(-1), target = () => today() + 1;
 const values = (d) => FIELDS.map(({ key }) => BigInt(d.metrics[key]));
 const read = (address, abi, functionName, ...args) => client.readContract({ address, abi, functionName, args });
 
-async function join() {
+async function join(known) {
   if (me) return;
   const box = [...document.querySelectorAll(".wallets")].find((n) => (n.closest("#stage") ? step === 8 : true) && n.getBoundingClientRect().bottom > 0 && n.getBoundingClientRect().top < innerHeight) ?? document.querySelector(".wallets");
-  me = await connect(box);
-  $("who").replaceChildren("Playing as ", el("strong", {}, brief(me.account)));
+  me = known ?? (await connect(box));
+  $("who").replaceChildren("Playing as ", el("strong", {}, brief(me.account)), " ", el("button", { className: "plain", onclick: forget }, "Disconnect"));
   $("connect").hidden = true;
 }
 
@@ -251,6 +251,7 @@ try {
     $("value").oninput = () => { const v = Number($("value").value.replace(",", ".")); if ($("value").value.trim() && Number.isFinite(v)) set(SHOWN[step], v * FIELDS[SHOWN[step]].per); };
     $("value").onblur = () => paint();
 
+    resume().then(async (known) => { if (known && !me) { await join(known); await refresh(); } }).catch((e) => say(explain(e)));
     $("connect").onclick = async () => { try { await join(); await refresh(); } catch (e) { say(explain(e)); } };
     $("checkin").onclick = (e) => act(e.currentTarget, "Signing…", "Signed. See you tomorrow.", async () => {
       if ((await read(at.DailyCheckIn, CHECKIN, "visitors", me.account))[0] === today()) { say("You have already signed today."); return false; }

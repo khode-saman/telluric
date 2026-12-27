@@ -1,5 +1,5 @@
 import { $, el, brief, long } from "./lib.js";
-import { connect, explain } from "./chain.js";
+import { connect, resume, forget, explain } from "./chain.js";
 import { NODES, rpc } from "./live.js";
 import { planet, landDots, INK } from "./planet.js";
 import { drawCard, W, H } from "./card.js";
@@ -213,10 +213,11 @@ function share(v, dots, code) {
   fetch(`/api/card?c=${code}`).catch(() => {}); // printed now, so the post finds it ready
 }
 
-$("connect").onclick = async () => {
+async function start(known) {
   try {
     say("");
-    const { account } = await connect($("wallets"));
+    const { account } = known ?? (await connect($("wallets")));
+    $("whose").textContent = brief(account);
     $("intro").hidden = true;
     $("reading").hidden = false;
     planet($("planet"), { place: (w, h) => ({ cx: w / 2, cy: h / 2, r: Math.min(h * 0.38, w * 0.3) }) }).then((p) => { p.spin(0.05); const t = setInterval(() => ($("reading").hidden ? clearInterval(t) : p.tremor(14)), 900); });
@@ -238,4 +239,9 @@ $("connect").onclick = async () => {
     else if (!whole) say("This address has not sent a transaction on Base yet, so there is nothing to rank.");
   } catch (e) { $("intro").hidden = false; say(explain(e)); }
   $("reading").hidden = true;
-};
+}
+let started = false;
+const once = (known) => { if (started) return; started = true; start(known).finally(() => { started = false; }); };
+$("connect").onclick = () => once();
+$("leave").onclick = forget;
+resume().then((known) => { if (known) once(known); }).catch(() => {});

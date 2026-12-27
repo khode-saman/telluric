@@ -14,23 +14,48 @@ const wallets = new Map();
 addEventListener("eip6963:announceProvider", (e) => wallets.set(e.detail.info.uuid, e.detail));
 dispatchEvent(new Event("eip6963:requestProvider"));
 
-/** Let the visitor pick a wallet when there are several. Resolves to a provider. */
+// Only which wallet was used is remembered, never the address. The wallet itself decides whether it still shares one.
+const LAST = "telluric-wallet", PLAIN = "injected";
+const pick = (w) => ({ provider: w.provider, id: w.info.rdns || w.info.name });
+const memory = { get: () => { try { return localStorage.getItem(LAST); } catch { return null; } }, set: (v) => { try { v ? localStorage.setItem(LAST, v) : localStorage.removeItem(LAST); } catch { /* storage blocked: connect again next time */ } } };
+
+/** Let the visitor pick a wallet when there are several. Resolves to { provider, id }. */
 async function choose(box) {
   await new Promise((r) => setTimeout(r, 150));
   const list = [...wallets.values()];
-  if (!list.length && window.ethereum) return window.ethereum;
+  if (!list.length && window.ethereum) return { provider: window.ethereum, id: PLAIN };
   if (!list.length) throw new Error("No wallet found. Install one, or open this page in your wallet app's browser.");
-  if (list.length === 1) return list[0].provider;
-  return new Promise((done) => box.replaceChildren(...list.map((w) => el("button", { onclick: () => { box.replaceChildren(); done(w.provider); } }, w.info.name))));
+  if (list.length === 1) return pick(list[0]);
+  return new Promise((done) => box.replaceChildren(...list.map((w) => el("button", { onclick: () => { box.replaceChildren(); done(pick(w)); } }, w.info.name))));
 }
 
 export async function connect(box) {
-  const provider = await choose(box);
+  const { provider, id } = await choose(box);
   const [account] = await provider.request({ method: "eth_requestAccounts" });
   if (!account) throw new Error("The wallet did not share an address.");
-  provider.on?.("accountsChanged", () => location.reload());
+  memory.set(id);
+  return follow(provider, account);
+}
+function follow(provider, account) {
+  provider.on?.("accountsChanged", (list) => { if (list?.[0]?.toLowerCase() !== account.toLowerCase()) location.reload(); });
   return { provider, account: getAddress(account) };
 }
+
+/** Pick up last time's connection without opening the wallet. Null when there is none, or the wallet is locked. */
+export async function resume() {
+  const id = memory.get();
+  if (!id) return null;
+  for (let i = 0; i < 12; i++) {
+    const provider = [...wallets.values()].map(pick).find((w) => w.id === id)?.provider ?? (id === PLAIN ? window.ethereum : null);
+    if (provider) {
+      const [account] = await provider.request({ method: "eth_accounts" }).catch(() => []);
+      return account ? follow(provider, account) : null;
+    }
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  return null;
+}
+export function forget() { memory.set(null); location.reload(); }
 
 export async function useBase(provider) {
   const chainId = toHex(CHAIN_ID);
