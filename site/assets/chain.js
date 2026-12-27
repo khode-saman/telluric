@@ -1,6 +1,6 @@
 // Reads Base through public nodes and sends through the visitor's own wallet. No keys ever pass through here.
 import { createPublicClient, fallback, http, encodeFunctionData, concatHex, toHex, getAddress, BaseError, ContractFunctionRevertedError } from "./viem.js";
-import { el } from "./lib.js";
+import { chooseWallet } from "./connect.js";
 
 export const CHAIN_ID = 8453;
 const RPC = ["https://mainnet.base.org", "https://base-rpc.publicnode.com"];
@@ -19,22 +19,13 @@ const LAST = "telluric-wallet", PLAIN = "injected";
 const pick = (w) => ({ provider: w.provider, id: w.info.rdns || w.info.name });
 const memory = { get: () => { try { return localStorage.getItem(LAST); } catch { return null; } }, set: (v) => { try { v ? localStorage.setItem(LAST, v) : localStorage.removeItem(LAST); } catch { /* storage blocked: connect again next time */ } } };
 
-/** Let the visitor pick a wallet when there are several. Resolves to { provider, id }. */
-async function choose(box) {
+/** Opens the wallet window and resolves once the visitor has approved. Closing it rejects without a message. */
+export async function connect() {
   await new Promise((r) => setTimeout(r, 150));
-  const list = [...wallets.values()];
-  if (!list.length && window.ethereum) return { provider: window.ethereum, id: PLAIN };
-  if (!list.length) throw new Error("No wallet found. Install one, or open this page in your wallet app's browser.");
-  if (list.length === 1) return pick(list[0]);
-  return new Promise((done) => box.replaceChildren(...list.map((w) => el("button", { onclick: () => { box.replaceChildren(); done(pick(w)); } }, w.info.name))));
-}
-
-export async function connect(box) {
-  const { provider, id } = await choose(box);
-  const [account] = await provider.request({ method: "eth_requestAccounts" });
-  if (!account) throw new Error("The wallet did not share an address.");
-  memory.set(id);
-  return follow(provider, account);
+  const list = () => (wallets.size ? [...wallets.values()].map((w) => ({ ...pick(w), name: w.info.name, icon: w.info.icon })) : window.ethereum ? [{ provider: window.ethereum, id: PLAIN, name: "Browser wallet" }] : []);
+  const { wallet, account } = await chooseWallet({ list, last: memory.get(), changes: (f) => { addEventListener("eip6963:announceProvider", f); return () => removeEventListener("eip6963:announceProvider", f); } });
+  memory.set(wallet.id);
+  return follow(wallet.provider, account);
 }
 function follow(provider, account) {
   provider.on?.("accountsChanged", (list) => { if (list?.[0]?.toLowerCase() !== account.toLowerCase()) location.reload(); });

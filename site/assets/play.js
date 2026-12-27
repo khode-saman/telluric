@@ -63,8 +63,7 @@ const read = (address, abi, functionName, ...args) => client.readContract({ addr
 
 async function join(known) {
   if (me) return;
-  const box = [...document.querySelectorAll(".wallets")].find((n) => (n.closest("#stage") ? step === 8 : true) && n.getBoundingClientRect().bottom > 0 && n.getBoundingClientRect().top < innerHeight) ?? document.querySelector(".wallets");
-  me = known ?? (await connect(box));
+  me = known ?? (await connect());
   $("who").replaceChildren("Playing as ", el("strong", {}, brief(me.account)), " ", el("button", { className: "plain", onclick: forget }, "Disconnect"));
   $("connect").hidden = true;
 }

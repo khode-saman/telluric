@@ -216,7 +216,7 @@ function share(v, dots, code) {
 async function start(known) {
   try {
     say("");
-    const { account } = known ?? (await connect($("wallets")));
+    const { account } = known ?? (await connect());
     $("whose").textContent = brief(account);
     $("intro").hidden = true;
     $("reading").hidden = false;

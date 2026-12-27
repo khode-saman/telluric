@@ -33,7 +33,7 @@ finish();
 $("connect").onclick = async () => {
   try {
     say("");
-    me = await connect($("wallets"));
+    me = await connect();
     await useBase(me.provider);
     const balance = await client.getBalance({ address: me.account });
     $("who").replaceChildren("مدیر: ", el("code", { dir: "ltr" }, me.account), ` · موجودی روی Base: ${Number(formatEther(balance)).toFixed(6)} ETH`);

@@ -13,7 +13,7 @@ try {
   $("connect").onclick = async () => {
     try {
       say("");
-      me = await connect($("wallets"));
+      me = await connect();
       $("who").replaceChildren("وصل شد: ", el("code", { dir: "ltr" }, me.account));
       const guardian = await read("guardian");
       $("change").disabled = guardian !== me.account;
