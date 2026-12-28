@@ -2,6 +2,8 @@
 import { PLATFORMS } from "./names.js";
 
 export const SLICES = 48;
+/** Raise this when the card's design changes, so saved copies of the old picture are not shown. */
+export const CARD = 3;
 const mix = (a, b, t) => a + (b - a) * t;
 
 /** Share of wallets at or above x, read off a curve of [value, share] on log axes. */
@@ -54,7 +56,7 @@ export function appraise(d, r) {
   const worth = parts.reduce((a, [, , x]) => a * x, 1);
   // As with earthquakes, one step of magnitude is 10^1.5 times the energy.
   const magnitude = 4.5 + Math.log10(worth) / 1.5;
-  return { ...d, ranks, parts, worth, magnitude, wallets: r.wallets, all: big(r.wallets), money, date: date(d.first),
+  return { ...d, ranks, parts, worth, magnitude, wallets: r.wallets, counted: r.date, all: big(r.wallets), money, date: date(d.first),
     times: worth < 1.5 ? null : `${worth < 10 ? worth.toFixed(1).replace(".0", "") : place(worth)}×`,
     says: worth < 0.75 ? "a little weaker than an ordinary wallet, for now" : worth < 1.5 ? "as strong as an ordinary wallet" : `${worth < 10 ? worth.toFixed(1).replace(".0", "") : place(worth)}× stronger than an ordinary wallet` };
 }

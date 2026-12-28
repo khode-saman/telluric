@@ -4,7 +4,7 @@ import { NODES, rpc } from "./live.js";
 import { planet, landDots, INK } from "./planet.js";
 import { drawCard, W, H } from "./card.js";
 import { SITE } from "./site.js";
-import { appraise, pack, tag, SLICES } from "./score.js";
+import { CARD, appraise, pack, tag, SLICES } from "./score.js";
 import { PLATFORMS, NETWORKS, contractName } from "./names.js";
 
 const LIMIT = 3000, BATCH = 20, DAY = 86400;
@@ -211,7 +211,7 @@ function share(v, dots, code) {
   $("copy").onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob() })]); say("Image copied."); } catch { say("This browser cannot copy images. Download it instead."); } };
   $("save").onclick = async () => { const url = URL.createObjectURL(await blob()); el("a", { href: url, download: "my-mark-on-base.png" }).click(); setTimeout(() => URL.revokeObjectURL(url), 2000); };
   $("x").href = "https://x.com/intent/post?" + new URLSearchParams({ text });
-  fetch(`/api/card?c=${code}`).catch(() => {}); // printed now, so the post finds it ready
+  fetch(`/api/card?c=${code}&v=${CARD}-${v.counted}`).catch(() => {}); // printed now, so the post finds it ready
 }
 
 async function start(known) {
