@@ -3,7 +3,9 @@ import { PLATFORMS } from "./names.js";
 
 export const SLICES = 48;
 /** Raise this when the card's design changes, so saved copies of the old picture are not shown. */
-export const CARD = 3;
+export const CARD = 4;
+/** Our own names for magnitudes 4, 5, 6 and 7 or more. They are not seismology's classes. */
+export const LEVELS = ["ordinary", "strong", "major", "giant"];
 const mix = (a, b, t) => a + (b - a) * t;
 
 /** Share of wallets at or above x, read off a curve of [value, share] on log axes. */
@@ -42,7 +44,12 @@ export function appraise(d, r) {
     fees: atLeast(r.fees, Math.max(d.fee, 1e-12)),
     age: before(r.first, Date.parse(d.first) / 1000 + 43200),
   };
-  const ranks = [["age", "been here longer than"], ["transactions", "been busier than"], ["fees", "paid more fees than"]].map(([key, has]) => ({ key, has, share: share[key], ahead: ahead(share[key]), place: place(Math.max(1, share[key] * r.wallets)) }));
+  const own = {
+    transactions: `${int(d.count)} transaction${d.count === 1 ? "" : "s"}`,
+    fees: `${money} in fees`,
+    age: `here since ${new Date(d.first + "T00:00Z").toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}`,
+  };
+  const ranks = [["age", "been here longer than"], ["transactions", "been busier than"], ["fees", "paid more fees than"]].map(([key, has]) => ({ key, has, share: share[key], own: own[key], ahead: ahead(share[key]), place: place(Math.max(1, share[key] * r.wallets)) }));
   // Rarity against an ordinary wallet, which half of the established wallets beat.
   const rare = (key, w) => (0.5 / share[key]) ** w;
   const parts = [
@@ -56,9 +63,14 @@ export function appraise(d, r) {
   const worth = parts.reduce((a, [, , x]) => a * x, 1);
   // As with earthquakes, one step of magnitude is 10^1.5 times the energy.
   const magnitude = 4.5 + Math.log10(worth) / 1.5;
-  return { ...d, ranks, parts, worth, magnitude, wallets: r.wallets, counted: r.date, all: big(r.wallets), money, date: date(d.first),
-    times: worth < 1.5 ? null : `${worth < 10 ? worth.toFixed(1).replace(".0", "") : place(worth)}×`,
-    says: worth < 0.75 ? "a little weaker than an ordinary wallet, for now" : worth < 1.5 ? "as strong as an ordinary wallet" : `${worth < 10 ? worth.toFixed(1).replace(".0", "") : place(worth)}× stronger than an ordinary wallet` };
+  // The name follows the number as it is printed, so 4.96 is a 5.0 and strong.
+  const level = LEVELS[Math.max(0, Math.min(3, Math.floor(Number(magnitude.toFixed(1))) - 4))];
+  // Lead with the best rank. A wallet behind on all three gets its first year, which stays true on an old post.
+  const best = ranks.reduce((a, b) => (b.share < a.share ? b : a)), all = big(r.wallets);
+  const headline = best.share < 0.5
+    ? [`My Base wallet ${{ age: "is older than", transactions: "is busier than", fees: "paid more fees than" }[best.key]}`, best.ahead, [`of ${all}`, "wallets"]]
+    : ["My Base wallet has been here since", d.first.slice(0, 4), ["and is still", "growing"]];
+  return { ...d, ranks, parts, worth, magnitude, level, headline, claim: `${headline[0]} ${headline[1]} ${headline[2].join(" ")}`, wallets: r.wallets, counted: r.date, all, money, date: date(d.first) };
 }
 
 const KNOWN = new Set(Object.values(PLATFORMS));

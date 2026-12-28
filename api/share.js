@@ -11,8 +11,8 @@ export function GET(request) {
   const url = new URL(request.url), code = url.searchParams.get("c"), d = unpack(code);
   if (!d) return new Response(null, { status: 302, headers: { location: "/wallet" } });
   const v = appraise(d, ranks);
-  const title = `Magnitude ${v.magnitude.toFixed(1)}: ${v.says}`, picture = `/api/card?c=${code}&v=${CARD}-${ranks.date}`, image = site + picture;
-  const about = `This wallet has ${v.ranks.map((r) => `${r.has} ${r.ahead}`).join(", ")} of ${v.all} established wallets on Base.`;
+  const title = v.claim, picture = `/api/card?c=${code}&v=${CARD}-${ranks.date}`, image = site + picture;
+  const about = `As an earthquake, it would be a ${v.magnitude.toFixed(1)}: ${v.level}. ${v.ranks.map((r) => `${r.own[0].toUpperCase() + r.own.slice(1)}: ahead of ${r.ahead}`).join(". ")}. Compared with wallets on Base that are over a year old and have 5+ transactions.`;
   return new Response(`<!DOCTYPE html>
 <html lang="en">
 <head>

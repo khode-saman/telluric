@@ -1,7 +1,8 @@
-// The image people share. It says three things: how strong the wallet is, how it compares, and what the
-// real Earth did on its first day. The crack between the halves is the wallet's own history.
+// The image people share. It opens with the wallet's best rank in plain words, then its size as an
+// earthquake, its own numbers, and what the real Earth did on its first day. The crack between the halves is the wallet's own history.
 // `drawCard` only needs a 2D context, so the page animates it and the server prints it for link previews.
 import { scene, spot, INK } from "./planet.js";
+import { LEVELS } from "./score.js";
 export const W = 1200, H = 675;
 const ease = (t) => 1 - (1 - Math.min(1, Math.max(0, t))) ** 3;
 
@@ -24,12 +25,12 @@ export function drawCard(ctx, v, { dots, p = 1, time = 0 }) {
     return at < open ? (size * live + jolt) * Math.sin(i * 1.9 + (p < 1 ? time / 40 : 0)) : 0;
   });
   // The strongest earthquake of the first day stays on Earth's half while the planet sways.
-  const globe = { cx: 318, cy: 318, r: 192, tilt: 16, turn: (v.quakes[0] ? -v.quakes[0][1] - 36 : -10) + 9 * Math.sin(time / 6000) };
+  const globe = { cx: 318, cy: 300, r: 186, tilt: 16, turn: (v.quakes[0] ? -v.quakes[0][1] - 36 : -10) + 9 * Math.sin(time / 6000) };
   scene(ctx, W, H, { dots, ...globe, split: globe.cx, lon: globe.turn, wave, time: time + 900, scale: 1.15 });
   const seen = [];
-  for (const [lat, lon, mag] of v.quakes) {
+  for (const [lat, lon] of v.quakes) {
     const { x, y, z } = spot(lat, lon, globe);
-    if (z < 0.1 || x > globe.cx - 46 || seen.some((s) => Math.hypot(s.x - x, s.y - y) < 60)) continue;
+    if (z < 0.1 || x > globe.cx - 46 || seen.some((s) => Math.hypot(s.x - x, s.y - y) < 50)) continue;
     seen.push({ x, y });
     ctx.strokeStyle = ctx.fillStyle = "#fff"; ctx.lineWidth = 3;
     for (const k of [0, 0.5]) {
@@ -39,55 +40,44 @@ export function drawCard(ctx, v, { dots, p = 1, time = 0 }) {
     }
     ctx.globalAlpha = 1;
     ctx.beginPath(); ctx.arc(x, y, 11, 0, 7); ctx.fill();
-    font(800, 30);
-    const label = mag.toFixed(1), wide = ctx.measureText(label).width;
-    ctx.fillStyle = INK.sea; ctx.fillRect(x - wide / 2 - 7, y - 66, wide + 14, 32);
-    text(label, x, y - 40, 800, 30, { align: "center" });
   }
 
   text(v.who, 36, 58, 700, 30);
-  if (seen.length) { ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(46, H - 104, 9, 0, 7); ctx.fill(); }
-  text(v.shakes ? `${v.shakes} real earthquake${v.shakes === 1 ? "" : "s"}` : "No real earthquake", seen.length ? 66 : 36, H - 94, 800, 32);
-  text("hit on its first day,", 36, H - 61, 700, 27);
-  text(`${v.date}.`, 36, H - 30, 700, 27);
+  text("The day I joined Base,", 36, H - 98, 700, 27);
+  text(v.shakes ? `the Earth shook ${v.shakes === 1 ? "once" : v.shakes + "×"}` : "the Earth was calm", 36, H - 62, 800, 34);
+  text(v.date, 36, H - 30, 700, 25);
 
-  const X = 604, E = W - 44;
-  text("If my wallet were an earthquake", X, 70, 800, 41);
-  const now = 4 + (v.magnitude - 4) * ease(p), A = X + text(now.toFixed(1), X - 4, 228, 800, 196) + 20;
-  if (v.times) {
-    text(v.times, A, 148, 800, 72, { color: INK.you });
-    text("stronger than an", A, 186, 700, 31);
-    text("ordinary wallet", A, 220, 700, 31);
-  } else {
-    text(v.worth < 0.75 ? "a little weaker than" : "as strong as", A, 176, 800, 42, { color: INK.you });
-    text(v.worth < 0.75 ? "an ordinary wallet, for now" : "an ordinary wallet", A, 216, 700, 31);
-  }
+  const X = 604, E = W - 44, soft = "rgb(255 255 255 / 0.85)", [line, big, side] = v.headline;
+  text(line, X, 72, 800, 40);
+  const A = X + text(big, X - 4, 226, 800, big.length > 4 ? 138 : big.length > 3 && big.endsWith("%") ? 150 : 178, { color: INK.you }) + 20;
+  side.forEach((l, i) => text(l, A, 180 + i * 44, 800, 44));
 
-  // The scale runs from 4 to 9.
-  const n = 46, step = (E - X) / n, at = (m) => Math.max(0, Math.min(n - 1, Math.round(((m - 4) / 5) * (n - 1)))), me = at(now), usual = at(4.5);
-  for (let i = 0; i < n; i++) {
-    const tall = 8 + 44 * (i / (n - 1)) ** 1.5 + (i === me ? 16 : 0);
-    ctx.globalAlpha = i <= me ? 1 : 0.28;
-    ctx.fillStyle = i === me ? INK.you : "#fff";
-    ctx.fillRect(X + i * step, 316 - tall, step - 4, tall);
-  }
-  ctx.globalAlpha = 1;
-  const apart = me - usual > 3;
-  if (apart) text("4.5 ordinary", X, 346, 400, 25);
-  if (apart) text("me", Math.max(X + 134, X + me * step + step / 2), 346, 800, 27, { align: "center", color: INK.you });
-  else text("me, near ordinary (4.5)", X, 346, 700, 26, { color: INK.you });
-  if (me < n - 9) text("9 giant", E, 346, 400, 25, { align: "right" });
-
-  text(`Among ${v.all} established wallets, it has`, X, 412, 700, 30);
-  v.ranks.forEach((r, i) => {
-    const y = 462 + i * 51, x = X + 258, wide = E - 104 - x;
-    text(r.has, X, y, 700, 30);
-    text(r.ahead, E, y + 1, 800, 38, { align: "right" });
-    ctx.fillStyle = "rgb(255 255 255 / 0.25)"; ctx.fillRect(x, y - 20, wide, 20);
-    ctx.fillStyle = INK.you; ctx.fillRect(x, y - 20, wide * (1 - r.share) * ease(p * 1.6 - i * 0.2), 20);
+  // Four named steps, each one magnitude wide.
+  const now = 4 + (v.magnitude - 4) * ease(p), step = (E - X) / LEVELS.length, n = 11, bar = (step - 8) / n, mine = LEVELS.indexOf(v.level);
+  text("As an earthquake, it would be", X, 292, 700, 30);
+  text(now.toFixed(1), E, 294, 800, 40, { align: "right", color: INK.you });
+  LEVELS.forEach((name, i) => {
+    for (let k = 0; k < n; k++) {
+      const at = i + k / n, tall = 10 + 34 * (at / LEVELS.length) ** 1.3, lit = at <= now - 4 || (i === mine && k === 0 && p === 1);
+      ctx.globalAlpha = lit ? 1 : 0.28;
+      ctx.fillStyle = lit && i === mine ? INK.you : "#fff";
+      ctx.fillRect(X + i * step + k * bar, 358 - tall, bar - 4, tall);
+    }
+    ctx.globalAlpha = 1;
+    text(name, X + i * step, 388, i === mine ? 800 : 400, 27, { color: i === mine ? INK.you : soft });
   });
 
-  ctx.fillStyle = "#fff"; ctx.fillRect(X, H - 54, 20, 20);
-  text("Built on Base", X + 31, H - 36, 700, 25);
-  text("Telluric", E, H - 36, 800, 30, { align: "right" });
+  v.ranks.forEach((r, i) => {
+    const y = 446 + i * 50, x = X + 286, wide = E - 150 - x;
+    text(r.own, X, y, 700, 30);
+    ctx.fillStyle = "rgb(255 255 255 / 0.25)"; ctx.fillRect(x, y - 20, wide, 20);
+    ctx.fillStyle = INK.you; ctx.fillRect(x, y - 20, wide * (1 - r.share) * ease(p * 1.6 - i * 0.2), 20);
+    if (r.ahead === "0%") text("just started", E, y, 400, 27, { align: "right" });
+    else text("beats", E - text(r.ahead, E, y + 1, 800, 34, { align: "right" }) - 9, y, 400, 27, { align: "right" });
+  });
+  text("Compared with wallets over a year old with 5+ transactions", X, 586, 400, 24, { color: soft });
+
+  ctx.fillStyle = "#fff"; ctx.fillRect(X, H - 50, 20, 20);
+  text("Built on Base", X + 31, H - 32, 700, 25);
+  text("Telluric", E, H - 32, 800, 30, { align: "right" });
 }
