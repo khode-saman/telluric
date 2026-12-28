@@ -1,6 +1,7 @@
 import { $, el, svg, METRICS, load, table, long, short, brief, fail } from "./lib.js";
 import { drawing, easel } from "./drawing.js";
 import { client, connect, resume, forget, write, explain, suffixOf } from "./chain.js";
+import { omen } from "./omen.js";
 import { parseAbi, encodeAbiParameters, keccak256, toHex } from "./viem.js";
 
 const LEDGER = parseAbi(["function isFinal(uint32) view returns (bool)"]);
@@ -19,10 +20,8 @@ const SPIRIT = parseAbi([
   "error AlreadySummoned()", "error NotEnoughPoints()", "error WrongValues()", "error NoSuchToken()",
 ]);
 const CHECKIN = parseAbi([
-  "function checkIn() returns (uint32)",
   "function streakOf(address) view returns (uint32)",
   "function visitors(address) view returns (uint32 lastDay, uint32 streak, uint32 best, uint32 total)",
-  "error AlreadyCheckedIn()",
 ]);
 // Tree order, as in TelluricLedger.keyAt. `per` turns what people type into the recorded integer.
 // `scale` mirrors ForecastArena.scaleAt: how far off a guess may be before it earns nothing; 0 means scored by ratio.
@@ -52,7 +51,7 @@ const DAY = 86400000;
 const today = () => Math.floor(Date.now() / DAY);
 const iso = (d) => new Date(d * DAY).toISOString().slice(0, 10);
 
-let data, at, suffix, me, days, sheets = {}, busy = false, guess, step = 0, sealed = false, sketch, chosen, hush, frozen = 0, purse = 0, status = new Map();
+let data, at, suffix, me, days, sheets = {}, busy = false, guess, step = 0, sealed = false, sketch, chosen, hush, frozen = 0, purse = 0, question, status = new Map();
 const PRICE = 6000, SHELF = 14;
 try { sheets = JSON.parse(localStorage.getItem(STORE)) ?? {}; } catch { /* storage blocked: sheets last until the tab closes */ }
 const mine = () => (sheets[me.account] ??= {});
@@ -97,8 +96,7 @@ async function refresh() {
   $("purse").firstElementChild.textContent = `${int(purse)} of ${int(PRICE)} points`;
   $("purse").lastElementChild.value = purse;
   const signed = visitor[0] === today();
-  $("checkin").disabled = signed;
-  $("checkin").textContent = signed ? "Signed today" : "Sign today";
+  question.show(me);
   diary(Number(streak), signed);
   sealed = BigInt(sent) !== 0n;
   if (sealed && mine()[target()]) { guess = mine()[target()].f.map(Number); step = 8; }
@@ -250,6 +248,7 @@ try {
     guess = FIELDS.map(({ key }) => last().metrics[key]);
     sketch = easel($("sketch"));
     chosen = last();
+    question = omen($("omen"), { data, join: async () => { await join(); return me; }, done: () => refresh().catch((e) => say(explain(e))) });
     turn(); clock(); diary(0, false); list();
     setInterval(clock, 20000);
     new ResizeObserver(() => { if (step < 8) chart(SHOWN[step]); }).observe($("chart"));
@@ -273,10 +272,6 @@ try {
 
     resume().then(async (known) => { if (known && !me) { await join(known); await refresh(); } }).catch((e) => say(explain(e)));
     $("connect").onclick = async () => { try { await join(); await refresh(); } catch (e) { say(explain(e)); } };
-    $("checkin").onclick = (e) => act(e.currentTarget, "Signing…", "Signed. See you tomorrow.", async () => {
-      if ((await read(at.DailyCheckIn, CHECKIN, "visitors", me.account))[0] === today()) { say("You have already signed today."); return false; }
-      await write(me, { address: at.DailyCheckIn, abi: CHECKIN, functionName: "checkIn", suffix });
-    });
     $("stage").onsubmit = (e) => {
       e.preventDefault();
       if (step < 8) return turn(step + 1, true);

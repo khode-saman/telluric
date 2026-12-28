@@ -35,3 +35,10 @@ for (const f of readdirSync(new URL("data/days", root), { recursive: true }).fil
   assert.equal(drawing(d.day, d.metrics), readFileSync(new URL(`docs/days/${d.date}.svg`, root), "utf8").trim(), d.date);
 }
 console.log("drawings ok");
+
+// Tomorrow's question: a quake settles it at once, silence only after the day is over.
+import { DAY, verdict, note } from "./assets/answers.js";
+assert.equal(note(20817, true), "M6+ on 2026-12-30: yes ");
+for (const [yes, quake, hours, want] of [[true, true, 5, "right"], [false, true, 5, "wrong"], [true, false, 24.5, "open"], [false, false, 24.5, "open"], [true, false, 26, "wrong"], [false, false, 26, "right"]])
+  assert.equal(verdict(yes, quake, 20817, 20817 * DAY + hours * 3600000), want);
+console.log("answers ok");

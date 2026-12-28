@@ -60,11 +60,11 @@ export async function useBase(provider) {
   if (Number(await provider.request({ method: "eth_chainId" })) !== CHAIN_ID) throw new Error("The wallet is not on Base.");
 }
 
-/** Simulate, send, wait. Throws with a readable message if any step fails. */
-export async function write({ provider, account }, { address, abi, functionName, args = [], suffix = "0x" }) {
+/** Simulate, send, wait. `note` is extra public data after the call, which the contract ignores. Throws with a readable message if any step fails. */
+export async function write({ provider, account }, { address, abi, functionName, args = [], note = "0x", suffix = "0x" }) {
   await client.simulateContract({ account, address, abi, functionName, args });
   await useBase(provider);
-  const data = concatHex([encodeFunctionData({ abi, functionName, args }), suffix]);
+  const data = concatHex([encodeFunctionData({ abi, functionName, args }), note, suffix]);
   const hash = await provider.request({ method: "eth_sendTransaction", params: [{ from: account, to: address, data }] });
   const receipt = await client.waitForTransactionReceipt({ hash });
   if (receipt.status !== "success") throw new Error("The transaction was included but failed.");

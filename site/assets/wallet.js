@@ -1,4 +1,5 @@
-import { $, el, brief, long } from "./lib.js";
+import { $, el, brief, long, load } from "./lib.js";
+import { omen } from "./omen.js";
 import { connect, resume, forget, explain } from "./chain.js";
 import { NODES, rpc } from "./live.js";
 import { planet, landDots, INK } from "./planet.js";
@@ -217,7 +218,7 @@ function share(v, dots, code) {
 async function start(known) {
   try {
     say("");
-    const { account } = known ?? (await connect());
+    const me = known ?? (await connect()), { account } = me;
     $("whose").textContent = brief(account);
     $("intro").hidden = true;
     $("reading").hidden = false;
@@ -234,7 +235,9 @@ async function start(known) {
       perform(v, dots);
     }
     $("whole").hidden = !whole;
+    if (!whole) $("whole").before($("omen"));
     $("result").hidden = false;
+    load().then((data) => omen($("omen"), { data, join: () => me, onward: "/play" }).show(me)).catch(() => { $("omen").hidden = true; });
     details(w);
     if (w.gap) say(w.gap === "not_configured" ? "Fees, platforms and tokens are not switched on yet." : "Your transaction history could not be read just now, so ranks and fees are missing. Try again in a minute.");
     else if (!whole) say("This address has not sent a transaction on Base yet, so there is nothing to rank.");
