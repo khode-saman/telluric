@@ -180,10 +180,10 @@ function crowd(r) {
 
 function standing(v, w) {
   const mine = { transactions: `${int(v.count)} sent`, fees: `${v.money} paid`, age: `a start on ${v.date}` };
-  $("ranks").replaceChildren(...v.ranks.map((r) => el("div", {}, el("h3", {}, r.by[0].toUpperCase() + r.by.slice(1)), el("p", { className: "place" }, r.top), crowd(r), el("p", { className: "soft" }, `About #${r.place} of ${v.all}, with ${mine[r.key]}.`))));
-  $("worth").textContent = `M${v.magnitude.toFixed(1)}. ${v.says}.`;
+  $("ranks").replaceChildren(...v.ranks.map((r) => el("div", {}, el("h3", {}, r.has[0].toUpperCase() + r.has.slice(1)), el("p", { className: "place" }, r.ahead), crowd(r), el("p", { className: "soft" }, `About #${r.place} of ${v.all}, with ${mine[r.key]}.`))));
+  $("worth").textContent = `${v.magnitude.toFixed(1)}: ${v.says}`;
   $("parts").replaceChildren(...v.parts.map(([k, own, x]) => el("tr", {}, el("td", {}, k), el("td", {}, own), el("td", {}, `× ${x >= 100 ? int(Math.round(x)) : x.toFixed(2)}`))));
-  $("census").textContent = `Places are estimates from a random sample of ${int(w.ranks.sample.transactions)} transactions and ${int(w.ranks.sample.wallets)} wallets across Base's whole history, taken on ${long(w.ranks.date)}. A wallet counts once it has sent a transaction.`;
+  $("census").textContent = `Counted on ${long(w.ranks.date)} from ${int(w.ranks.sample.wallets)} established wallets found in ${int(w.ranks.sample.blocks)} random blocks. The total is an estimate and is refreshed every month.`;
 }
 
 function details(w) {
@@ -204,7 +204,8 @@ function details(w) {
 function share(v, dots, code) {
   const blob = () => { const c = el("canvas", { width: W, height: H }); drawCard(c.getContext("2d"), v, { dots }); return new Promise((ok) => c.toBlob(ok, "image/png")); };
   const link = `${SITE}/w/${code}`, best = v.ranks.reduce((a, b) => (b.share < a.share ? b : a));
-  const text = `My wallet is a magnitude ${v.magnitude.toFixed(1)} on @base. ${v.says}.\n${best.top} ${best.by}, out of ${v.all}.\n\n${link}\n\nHow hard does yours shake?`; // One link only: with two, X may show the card of the wrong one
+  // One link only: with two, X may show the card of the wrong one.
+  const text = `If my wallet were an earthquake, it would be a ${v.magnitude.toFixed(1)} on @base: ${v.says}.${best.share < 0.5 ? `\nIt has ${best.has} ${best.ahead} of ${v.all} established wallets.` : ""}\n\n${link}\n\nHow hard does yours shake?`;
   $("native").hidden = !navigator.canShare?.({ files: [new File([], "a.png", { type: "image/png" })] });
   $("native").onclick = async () => { try { await navigator.share({ files: [new File([await blob()], "my-mark-on-base.png", { type: "image/png" })], text }); } catch (e) { if (e.name !== "AbortError") say("Sharing failed. Download the image instead."); } };
   $("copy").onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob() })]); say("Image copied."); } catch { say("This browser cannot copy images. Download it instead."); } };
@@ -228,7 +229,7 @@ async function start(known) {
       const dots = await landDots(), data = essence(w), code = pack(data), v = appraise({ ...data, who: brief(account) }, w.ranks);
       await Promise.all([document.fonts.load("800 40px Bricolage"), document.fonts.load("400 20px Bricolage")]);
       standing(v, w);
-      $("card").ariaLabel = `${v.who}: magnitude ${v.magnitude.toFixed(1)}. ${v.says}. ${v.ranks.map((r) => `${r.top} ${r.by}`).join(", ")}.`;
+      $("card").ariaLabel = `${v.who}: magnitude ${v.magnitude.toFixed(1)}, ${v.says}. It has ${v.ranks.map((r) => `${r.has} ${r.ahead}`).join(", ")} of established wallets.`;
       share(v, dots, code);
       perform(v, dots);
     }

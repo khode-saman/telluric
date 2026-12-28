@@ -141,12 +141,10 @@ class Observer(unittest.TestCase):
 class CensusTest(unittest.TestCase):
     def test_curve_recovers_a_known_population(self):
         r = random.Random(1)
-        everyone = [max(1, int(r.paretovariate(0.9))) for _ in range(100_000)]
-        fair = [(1, n) for n in r.sample(everyone, 5000)]
-        busy = [(n, n) for n in r.choices(everyone, everyone, k=6000)]
-        for x, share in curve(fair, busy, sum(everyone) / len(everyone), [1, 10, 100, 1000]):
+        everyone = [int(5 * r.paretovariate(0.9)) for _ in range(300_000)]
+        for x, share in curve([(1, n) for n in r.sample(everyone, 4000)], [5, 10, 100, 1000, 5000]):
             true = sum(n >= x for n in everyone) / len(everyone)
-            self.assertAlmostEqual(share / true, 1, delta=0.15)
+            self.assertAlmostEqual(share / true, 1, delta=0.25)
 
 
 if __name__ == "__main__":

@@ -19,6 +19,13 @@ function faultAt(y, h, wave, scale) {
   return tooth(i) * (1 - f) + tooth(i + 1) * f + w * scale;
 }
 
+/** Where a point of the globe lands on the picture; z is above 0 on the near side. */
+export function spot(lat, lon, { cx, cy, r, turn, tilt }) {
+  const [x, y, z] = vector(lat, lon), cl = Math.cos(turn * D), sl = Math.sin(turn * D), ct = Math.cos(tilt * D), st = Math.sin(tilt * D);
+  const x1 = x * cl + z * sl, z1 = z * cl - x * sl;
+  return { x: cx + x1 * r, y: cy - (y * ct - z1 * st) * r, z: y * st + z1 * ct };
+}
+
 export function scene(ctx, w, h, { dots, cx, cy, r, split, lon = 0, tilt = 14, wave, quakes = [], sparks = [], time = 0, scale = 1 }) {
   const edge = (y) => split + faultAt(y, h, wave, scale);
   const side = (left) => {

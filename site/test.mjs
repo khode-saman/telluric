@@ -10,7 +10,7 @@ const d = { who: "1234abcd", count: 420, fee: 0.0123, usd: 19.1, first: "2024-08
 const back = unpack(pack(d));
 assert.deepEqual(back, { ...d, who: "0x1234…abcd" });
 const v = appraise(back, ranks);
-assert.ok(v.magnitude > 4.5 && v.magnitude < 10);
+assert.ok(v.magnitude > 4 && v.magnitude < 10);
 assert.ok(Math.abs(v.parts.reduce((a, p) => a * p[2], 1) - v.worth) < 1e-9);
 const more = appraise({ ...back, count: 4200, fee: 0.5, first: "2023-08-03" }, ranks);
 assert.ok(more.ranks.every((r, i) => r.share <= v.ranks[i].share) && more.worth > v.worth);

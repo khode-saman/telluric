@@ -11,8 +11,8 @@ export function GET(request) {
   const url = new URL(request.url), code = url.searchParams.get("c"), d = unpack(code);
   if (!d) return new Response(null, { status: 302, headers: { location: "/wallet" } });
   const v = appraise(d, ranks);
-  const title = `M${v.magnitude.toFixed(1)}: ${v.says.toLowerCase()}`, image = `${site}/api/card?c=${code}`;
-  const about = `${v.ranks.map((r) => `${r.top} ${r.by}`).join(", ")}, among ${v.all} wallets on Base.`;
+  const title = `Magnitude ${v.magnitude.toFixed(1)}: ${v.says}`, image = `${site}/api/card?c=${code}`;
+  const about = `This wallet has ${v.ranks.map((r) => `${r.has} ${r.ahead}`).join(", ")} of ${v.all} established wallets on Base.`;
   return new Response(`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,7 +40,7 @@ export function GET(request) {
   <img class="card" src="/api/card?c=${code}" width="1200" height="675" alt="${safe(`${v.who}. ${title}. ${about}`)}">
   <div class="shared"><h1>How hard does your wallet shake Base?</h1><a class="button big" href="/wallet">Measure my wallet</a></div>
 </main>
-<footer><p class="built"><span aria-hidden="true"></span>Built on Base</p><p class="soft">Ranks are estimates and the worth is a playful score, not a price. Not affiliated with Base.</p></footer>
+<footer><p class="built"><span aria-hidden="true"></span>Built on Base</p><p class="soft">Ranks are estimates and the magnitude is a playful score, not a price. Not affiliated with Base.</p></footer>
 </body>
 </html>`, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300, s-maxage=86400" } });
 }

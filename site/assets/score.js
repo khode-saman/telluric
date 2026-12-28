@@ -23,11 +23,8 @@ function before(curve, t) {
 
 const big = (n) => (n < 1e3 ? String(Math.round(n)) : n < 1e6 ? Number((n / 1e3).toPrecision(2)) + ",000" : (n / 1e6).toPrecision(n < 1e8 ? 2 : 3).replace(/\.0$/, "") + " million");
 const place = (n) => (n < 1e6 && n >= 1e3 ? Number(n.toPrecision(2)).toLocaleString("en-US") : big(n));
-const top = (s) => {
-  if (s > 0.5) return s > 0.99 ? "Just starting" : `Ahead of ${Math.round((1 - s) * 100)}%`;
-  const p = s * 100;
-  return `Top ${p >= 10 ? Math.ceil(p) : p >= 0.001 ? Number(p.toPrecision(p >= 1 ? 2 : 1)).toFixed(p >= 1 ? 1 : Math.max(1, -Math.floor(Math.log10(p)))) .replace(/\.0$/, "") : "0.001"}%`;
-};
+/** How many wallets are behind, never rounded up. */
+const ahead = (share) => { const p = (1 - share) * 100; return `${p >= 99 ? Math.min(99.9, Math.floor(p * 10) / 10) : Math.floor(p)}%`; };
 const int = (n) => n.toLocaleString("en-US");
 const date = (d) => new Date(d + "T00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const dollars = (n) => (n < 0.01 ? "< $0.01" : n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: n < 1000 ? 2 : 0 }));
@@ -43,8 +40,8 @@ export function appraise(d, r) {
     fees: atLeast(r.fees, Math.max(d.fee, 1e-12)),
     age: before(r.first, Date.parse(d.first) / 1000 + 43200),
   };
-  const ranks = [["transactions", "by transactions"], ["fees", "by fees paid"], ["age", "by age"]].map(([key, by]) => ({ key, by, share: share[key], top: top(share[key]), place: place(Math.max(1, share[key] * r.wallets)) }));
-  // Rarity against an ordinary wallet, which half of all wallets beat.
+  const ranks = [["age", "been here longer than"], ["transactions", "been busier than"], ["fees", "paid more fees than"]].map(([key, has]) => ({ key, has, share: share[key], ahead: ahead(share[key]), place: place(Math.max(1, share[key] * r.wallets)) }));
+  // Rarity against an ordinary wallet, which half of the established wallets beat.
   const rare = (key, w) => (0.5 / share[key]) ** w;
   const parts = [
     ["Transactions", int(d.count), rare("transactions", 0.3)],
@@ -54,11 +51,12 @@ export function appraise(d, r) {
     ["Days active", int(d.active), 1 + Math.min(1, d.active / 365)],
     ["Contracts created", int(d.built), 1 + 0.25 * Math.min(4, d.built)],
   ];
-  const worth = Math.max(1, parts.reduce((a, [, , x]) => a * x, 1));
+  const worth = parts.reduce((a, [, , x]) => a * x, 1);
   // As with earthquakes, one step of magnitude is 10^1.5 times the energy.
   const magnitude = 4.5 + Math.log10(worth) / 1.5;
   return { ...d, ranks, parts, worth, magnitude, wallets: r.wallets, all: big(r.wallets), money, date: date(d.first),
-    says: worth < 1.5 ? "Worth one ordinary wallet" : `Worth ${worth < 10 ? worth.toFixed(1).replace(".0", "") : place(worth)} ordinary wallets` };
+    times: worth < 1.5 ? null : `${worth < 10 ? worth.toFixed(1).replace(".0", "") : place(worth)}×`,
+    says: worth < 0.75 ? "a little weaker than an ordinary wallet, for now" : worth < 1.5 ? "as strong as an ordinary wallet" : `${worth < 10 ? worth.toFixed(1).replace(".0", "") : place(worth)}× stronger than an ordinary wallet` };
 }
 
 const KNOWN = new Set(Object.values(PLATFORMS));
