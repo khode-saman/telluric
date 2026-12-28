@@ -72,7 +72,7 @@ export function drawCard(ctx, v, { dots, p = 1, time = 0 }) {
     ctx.fillRect(X + i * step, 316 - tall, step - 4, tall);
   }
   ctx.globalAlpha = 1;
-  const apart = me - usual > 5;
+  const apart = me - usual > 3;
   if (apart) text("4.5 ordinary", X, 346, 400, 25);
   if (apart) text("me", Math.max(X + 134, X + me * step + step / 2), 346, 800, 27, { align: "center", color: INK.you });
   else text("me, near ordinary (4.5)", X, 346, 700, 26, { color: INK.you });
