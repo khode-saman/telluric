@@ -20,6 +20,8 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
 cpSync(join(root, "site/assets"), join(out, "assets"), { recursive: true });
 
+/** Raise this when og.png or cover.png changes: apps keep the picture they first saw at an address. */
+const PICTURES = 2;
 const NAV = [["index", "Today"], ["earth", "Earth"], ["base", "Base"], ["forecasts", "Forecasts"], ["archive", "Archive"], ["play", "Play"], ["wallet", "BASE TOKEN?"], ["contracts", ""]];
 const layout = readFileSync(join(root, "site/layout.html"), "utf8");
 for (const name of [...NAV.map(([n]) => n), "deploy", "bot"]) {
@@ -27,7 +29,7 @@ for (const name of [...NAV.map(([n]) => n), "deploy", "bot"]) {
   const meta = (k) => body.match(new RegExp(`<!-- ${k}: (.*) -->`))[1];
   const nav = NAV.filter(([, t]) => t).map(([n, t]) => `<a href="/${n === "index" ? "" : n}"${n === name ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   const robots = ["deploy", "bot"].includes(name) ? '<meta name="robots" content="noindex">\n' : "";
-  const fill = { site: SITE, title: meta("title"), description: meta("description"), nav, body, name, robots };
+  const fill = { site: SITE, title: meta("title"), description: meta("description"), nav, body, name, robots, image: `${body.match(/<!-- image: (.*) -->/)?.[1] ?? "og.png"}?v=${PICTURES}` };
   writeFileSync(join(out, `${name}.html`), layout.replace(/{{(\w+)}}/g, (_, k) => fill[k]));
 }
 if (existsSync(join(root, "docs/days"))) cpSync(join(root, "docs/days"), join(out, "days"), { recursive: true });

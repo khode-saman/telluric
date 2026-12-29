@@ -25,16 +25,17 @@ function coin(ctx, { cx, cy, r, slices, grow, time }) {
   ctx.globalAlpha = 1;
 }
 
-/** p runs from 0 to 1 while the result is revealed; time (ms) keeps the finished card moving. */
-export function drawCard(ctx, v, { p = 1, time = 0 }) {
-  const font = (weight, size) => { ctx.font = `${weight} ${size}px Bricolage, sans-serif`; ctx.fontStretch = "extra-condensed"; };
-  const text = (str, x, y, weight, size, { align = "left", color = "#fff" } = {}) => {
-    font(weight, size);
-    ctx.textAlign = align; ctx.fillStyle = color;
-    ctx.fillText(str, x, y);
-    return ctx.measureText(str).width;
-  };
-  const cx = 292, cy = 296, r = 206, foot = H - FOOT, apart = 9 * ease(p * 1.6);
+const writer = (ctx) => (str, x, y, weight, size, { align = "left", color = "#fff" } = {}) => {
+  ctx.font = `${weight} ${size}px Bricolage, sans-serif`; ctx.fontStretch = "extra-condensed";
+  ctx.textAlign = align; ctx.fillStyle = color;
+  ctx.fillText(str, x, y);
+  return ctx.measureText(str).width;
+};
+const CX = 292, CY = 296, R = 206, FLOOR = H - FOOT, X = 604, E = W - 44;
+
+/** The broken background, the coin and the dark middle that waits for a number. */
+function stage(ctx, slices, p, time) {
+  const cx = CX, cy = CY, r = R, foot = FLOOR, apart = 9 * ease(p * 1.6);
   ctx.clearRect(0, 0, W, H);
   for (const left of [true, false]) {
     ctx.save();
@@ -46,12 +47,36 @@ export function drawCard(ctx, v, { p = 1, time = 0 }) {
     for (let k = 0; k < 3; k++) { const f = (time / 5200 + k / 3 + 0.12) % 1; ctx.globalAlpha = 0.5 * (1 - f); ctx.beginPath(); ctx.arc(cx, cy, r * (1.02 + f * 0.42), 0, 7); ctx.stroke(); }
     ctx.globalAlpha = 1;
     // The coin has snapped along the break: each half slips its own way.
-    coin(ctx, { cx: cx + (left ? -apart : apart) * 0.35, cy: cy + (left ? apart : -apart), r, slices: v.slices, grow: p, time });
+    coin(ctx, { cx: cx + (left ? -apart : apart) * 0.35, cy: cy + (left ? apart : -apart), r, slices, grow: p, time });
     ctx.restore();
   }
   ctx.strokeStyle = "#fff"; ctx.lineWidth = 4; ctx.lineJoin = "round";
   ctx.beginPath(); for (let y = 0; y <= foot; y += 5) ctx.lineTo(split(y, cx), y); ctx.stroke();
   ctx.fillStyle = NIGHT; ctx.beginPath(); ctx.arc(cx, cy, r * 0.43, 0, 7); ctx.fill();
+}
+function base(ctx, says) {
+  const text = writer(ctx), y = FLOOR + 47;
+  ctx.fillStyle = INK.you; ctx.fillRect(0, FLOOR, W, FOOT);
+  text(says, 36, y, 800, 30, { color: NIGHT });
+  const name = text("Telluric", E, y, 800, 30, { align: "right", color: NIGHT }), built = text("Built on Base", E - name - 34, y, 700, 25, { align: "right", color: NIGHT });
+  ctx.fillStyle = "#00f"; ctx.fillRect(E - name - 34 - built - 31, FLOOR + 28, 20, 20);
+}
+
+/** What a post shows when it links to the page and not to anyone's result. */
+export function drawCover(ctx, slices) {
+  const text = writer(ctx);
+  stage(ctx, slices, 1, 0);
+  text("?", CX, CY + 52, 800, 150, { align: "center", color: INK.you });
+  text("What if Base had a token?", X, 96, 800, 50);
+  ["How many", "would your", "wallet get?"].forEach((l, i) => text(l, X - 4, 244 + i * 122, 800, 136, { color: INK.you }));
+  text("Out of 1 billion imaginary tokens", X, 552, 700, 34);
+  base(ctx, "Just a game. Base has announced no token.");
+}
+
+/** p runs from 0 to 1 while the result is revealed; time (ms) keeps the finished card moving. */
+export function drawCard(ctx, v, { p = 1, time = 0 }) {
+  const text = writer(ctx), font = (weight, size) => { ctx.font = `${weight} ${size}px Bricolage, sans-serif`; ctx.fontStretch = "extra-condensed"; }, cx = CX, cy = CY, foot = FLOOR;
+  stage(ctx, v.slices, p, time);
   text("magnitude", cx, cy - 34, 700, 25, { align: "center" });
   text((4 + (v.magnitude - 4) * ease(p)).toFixed(1), cx, cy + 32, 800, 84, { align: "center", color: INK.you });
   text(v.level, cx, cy + 62, 700, 27, { align: "center" });
@@ -59,7 +84,7 @@ export function drawCard(ctx, v, { p = 1, time = 0 }) {
   text("The day I joined,", 36, foot - 52, 700, 25);
   text(v.shakes ? `Earth shook ${v.shakes === 1 ? "once" : v.shakes + "×"}` : "Earth was calm", 36, foot - 20, 800, 31);
 
-  const X = 604, E = W - 44, soft = "rgb(255 255 255 / 0.88)", d = v.drop;
+  const soft = "rgb(255 255 255 / 0.88)", d = v.drop;
   const [line, big, side] = v.headline, label = d ? Math.round(d.amount * ease(p * 1.3)).toLocaleString("en-US") : big;
   if (d) { text("What if Base had a token?", X, 72, 800, 50); text("My wallet would get", X, 120, 700, 34); }
   else text(line, X, 88, 800, 40);
@@ -81,8 +106,5 @@ export function drawCard(ctx, v, { p = 1, time = 0 }) {
   });
   text(`Compared with ${v.all} wallets, 1+ year old, 5+ transactions`, X, 556, 400, 24, { color: soft });
 
-  ctx.fillStyle = INK.you; ctx.fillRect(0, foot, W, FOOT);
-  text(d ? "Just a game. Base has announced no token." : "How hard does your wallet shake Base?", 36, foot + 47, 800, 30, { color: NIGHT });
-  const name = text("Telluric", E, foot + 47, 800, 30, { align: "right", color: NIGHT }), built = text("Built on Base", E - name - 34, foot + 47, 700, 25, { align: "right", color: NIGHT });
-  ctx.fillStyle = "#00f"; ctx.fillRect(E - name - 34 - built - 31, foot + 28, 20, 20);
+  base(ctx, d ? "Just a game. Base has announced no token." : "How hard does your wallet shake Base?");
 }

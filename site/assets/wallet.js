@@ -148,13 +148,10 @@ async function read(address) {
 
 /** Everything the card needs and nothing more: this is what travels in a shared link. */
 function essence(w) {
-  const p = w.platforms[0][0];
   return {
     who: tag(w.address), count: Math.max(1, w.count), fee: w.fee, usd: w.price ? w.fee * w.price : 0, first: w.first, active: w.rhythm.active,
     others: w.nets.filter(([name, n]) => name !== "Base" && n > 0).length, built: w.built, shakes: w.quakes?.length ?? 0,
-    quakes: (w.quakes ?? []).slice(0, 4).map((q) => [+q.lat.toFixed(1), +q.lon.toFixed(1), +q.mag.toFixed(1)]),
-    platform: p.startsWith("Wallet 0x") ? "Other wallets" : p.startsWith("Contract 0x") ? "" : p,
-    slices: w.slices.map((n) => Math.min(35, Math.round(6 * Math.log2(1 + n)))),
+    slices: w.slices.map((n) => 5 * Math.min(7, Math.ceil(1.2 * Math.log2(1 + n)))),
   };
 }
 
@@ -233,6 +230,7 @@ function share(v, code) {
   $("native").hidden = !navigator.canShare?.({ files: [new File([], "a.png", { type: "image/png" })] });
   $("native").onclick = async () => { try { await navigator.share({ files: [new File([await blob()], "my-mark-on-base.png", { type: "image/png" })], text }); } catch (e) { if (e.name !== "AbortError") say("Sharing failed. Download the image instead."); } };
   $("copy").onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob() })]); say("Image copied."); } catch { say("This browser cannot copy images. Download it instead."); } };
+  $("link").onclick = async () => { try { await navigator.clipboard.writeText(link); say("Your link is copied. It brings your own picture to any post."); } catch { say(link); } };
   $("save").onclick = async () => { const url = URL.createObjectURL(await blob()); el("a", { href: url, download: "my-mark-on-base.png" }).click(); setTimeout(() => URL.revokeObjectURL(url), 2000); };
   $("x").href = "https://x.com/intent/post?" + new URLSearchParams({ text });
   clearTimeout(printing);

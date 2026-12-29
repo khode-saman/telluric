@@ -1,10 +1,9 @@
 // Ranks and the worth of a wallet. Runs in the browser and on the server, so both always agree.
-import { PLATFORMS } from "./names.js";
 import { MOST, NEED, boast, tokens } from "./whatif.js";
 
 export const SLICES = 48;
 /** Raise this when the card's design changes, so saved copies of the old picture are not shown. */
-export const CARD = 6;
+export const CARD = 7;
 /** Our own names for magnitudes 4, 5, 6 and 7 or more. They are not seismology's classes. */
 export const LEVELS = ["ordinary", "strong", "major", "giant"];
 const mix = (a, b, t) => a + (b - a) * t;
@@ -36,7 +35,7 @@ const dollars = (n) => (n < 0.01 ? "< $0.01" : n.toLocaleString("en-US", { style
 
 /**
  * d: { who, count, fee (ETH), usd, first (YYYY-MM-DD), active (days), others (networks), built (contracts),
- *      shakes, quakes [[lat, lon, mag]], platform, slices [0-35], and maybe points and part of the what-if game }
+ *      shakes, slices [0-35], and maybe points and part of the what-if game }
  */
 export function appraise(d, r) {
   const money = d.usd > 0 ? dollars(d.usd) : `${Number(d.fee.toPrecision(2))} ETH`;
@@ -76,30 +75,59 @@ export function appraise(d, r) {
   return { ...d, ranks, parts, worth, magnitude, level, headline, drop, proud, claim: drop ? boast(drop.amount, drop.share) : `${headline[0]} ${headline[1]} ${headline[2].join(" ")}`, wallets: r.wallets, counted: r.date, all, money, date: date(d.first) };
 }
 
-const KNOWN = new Set(Object.values(PLATFORMS));
 const FIELDS = ["who", "count", "fee", "usd", "first", "active", "others", "built", "shakes", "quakes", "platform", "slices"];
+const NUMBERS = ["count", "day", "active", "others", "built", "shakes", "points", "part"], FORM = 2, EPOCH = Date.parse("2020-01-01") / 86400000;
+/**
+ * Everything the picture needs in about 60 characters: a form number, the eight letters of the address, two floats
+ * (fee, usd), eight whole numbers in seven-bit groups, and the 48 slices at three bits each.
+ */
 export function pack(d) {
-  const v = FIELDS.map((k) => (k === "slices" ? d.slices.map((n) => n.toString(36)).join("") : k === "fee" || k === "usd" ? Number(d[k].toPrecision(4)) : d[k]));
-  if (d.points >= NEED) v.push(d.points, d.part);
-  return btoa(JSON.stringify(v)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+  const bytes = [FORM, ...d.who.match(/../g).map((h) => parseInt(h, 16)), ...new Uint8Array(new Float32Array([d.fee, d.usd]).buffer)];
+  const game = d.points >= NEED, whole = { ...d, day: Date.parse(d.first) / 86400000 - EPOCH, points: game ? d.points : 0, part: game ? d.part : 0 };
+  for (const k of NUMBERS) { let n = whole[k]; while (n > 127) { bytes.push((n % 128) + 128); n = Math.floor(n / 128); } bytes.push(n); }
+  const levels = d.slices.map((n) => Math.ceil(n / 5));
+  for (let i = 0; i < SLICES; i += 8) { const n = levels.slice(i, i + 8).reduce((a, x) => a * 8 + x, 0); bytes.push(n >> 16, (n >> 8) & 255, n & 255); }
+  return btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+}
+function open(code) {
+  const text = atob(code.replaceAll("-", "+").replaceAll("_", "/"));
+  if (text[0] === "[") return early(JSON.parse(text));
+  const bytes = Uint8Array.from(text, (c) => c.charCodeAt(0));
+  let at = 13;
+  if (bytes[0] !== FORM) return null;
+  const d = { who: [...bytes.slice(1, 5)].map((n) => n.toString(16).padStart(2, "0")).join("") };
+  [d.fee, d.usd] = [...new Float32Array(bytes.slice(5, 13).buffer)].map((n) => Number(n.toPrecision(4)));
+  for (const k of NUMBERS) { d[k] = 0; for (let step = 1; ; step *= 128) { const n = bytes[at++]; if (n === undefined || step > 1e12) return null; d[k] += (n & 127) * step; if (n < 128) break; } }
+  if (bytes.length !== at + (SLICES / 8) * 3 || d.day > 36500) return null;
+  d.first = new Date((d.day + EPOCH) * 86400000).toISOString().slice(0, 10);
+  d.slices = [];
+  for (; at < bytes.length; at += 3) { const n = (bytes[at] << 16) | (bytes[at + 1] << 8) | bytes[at + 2]; for (let i = 21; i >= 0; i -= 3) d.slices.push(((n >> i) & 7) * 5); }
+  if (!d.points && !d.part) { delete d.points; delete d.part; }
+  delete d.day;
+  return d;
+}
+/** The long links made before 29 December 2026 still work. */
+function early(v) {
+  const d = Object.fromEntries(FIELDS.map((k, i) => [k, v[i]]));
+  if (v.length === FIELDS.length + 2) [d.points, d.part] = v.slice(-2); else if (v.length !== FIELDS.length) return null;
+  if (typeof d.slices !== "string" || !/^[0-9a-z]+$/.test(d.slices)) return null;
+  d.slices = [...d.slices].map((c) => parseInt(c, 36));
+  return d;
 }
 /** Links can be typed by anyone, so nothing outside the expected shape is ever drawn. */
 export function unpack(code) {
   try {
     if (typeof code !== "string" || code.length > 900) return null;
-    const v = JSON.parse(atob(code.replaceAll("-", "+").replaceAll("_", "/")));
-    const d = Object.fromEntries(FIELDS.map((k, i) => [k, v[i]]));
+    const d = open(code);
+    if (!d) return null;
     const num = (x, hi, whole = true) => typeof x === "number" && x >= 0 && x <= hi && (!whole || Number.isInteger(x));
-    const game = v.length === FIELDS.length + 2;
-    if (game) [d.points, d.part] = v.slice(-2);
-    const ok = (v.length === FIELDS.length || (game && num(d.points, MOST) && d.points >= NEED && num(d.part, 30) && d.part > 0)) && /^0x[0-9a-fA-F]{4}…[0-9a-fA-F]{4}$/.test((d.who = `0x${String(d.who).slice(0, 4)}…${String(d.who).slice(4)}`))
-      && num(d.count, 1e9) && d.count > 0 && num(d.fee, 1e5, false) && num(d.usd, 1e9, false) && /^20\d\d-\d\d-\d\d$/.test(d.first) && !Number.isNaN(Date.parse(d.first))
+    const ok = /^[0-9a-fA-F]{8}$/.test(d.who) && num(d.count, 1e9) && d.count > 0 && num(d.fee, 1e5, false) && num(d.usd, 1e9, false)
+      && /^20\d\d-\d\d-\d\d$/.test(d.first) && !Number.isNaN(Date.parse(d.first))
       && num(d.active, 1e4) && num(d.others, 9) && num(d.built, 1e6) && num(d.shakes, 1000)
-      && Array.isArray(d.quakes) && d.quakes.length <= 6 && d.quakes.every((q) => Array.isArray(q) && Math.abs(q[0]) <= 90 && Math.abs(q[1]) <= 180 && q[2] >= 4 && q[2] < 10)
-      && typeof d.slices === "string" && new RegExp(`^[0-9a-z]{${SLICES}}$`).test(d.slices)
-      && typeof d.platform === "string" && (KNOWN.has(d.platform) || ["New contracts", "Other wallets"].includes(d.platform) || /^[A-Za-z][A-Za-z0-9]{0,27}$/.test(d.platform) || d.platform === "");
+      && (d.points === undefined || (num(d.points, MOST) && d.points >= NEED && num(d.part, 30) && d.part > 0))
+      && d.slices.length === SLICES && d.slices.every((n) => num(n, 35));
     if (!ok) return null;
-    d.slices = [...d.slices].map((c) => parseInt(c, 36));
+    d.who = `0x${d.who.slice(0, 4)}…${d.who.slice(4)}`;
     return d;
   } catch { return null; }
 }
