@@ -1,237 +1,183 @@
 {
-  "date": "2026-12-27",
-  "day": 20814,
-  "root": "0xb55752eb11a5dba7881814ed195558aa269ce48ee2bd6fb1c4580f8d43dd9514",
+  "date": "2026-12-28",
+  "day": 20815,
+  "root": "0xcb2b3303fc3f6fe7eede95f5953df8a99f570bddef4667af0cbe534357de8c30",
   "metrics": {
-    "QUAKE_COUNT": 18,
-    "QUAKE_MAX_MAG": 580,
-    "KP_MAX": 200,
-    "KP_MEAN": 137,
-    "BASE_TX": 8608,
-    "BASE_LOAD": 867,
+    "QUAKE_COUNT": 12,
+    "QUAKE_MAX_MAG": 560,
+    "KP_MAX": 267,
+    "KP_MEAN": 167,
+    "BASE_TX": 11400,
+    "BASE_LOAD": 1013,
     "BASE_FEE": 5000,
-    "BASE_FEE_PEAK": 8326
+    "BASE_FEE_PEAK": 7529
   },
   "proofs": {
     "BASE_FEE": [
-      "0x7e184ddb56bfdea32b92a70fbfbe4524cca3ea291e029f648d99c8b8e580d08d",
-      "0x7b985ad8b761c271145fe97234c11a175e6ced8f88f8bdeb5aa7fa70033e1811",
-      "0xad6be37b7d07b57e0d0c610c30470b48c0a88956ecbc279007aea388596ce5d0"
+      "0xe008055da1d4378774ab076a044a1aff2dd6ccfe4c5a9572f52241bd8f2d1a48",
+      "0x70e3f5c652e06c4d972eb9dfe7bb289885bef038e974d8dfc931bd864774c33a",
+      "0x22cf7e893fed75f9de035b2d0378882117d3fb7b354da1e515456d858fc0ebf6"
     ],
     "BASE_FEE_PEAK": [
-      "0x9c0ce5be40562d7427bb85f4d30065e4c8988dcd7c7ca35f57fd716c97f273b1",
-      "0x7b985ad8b761c271145fe97234c11a175e6ced8f88f8bdeb5aa7fa70033e1811",
-      "0xad6be37b7d07b57e0d0c610c30470b48c0a88956ecbc279007aea388596ce5d0"
+      "0x78607549c616958d8fc308371e282e6ebae6b1c2e8e912fe906a086dd7cd1a14",
+      "0x70e3f5c652e06c4d972eb9dfe7bb289885bef038e974d8dfc931bd864774c33a",
+      "0x22cf7e893fed75f9de035b2d0378882117d3fb7b354da1e515456d858fc0ebf6"
     ],
     "BASE_LOAD": [
-      "0x8c3216af44177361078dbf214c32776779f1be53c4594cc94eb03a46fb44b8bc",
-      "0x5bb56e0eb57f9dc0d9a74199da9a0119df290289bde14f3a983ee4edfa826087",
-      "0xad6be37b7d07b57e0d0c610c30470b48c0a88956ecbc279007aea388596ce5d0"
+      "0x93b5259921315632c766a0125288e74695345ababdc0fd1a276a7d57f3316bb2",
+      "0x90b3a257ce426757a2816a6a7fd7d94ad3777fad6e20e9358fe1f45352f5cef2",
+      "0x22cf7e893fed75f9de035b2d0378882117d3fb7b354da1e515456d858fc0ebf6"
     ],
     "BASE_TX": [
-      "0xc23bc4d03a67410262d683ff310a942de1f578edb7bb1c5ecb02082ac1bb4c14",
-      "0x5bb56e0eb57f9dc0d9a74199da9a0119df290289bde14f3a983ee4edfa826087",
-      "0xad6be37b7d07b57e0d0c610c30470b48c0a88956ecbc279007aea388596ce5d0"
+      "0x5f947357110ec03a29cc180400c8d81cc9d7c430269787544f81e6198e7fda0a",
+      "0x90b3a257ce426757a2816a6a7fd7d94ad3777fad6e20e9358fe1f45352f5cef2",
+      "0x22cf7e893fed75f9de035b2d0378882117d3fb7b354da1e515456d858fc0ebf6"
     ],
     "KP_MAX": [
-      "0x640d540ebfc92cbb0c808ad9b16ffb68d36db0608a712209cb04b525cfa45d42",
-      "0xfeb9d815569da4c3c63e20f6e2bb3cb677911e87762e13527378525dcd999c6f",
-      "0x9dc6d323e02b2e0382b71bb34ffb0f280414669a590458aa760fcec51431544b"
+      "0x96512642897518cf44a1749d21ab2fc9313e1d3d8cd30d10a2ed46c4245d7f67",
+      "0x0552430989ee759d7b350e497a88c841f6e43106d5ffd1508978d2318052f0f0",
+      "0xa8898b81b5cdd174be338c1ce4ab985fa70f4928e2298a38c24b11aa9f4cb2f4"
     ],
     "KP_MEAN": [
-      "0x1fc04f60b0880cd17da73442fad6f05f64a64c4af5db42529b43b5833753192e",
-      "0xfeb9d815569da4c3c63e20f6e2bb3cb677911e87762e13527378525dcd999c6f",
-      "0x9dc6d323e02b2e0382b71bb34ffb0f280414669a590458aa760fcec51431544b"
+      "0x1d813218bd2e38271720d326056f7333939aaaaefc7c0090a717cfa865f06082",
+      "0x0552430989ee759d7b350e497a88c841f6e43106d5ffd1508978d2318052f0f0",
+      "0xa8898b81b5cdd174be338c1ce4ab985fa70f4928e2298a38c24b11aa9f4cb2f4"
     ],
     "QUAKE_COUNT": [
-      "0xf2148499a6e9d3199a46f87fec7f55e8cf846d2de10fa92f08c27c1281e99b66",
-      "0xcd6c9c3764fa434be5e6d5359264a6e5de25edd3f74aa732a3b4968e833fcde7",
-      "0x9dc6d323e02b2e0382b71bb34ffb0f280414669a590458aa760fcec51431544b"
+      "0xaba4fadca0252297fda28a25ee90cb7e8500355d71d3568ad8010435d2f1faa6",
+      "0x0f4c59b68b45713cff5449baa41d0b613011481d85edb38905e851293d1bc253",
+      "0xa8898b81b5cdd174be338c1ce4ab985fa70f4928e2298a38c24b11aa9f4cb2f4"
     ],
     "QUAKE_MAX_MAG": [
-      "0xfaba28d5785cedb51755c8333292443d9256a103a06cebaef78389c3812da93a",
-      "0xcd6c9c3764fa434be5e6d5359264a6e5de25edd3f74aa732a3b4968e833fcde7",
-      "0x9dc6d323e02b2e0382b71bb34ffb0f280414669a590458aa760fcec51431544b"
+      "0x01a6b2ad83ca25cb072f79d0dd16a3a9b2c028322f2a401f706b68013d4b634d",
+      "0x0f4c59b68b45713cff5449baa41d0b613011481d85edb38905e851293d1bc253",
+      "0xa8898b81b5cdd174be338c1ce4ab985fa70f4928e2298a38c24b11aa9f4cb2f4"
     ]
   },
   "quakes": [
     {
-      "id": "us7000u8r8",
-      "mag": 4.5,
-      "place": "147 km NNE of Lospalos, Timor Leste",
-      "time": 1798336765597,
-      "lat": -7.3514,
-      "lon": 127.6472,
+      "id": "us7000u8y2",
+      "mag": 4.6,
+      "place": "Chagos Archipelago region",
+      "time": 1798421834901,
+      "lat": -5.3502,
+      "lon": 68.7262,
       "depth_km": 10
     },
     {
-      "id": "us7000u8ra",
-      "mag": 5.1,
-      "place": "115 km E of Sarangani, Philippines",
-      "time": 1798338634799,
-      "lat": 5.326,
-      "lon": 126.5033,
-      "depth_km": 96.612
+      "id": "us7000u8y8",
+      "mag": 4.6,
+      "place": "24 km WSW of Apongo, Peru",
+      "time": 1798423839402,
+      "lat": -14.0998,
+      "lon": -74.1448,
+      "depth_km": 84.579
     },
     {
-      "id": "us7000u8rj",
-      "mag": 4.7,
-      "place": "30 km SE of Camiña, Chile",
-      "time": 1798342102772,
-      "lat": -19.471,
-      "lon": -69.1896,
-      "depth_km": 112.964
+      "id": "us7000u8z1",
+      "mag": 5.6,
+      "place": "295 km E of Levuka, Fiji",
+      "time": 1798441724591,
+      "lat": -17.9939,
+      "lon": -177.8961,
+      "depth_km": 618.708
     },
     {
-      "id": "us7000u8rs",
-      "mag": 5.4,
-      "place": "124 km WNW of Ambon, Indonesia",
-      "time": 1798344188377,
-      "lat": -3.1129,
-      "lon": 127.2231,
-      "depth_km": 10
-    },
-    {
-      "id": "us7000u8ry",
+      "id": "us7000u8z2",
       "mag": 4.5,
-      "place": "235 km WSW of Tual, Indonesia",
-      "time": 1798346996998,
-      "lat": -6.1334,
-      "lon": 130.6849,
-      "depth_km": 118.62
+      "place": "27 km NNW of Coquimbo, Chile",
+      "time": 1798442465135,
+      "lat": -29.7404,
+      "lon": -71.4942,
+      "depth_km": 50.372
     },
     {
-      "id": "us7000u8sg",
+      "id": "us7000u8zv",
       "mag": 5,
-      "place": "South Sandwich Islands region",
-      "time": 1798360890972,
-      "lat": -60.0381,
-      "lon": -27.9694,
-      "depth_km": 149.949
-    },
-    {
-      "id": "us7000u8tg",
-      "mag": 4.7,
-      "place": "Reykjanes Ridge",
-      "time": 1798370868593,
-      "lat": 57.8537,
-      "lon": -32.8488,
+      "place": "37 km WNW of Fry, Greece",
+      "time": 1798453634919,
+      "lat": 35.572,
+      "lon": 26.5551,
       "depth_km": 10
     },
     {
-      "id": "us7000u8tj",
-      "mag": 5,
-      "place": "Reykjanes Ridge",
-      "time": 1798372042498,
-      "lat": 57.7208,
-      "lon": -32.7721,
-      "depth_km": 10
-    },
-    {
-      "id": "us7000u8tp",
-      "mag": 4.9,
-      "place": "47 km NNE of Chamba, India",
-      "time": 1798374543508,
-      "lat": 32.9329,
-      "lon": 76.3612,
-      "depth_km": 10
-    },
-    {
-      "id": "us7000u8uh",
+      "id": "us7000u8zy",
       "mag": 4.5,
-      "place": "68 km ESE of Maleyevsk, Kazakhstan",
-      "time": 1798379947547,
-      "lat": 49.5963,
-      "lon": 85.1826,
-      "depth_km": 29.806
+      "place": "289 km ESE of Attu Station, Alaska",
+      "time": 1798455834130,
+      "lat": 51.5955,
+      "lon": 176.8934,
+      "depth_km": 10
     },
     {
-      "id": "us7000u8wa",
-      "mag": 4.7,
-      "place": "Banda Sea",
-      "time": 1798403578193,
-      "lat": -6.5956,
-      "lon": 129.8352,
-      "depth_km": 177.272
+      "id": "us7000u8zz",
+      "mag": 5,
+      "place": "29 km W of Fry, Greece",
+      "time": 1798457192865,
+      "lat": 35.4687,
+      "lon": 26.6019,
+      "depth_km": 10
     },
     {
-      "id": "us7000u8wi",
+      "id": "us7000u90m",
       "mag": 4.9,
-      "place": "36 km WNW of Fry, Greece",
-      "time": 1798405605110,
-      "lat": 35.5881,
-      "lon": 26.5743,
-      "depth_km": 10
+      "place": "Fiji region",
+      "time": 1798467923613,
+      "lat": -21.0791,
+      "lon": -178.5066,
+      "depth_km": 535.469
     },
     {
-      "id": "us7000u8wj",
-      "mag": 5.8,
-      "place": "211 km SE of Lorengau, Papua New Guinea",
-      "time": 1798406959544,
-      "lat": -3.3174,
-      "lon": 148.6842,
-      "depth_km": 10
+      "id": "us7000u91j",
+      "mag": 4.5,
+      "place": "18 km ESE of Jurm, Afghanistan",
+      "time": 1798480027498,
+      "lat": 36.8105,
+      "lon": 71.0275,
+      "depth_km": 92.231
     },
     {
-      "id": "us7000u8wk",
+      "id": "us7000u91t",
       "mag": 5.1,
-      "place": "133 km SW of Merizo Village, Guam",
-      "time": 1798407607858,
-      "lat": 12.5296,
-      "lon": 143.6892,
-      "depth_km": 35
+      "place": "61 km WSW of Ternate, Indonesia",
+      "time": 1798483533494,
+      "lat": 0.5208,
+      "lon": 126.9013,
+      "depth_km": 64.499
     },
     {
-      "id": "us7000u8wl",
-      "mag": 5.8,
-      "place": "234 km WSW of Kavieng, Papua New Guinea",
-      "time": 1798407813640,
-      "lat": -3.5039,
-      "lon": 148.8987,
+      "id": "us7000u921",
+      "mag": 4.7,
+      "place": "153 km NNW of Caluula, Somalia",
+      "time": 1798486101711,
+      "lat": 13.291,
+      "lon": 50.3283,
       "depth_km": 10
     },
     {
-      "id": "us7000u8wr",
+      "id": "us7000u928",
       "mag": 5.3,
-      "place": "43 km NW of Fry, Greece",
-      "time": 1798409046382,
-      "lat": 35.644,
-      "lon": 26.53,
-      "depth_km": 10
-    },
-    {
-      "id": "us7000u8wt",
-      "mag": 5,
-      "place": "31 km SW of Ashkāsham, Afghanistan",
-      "time": 1798409498834,
-      "lat": 36.5095,
-      "lon": 71.2612,
-      "depth_km": 223.919
-    },
-    {
-      "id": "us7000u8ww",
-      "mag": 4.9,
-      "place": "31 km WNW of Fry, Greece",
-      "time": 1798410636739,
-      "lat": 35.527,
-      "lon": 26.6068,
-      "depth_km": 10
+      "place": "86 km SSW of Acajutla, El Salvador",
+      "time": 1798487294766,
+      "lat": 12.8949,
+      "lon": -90.1782,
+      "depth_km": 26.168
     }
   ],
   "kp": [
-    1.33,
-    1.33,
-    1.33,
-    1.33,
     1.0,
-    1.0,
+    1.33,
+    0.67,
+    1.33,
     2.0,
-    1.67
+    2.67,
+    2.0,
+    2.33
   ],
   "base": {
-    "first_block": 75696122,
-    "last_block": 76128121,
+    "first_block": 76128122,
+    "last_block": 76560121,
     "sampled_blocks": 600
   },
-  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"hsl(240,45%,12%)\"/><ellipse cx=\"200\" cy=\"200\" rx=\"137\" ry=\"118\" transform=\"rotate(86 200 200)\" fill=\"none\" stroke=\"hsl(272,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"147\" ry=\"83\" transform=\"rotate(11 200 200)\" fill=\"none\" stroke=\"hsl(282,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"128\" ry=\"54\" transform=\"rotate(79 200 200)\" fill=\"none\" stroke=\"hsl(257,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"129\" ry=\"99\" transform=\"rotate(42 200 200)\" fill=\"none\" stroke=\"hsl(292,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"169\" ry=\"35\" transform=\"rotate(160 200 200)\" fill=\"none\" stroke=\"hsl(247,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"80\" ry=\"130\" transform=\"rotate(135 200 200)\" fill=\"none\" stroke=\"hsl(248,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"67\" ry=\"39\" transform=\"rotate(28 200 200)\" fill=\"none\" stroke=\"hsl(266,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"117\" ry=\"44\" transform=\"rotate(158 200 200)\" fill=\"none\" stroke=\"hsl(281,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"70\" ry=\"78\" transform=\"rotate(136 200 200)\" fill=\"none\" stroke=\"hsl(258,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"169\" ry=\"38\" transform=\"rotate(67 200 200)\" fill=\"none\" stroke=\"hsl(296,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"61\" ry=\"58\" transform=\"rotate(96 200 200)\" fill=\"none\" stroke=\"hsl(277,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"147\" ry=\"130\" transform=\"rotate(7 200 200)\" fill=\"none\" stroke=\"hsl(250,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"158\" ry=\"149\" transform=\"rotate(135 200 200)\" fill=\"none\" stroke=\"hsl(245,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"132\" ry=\"94\" transform=\"rotate(153 200 200)\" fill=\"none\" stroke=\"hsl(241,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"104\" ry=\"126\" transform=\"rotate(126 200 200)\" fill=\"none\" stroke=\"hsl(269,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"100\" ry=\"99\" transform=\"rotate(119 200 200)\" fill=\"none\" stroke=\"hsl(240,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"79\" ry=\"114\" transform=\"rotate(58 200 200)\" fill=\"none\" stroke=\"hsl(276,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"173\" ry=\"98\" transform=\"rotate(175 200 200)\" fill=\"none\" stroke=\"hsl(254,80%,65%)\" stroke-opacity=\".5\"/><rect x=\"194\" y=\"8\" width=\"12\" height=\"12\" fill=\"#00f\" stroke=\"#fff\" transform=\"rotate(0 200 200)\"/><circle cx=\"200\" cy=\"200\" r=\"39\" fill=\"hsl(60,90%,60%)\"/></svg>"
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"hsl(246,45%,12%)\"/><ellipse cx=\"200\" cy=\"200\" rx=\"97\" ry=\"122\" transform=\"rotate(92 200 200)\" fill=\"none\" stroke=\"hsl(254,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"173\" ry=\"66\" transform=\"rotate(0 200 200)\" fill=\"none\" stroke=\"hsl(247,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"119\" ry=\"108\" transform=\"rotate(65 200 200)\" fill=\"none\" stroke=\"hsl(292,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"131\" ry=\"97\" transform=\"rotate(83 200 200)\" fill=\"none\" stroke=\"hsl(302,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"66\" ry=\"106\" transform=\"rotate(142 200 200)\" fill=\"none\" stroke=\"hsl(279,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"88\" ry=\"126\" transform=\"rotate(149 200 200)\" fill=\"none\" stroke=\"hsl(301,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"67\" ry=\"92\" transform=\"rotate(165 200 200)\" fill=\"none\" stroke=\"hsl(253,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"68\" ry=\"132\" transform=\"rotate(80 200 200)\" fill=\"none\" stroke=\"hsl(255,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"127\" ry=\"78\" transform=\"rotate(133 200 200)\" fill=\"none\" stroke=\"hsl(283,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"158\" ry=\"74\" transform=\"rotate(18 200 200)\" fill=\"none\" stroke=\"hsl(268,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"102\" ry=\"134\" transform=\"rotate(45 200 200)\" fill=\"none\" stroke=\"hsl(262,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"84\" ry=\"90\" transform=\"rotate(178 200 200)\" fill=\"none\" stroke=\"hsl(299,80%,65%)\" stroke-opacity=\".5\"/><rect x=\"194\" y=\"8\" width=\"12\" height=\"12\" fill=\"#00f\" stroke=\"#fff\" transform=\"rotate(0 200 200)\"/><rect x=\"194\" y=\"8\" width=\"12\" height=\"12\" fill=\"#00f\" stroke=\"#fff\" transform=\"rotate(180 200 200)\"/><circle cx=\"200\" cy=\"200\" r=\"38\" fill=\"hsl(66,90%,60%)\"/></svg>"
 }

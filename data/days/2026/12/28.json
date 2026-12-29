@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-28",
+  "day": 20815,
+  "root": "0xcb2b3303fc3f6fe7eede95f5953df8a99f570bddef4667af0cbe534357de8c30",
+  "metrics": {
+    "QUAKE_COUNT": 12,
+    "QUAKE_MAX_MAG": 560,
+    "KP_MAX": 267,
+    "KP_MEAN": 167,
+    "BASE_TX": 11400,
+    "BASE_LOAD": 1013,
+    "BASE_FEE": 5000,
+    "BASE_FEE_PEAK": 7529
+  },
+  "proofs": {
+    "BASE_FEE": [
+      "0xe008055da1d4378774ab076a044a1aff2dd6ccfe4c5a9572f52241bd8f2d1a48",
+      "0x70e3f5c652e06c4d972eb9dfe7bb289885bef038e974d8dfc931bd864774c33a",
+      "0x22cf7e893fed75f9de035b2d0378882117d3fb7b354da1e515456d858fc0ebf6"
+    ],
+    "BASE_FEE_PEAK": [
+      "0x78607549c616958d8fc308371e282e6ebae6b1c2e8e912fe906a086dd7cd1a14",
+      "0x70e3f5c652e06c4d972eb9dfe7bb289885bef038e974d8dfc931bd864774c33a",
+      "0x22cf7e893fed75f9de035b2d0378882117d3fb7b354da1e515456d858fc0ebf6"
+    ],
+    "BASE_LOAD": [
+      "0x93b5259921315632c766a0125288e74695345ababdc0fd1a276a7d57f3316bb2",
+      "0x90b3a257ce426757a2816a6a7fd7d94ad3777fad6e20e9358fe1f45352f5cef2",
+      "0x22cf7e893fed75f9de035b2d0378882117d3fb7b354da1e515456d858fc0ebf6"
+    ],
+    "BASE_TX": [
+      "0x5f947357110ec03a29cc180400c8d81cc9d7c430269787544f81e6198e7fda0a",
+      "0x90b3a257ce426757a2816a6a7fd7d94ad3777fad6e20e9358fe1f45352f5cef2",
+      "0x22cf7e893fed75f9de035b2d0378882117d3fb7b354da1e515456d858fc0ebf6"
+    ],
+    "KP_MAX": [
+      "0x96512642897518cf44a1749d21ab2fc9313e1d3d8cd30d10a2ed46c4245d7f67",
+      "0x0552430989ee759d7b350e497a88c841f6e43106d5ffd1508978d2318052f0f0",
+      "0xa8898b81b5cdd174be338c1ce4ab985fa70f4928e2298a38c24b11aa9f4cb2f4"
+    ],
+    "KP_MEAN": [
+      "0x1d813218bd2e38271720d326056f7333939aaaaefc7c0090a717cfa865f06082",
+      "0x0552430989ee759d7b350e497a88c841f6e43106d5ffd1508978d2318052f0f0",
+      "0xa8898b81b5cdd174be338c1ce4ab985fa70f4928e2298a38c24b11aa9f4cb2f4"
+    ],
+    "QUAKE_COUNT": [
+      "0xaba4fadca0252297fda28a25ee90cb7e8500355d71d3568ad8010435d2f1faa6",
+      "0x0f4c59b68b45713cff5449baa41d0b613011481d85edb38905e851293d1bc253",
+      "0xa8898b81b5cdd174be338c1ce4ab985fa70f4928e2298a38c24b11aa9f4cb2f4"
+    ],
+    "QUAKE_MAX_MAG": [
+      "0x01a6b2ad83ca25cb072f79d0dd16a3a9b2c028322f2a401f706b68013d4b634d",
+      "0x0f4c59b68b45713cff5449baa41d0b613011481d85edb38905e851293d1bc253",
+      "0xa8898b81b5cdd174be338c1ce4ab985fa70f4928e2298a38c24b11aa9f4cb2f4"
+    ]
+  },
+  "quakes": [
+    {
+      "id": "us7000u8y2",
+      "mag": 4.6,
+      "place": "Chagos Archipelago region",
+      "time": 1798421834901,
+      "lat": -5.3502,
+      "lon": 68.7262,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u8y8",
+      "mag": 4.6,
+      "place": "24 km WSW of Apongo, Peru",
+      "time": 1798423839402,
+      "lat": -14.0998,
+      "lon": -74.1448,
+      "depth_km": 84.579
+    },
+    {
+      "id": "us7000u8z1",
+      "mag": 5.6,
+      "place": "295 km E of Levuka, Fiji",
+      "time": 1798441724591,
+      "lat": -17.9939,
+      "lon": -177.8961,
+      "depth_km": 618.708
+    },
+    {
+      "id": "us7000u8z2",
+      "mag": 4.5,
+      "place": "27 km NNW of Coquimbo, Chile",
+      "time": 1798442465135,
+      "lat": -29.7404,
+      "lon": -71.4942,
+      "depth_km": 50.372
+    },
+    {
+      "id": "us7000u8zv",
+      "mag": 5,
+      "place": "37 km WNW of Fry, Greece",
+      "time": 1798453634919,
+      "lat": 35.572,
+      "lon": 26.5551,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u8zy",
+      "mag": 4.5,
+      "place": "289 km ESE of Attu Station, Alaska",
+      "time": 1798455834130,
+      "lat": 51.5955,
+      "lon": 176.8934,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u8zz",
+      "mag": 5,
+      "place": "29 km W of Fry, Greece",
+      "time": 1798457192865,
+      "lat": 35.4687,
+      "lon": 26.6019,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u90m",
+      "mag": 4.9,
+      "place": "Fiji region",
+      "time": 1798467923613,
+      "lat": -21.0791,
+      "lon": -178.5066,
+      "depth_km": 535.469
+    },
+    {
+      "id": "us7000u91j",
+      "mag": 4.5,
+      "place": "18 km ESE of Jurm, Afghanistan",
+      "time": 1798480027498,
+      "lat": 36.8105,
+      "lon": 71.0275,
+      "depth_km": 92.231
+    },
+    {
+      "id": "us7000u91t",
+      "mag": 5.1,
+      "place": "61 km WSW of Ternate, Indonesia",
+      "time": 1798483533494,
+      "lat": 0.5208,
+      "lon": 126.9013,
+      "depth_km": 64.499
+    },
+    {
+      "id": "us7000u921",
+      "mag": 4.7,
+      "place": "153 km NNW of Caluula, Somalia",
+      "time": 1798486101711,
+      "lat": 13.291,
+      "lon": 50.3283,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u928",
+      "mag": 5.3,
+      "place": "86 km SSW of Acajutla, El Salvador",
+      "time": 1798487294766,
+      "lat": 12.8949,
+      "lon": -90.1782,
+      "depth_km": 26.168
+    }
+  ],
+  "kp": [
+    1.0,
+    1.33,
+    0.67,
+    1.33,
+    2.0,
+    2.67,
+    2.0,
+    2.33
+  ],
+  "base": {
+    "first_block": 76128122,
+    "last_block": 76560121,
+    "sampled_blocks": 600
+  }
+}
