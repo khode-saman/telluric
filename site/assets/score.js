@@ -4,7 +4,7 @@ import { MOST, NEED, boast, tokens } from "./whatif.js";
 
 export const SLICES = 48;
 /** Raise this when the card's design changes, so saved copies of the old picture are not shown. */
-export const CARD = 5;
+export const CARD = 6;
 /** Our own names for magnitudes 4, 5, 6 and 7 or more. They are not seismology's classes. */
 export const LEVELS = ["ordinary", "strong", "major", "giant"];
 const mix = (a, b, t) => a + (b - a) * t;

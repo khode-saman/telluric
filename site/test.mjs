@@ -45,8 +45,9 @@ console.log("answers ok");
 
 // The imaginary share-out: more never means less, short links survive, junk does not.
 import { MOST, judge, packDrop, tokens, unpackDrop } from "./assets/whatif.js";
-const facts = { active: 7, gas: 0.78, contracts: 5, strength: 5.1, held: 30 };
+const facts = { active: 7, gas: 0.78, contracts: 5, age: 2.95, held: 30 };
 assert.equal(judge(facts).reduce((n, l) => n + l.got, 0), 6);
+assert.deepEqual(judge({ ...facts, age: 2.95 }).find((l) => l.key === "age").own, "2.9 years");
 assert.equal(tokens(2, 12, 23e6), 0);
 for (let p = 3; p < MOST; p++) assert.ok(tokens(p + 1, 12, 23e6) > tokens(p, 12, 23e6));
 assert.deepEqual(unpackDrop(packDrop("d35ae07f", 6, 12)), { who: "0xd35a…e07f", points: 6, share: 12 });

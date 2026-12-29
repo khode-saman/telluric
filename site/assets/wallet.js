@@ -251,8 +251,8 @@ async function start(known) {
     w.address = account;
     const whole = Boolean(w.ranks);
     if (whole) {
-      const data = essence(w), plain = appraise({ ...data, who: brief(account) }, w.ranks), ready = w.price && w.contracts != null;
-      const lines = ready ? judge({ active: w.rhythm.active, gas: w.fee * w.price, contracts: w.contracts, strength: plain.magnitude, held: w.held }) : [];
+      const data = essence(w), ready = w.price && w.contracts != null;
+      const lines = ready ? judge({ active: w.rhythm.active, gas: w.fee * w.price, contracts: w.contracts, age: (Date.now() - Date.parse(w.first)) / (365.25 * DAY * 1000), held: w.held }) : [];
       data.points = lines.reduce((n, l) => n + l.got, 0);
       let v, redraw;
       const choose = (part) => {

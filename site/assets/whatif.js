@@ -2,11 +2,11 @@
 // claimed. Points work like Arbitrum's in 2023; the rules below are ours.
 import { INK } from "./planet.js";
 
-export const SUPPLY = 1e9, SHARE = 12, NEED = 3, MOST = 20, LOOK = 1;
+export const SUPPLY = 1e9, SHARE = 12, NEED = 3, MOST = 20, LOOK = 2;
 const STEP = 1.45; // each further point is worth 45% more
 // The average of STEP ** (points - NEED) over established wallets, with 0 for those that fall short. Estimated by giving
 // 60,000 simulated wallets the transactions, fees and ages counted by the census; the other habits are guesses.
-const WEIGHT = 1.5;
+const WEIGHT = 1.58;
 
 const usd = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: n < 10 && n % 1 ? 2 : 0, maximumFractionDigits: n < 10 ? 2 : 0 });
 const int = (n) => Math.round(n).toLocaleString("en-US");
@@ -15,11 +15,11 @@ export const RULES = [
   { key: "active", label: "Days active", marks: [3, 15, 60, 200], show: int },
   { key: "gas", label: "Gas paid", marks: [0.5, 3, 15, 75], show: usd },
   { key: "contracts", label: "Different contracts used", marks: [3, 10, 25, 50], show: (n) => (n >= 50 ? "50+" : int(n)) },
-  { key: "strength", label: "Wallet magnitude", marks: [4.7, 5.1, 5.6, 6.2], show: (n) => n.toFixed(1) },
+  { key: "age", label: "Wallet age", marks: [2, 2.5, 3, 3.3], show: (n) => `${Math.floor(n * 10 + 1e-9) / 10} years` },
   { key: "held", label: "Holdings that count", marks: [5, 100, 1000, 10000], show: usd },
 ];
 export const judge = (facts) => RULES.map((r) => {
-  const n = r.key === "strength" ? Number(facts[r.key].toFixed(1)) : facts[r.key], got = r.marks.filter((m) => n >= m).length;
+  const n = facts[r.key], got = r.marks.filter((m) => n >= m).length;
   return { ...r, own: r.show(n), got, next: r.marks[got] == null ? null : r.show(r.marks[got]) };
 });
 export const tokens = (points, share, wallets) => (points < NEED ? 0 : Math.max(1, Math.round((SUPPLY * (share / 100) * STEP ** (points - NEED)) / (WEIGHT * wallets))));
