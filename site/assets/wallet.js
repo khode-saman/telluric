@@ -1,5 +1,6 @@
 import { $, el, brief, long, load } from "./lib.js";
 import { omen } from "./omen.js";
+import { whatif } from "./whatif-panel.js";
 import { connect, resume, forget, explain } from "./chain.js";
 import { NODES, rpc } from "./live.js";
 import { planet, landDots, INK } from "./planet.js";
@@ -47,6 +48,8 @@ async function networks(address) {
   return rows.filter(Boolean).sort((a, b) => b[1] - a[1]);
 }
 
+// Ether and dollar or euro stablecoins, by address: symbols can be faked.
+const STEADY = new Set(["0x4200000000000000000000000000000000000006", "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca", "0x50c5725949a6f0c72e6c4a641f24049a917db0cb", "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2", "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42", "0x820c137fa70c8691f0e44dc420a5e53c168921dc"]);
 /** Holdings that have a trustworthy market price; airdropped junk has none. */
 async function holdings(list, wei) {
   const ids = ["coingecko:ethereum", ...list.map(([a]) => "base:" + a)], coins = {};
@@ -55,9 +58,10 @@ async function holdings(list, wei) {
   }
   const byId = new Map(Object.entries(coins).map(([k, v]) => [k.toLowerCase(), v]));
   const price = byId.get("coingecko:ethereum")?.price ?? null;
-  const rows = list.flatMap(([a, raw]) => { const c = byId.get("base:" + a.toLowerCase()); return c?.confidence >= 0.9 && c.decimals != null ? [[c.symbol, (Number(raw) / 10 ** c.decimals) * c.price]] : []; });
-  if (price) rows.push(["ETH", (Number(wei) / 1e18) * price]);
-  return { price, rows: rows.filter(([, v]) => v >= 0.01).sort((a, b) => b[1] - a[1]) };
+  const rows = list.flatMap(([a, raw]) => { const c = byId.get("base:" + a.toLowerCase()); return c?.confidence >= 0.9 && c.decimals != null ? [[c.symbol, (Number(raw) / 10 ** c.decimals) * c.price, STEADY.has(a.toLowerCase())]] : []; });
+  if (price) rows.push(["ETH", (Number(wei) / 1e18) * price, true]);
+  const held = rows.reduce((n, [, v, steady]) => n + (steady ? v : v / 2), 0);
+  return { price, held, rows: rows.filter(([, v]) => v >= 0.01).sort((a, b) => b[1] - a[1]) };
 }
 
 async function quakesOn(day) {
@@ -66,6 +70,20 @@ async function quakesOn(day) {
     const j = await fetch(`https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&eventtype=earthquake&minmagnitude=4.5&orderby=magnitude&starttime=${day}&endtime=${next}`, { signal: AbortSignal.timeout(12000) }).then((r) => r.json());
     return j.features.map((f) => ({ mag: f.properties.mag, place: f.properties.place, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }));
   } catch { return null; }
+}
+
+/** How many different contracts were called, counted up to 50. */
+async function contracts(txs) {
+  const all = [...new Set(txs.map((t) => t[1]).filter(Boolean))].slice(0, 400);
+  let n = all.filter((a) => PLATFORMS[a]).length;
+  const rest = all.filter((a) => !PLATFORMS[a]);
+  for (let i = 0; i < rest.length && n < 50; i += BATCH) {
+    const ask = rest.slice(i, i + BATCH).map((a, id) => ({ jsonrpc: "2.0", id, method: "eth_getCode", params: [a, "latest"] }));
+    const reply = await rpc(NODES[0], ask, 9000).catch(() => rpc(NODES[1], ask, 9000));
+    if (!Array.isArray(reply) || reply.some((r) => typeof r.result !== "string")) throw new Error("no answer");
+    n += reply.filter((r) => r.result.length > 2 && !r.result.startsWith("0xef0100")).length;
+  }
+  return Math.min(50, n);
 }
 
 function rhythm(times) {
@@ -86,6 +104,7 @@ async function read(address) {
   step("Weighing what you hold", 0.1);
   const h = await holdings(history.held ?? [], wei);
   w.price = h.price;
+  w.held = h.held;
   w.top = history.error ? null : h.rows[0] ?? null;
   if (history.error || !history.txs.length) return w;
 
@@ -120,6 +139,7 @@ async function read(address) {
   w.built = history.txs.filter((t) => !t[1]).length;
   w.slices = new Array(SLICES).fill(0);
   for (const t of times) w.slices[Math.max(0, Math.min(SLICES - 1, Math.floor(((t - begin) / span) * SLICES)))]++;
+  w.contracts = await contracts(history.txs).catch(() => null);
   step("Asking what the Earth was doing", 0.94);
   [w.quakes, w.ranks] = await Promise.all([quakesOn(w.first), fetch("/assets/ranks.json").then((r) => r.json())]);
   return w;
@@ -233,6 +253,9 @@ async function start(known) {
       $("card").ariaLabel = `${v.who}. ${v.claim}. As an earthquake, it would be a ${v.magnitude.toFixed(1)}: ${v.level}. ${v.ranks.map((r) => `${r.own}: ahead of ${r.ahead}`).join(", ")}.`;
       share(v, dots, code);
       perform(v, dots);
+      const ready = w.price && w.contracts != null;
+      $("whatif").hidden = !ready;
+      if (ready) whatif($("whatif"), { who: tag(account), ranks: w.ranks, facts: { active: w.rhythm.active, gas: w.fee * w.price, contracts: w.contracts, strength: v.magnitude, held: w.held } });
     }
     $("whole").hidden = !whole;
     if (!whole) $("whole").before($("omen"));

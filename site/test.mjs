@@ -42,3 +42,16 @@ assert.equal(note(20817, true), "M6+ on 2026-12-30: yes ");
 for (const [yes, quake, hours, want] of [[true, true, 5, "right"], [false, true, 5, "wrong"], [true, false, 24.5, "open"], [false, false, 24.5, "open"], [true, false, 26, "wrong"], [false, false, 26, "right"]])
   assert.equal(verdict(yes, quake, 20817, 20817 * DAY + hours * 3600000), want);
 console.log("answers ok");
+
+// The imaginary share-out: more never means less, short links survive, junk does not.
+import { MOST, judge, packDrop, tokens, unpackDrop } from "./assets/whatif.js";
+const facts = { active: 7, gas: 0.78, contracts: 5, strength: 5.1, held: 30 };
+assert.equal(judge(facts).reduce((n, l) => n + l.got, 0), 6);
+assert.equal(tokens(2, 12, 23e6), 0);
+for (let p = 3; p < MOST; p++) assert.ok(tokens(p + 1, 12, 23e6) > tokens(p, 12, 23e6));
+assert.deepEqual(unpackDrop(packDrop("d35ae07f", 6, 12)), { who: "0xd35a…e07f", points: 6, share: 12 });
+for (const bad of [null, "", "d35ae07f0299", "d35ae07f2112", "d35ae07f0600", "<script>"]) assert.equal(unpackDrop(bad), null);
+const drop = "https://x/?t=" + packDrop("d35ae07f", 6, 12);
+assert.equal(Buffer.from(await (await card(new Request(drop))).arrayBuffer()).subarray(1, 4).toString(), "PNG");
+assert.match(await page(new Request(drop)).text(), /announced no token/);
+console.log("what if ok");
