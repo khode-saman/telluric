@@ -54,4 +54,9 @@ for (const bad of [null, "", "d35ae07f0299", "d35ae07f2112", "d35ae07f0600", "<s
 const drop = "https://x/?t=" + packDrop("d35ae07f", 6, 12);
 assert.equal(Buffer.from(await (await card(new Request(drop))).arrayBuffer()).subarray(1, 4).toString(), "PNG");
 assert.match(await page(new Request(drop)).text(), /announced no token/);
+const game = unpack(pack({ ...d, points: 6, part: 12 }));
+assert.deepEqual([game.points, game.part], [6, 12]);
+assert.match(appraise(game, ranks).claim, /imaginary tokens, my wallet would get \d+$/);
+for (const bad of [{ points: 21, part: 12 }, { points: 6, part: 31 }, { points: 6, part: 0 }, { points: 6.5, part: 12 }]) assert.equal(unpack(pack({ ...d, ...bad })), null);
+assert.equal(Buffer.from(await card(new Request("https://x/?c=" + pack({ ...d, points: 6, part: 12 }))).arrayBuffer()).subarray(1, 4).toString(), "PNG");
 console.log("what if ok");

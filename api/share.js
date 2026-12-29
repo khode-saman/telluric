@@ -18,8 +18,8 @@ export function GET(request) {
   if (!d) return new Response(null, { status: 302, headers: { location: "/wallet" } });
   const v = appraise(d, ranks);
   const title = v.claim, picture = `/api/card?c=${code}&v=${CARD}-${ranks.date}`;
-  const about = `As an earthquake, it would be a ${v.magnitude.toFixed(1)}: ${v.level}. ${v.ranks.map((r) => `${r.own[0].toUpperCase() + r.own.slice(1)}: ahead of ${r.ahead}`).join(". ")}. Compared with wallets on Base that are over a year old and have 5+ transactions.`;
-  return page({ title, picture, about, path: `/w/${code}`, who: v.who, ask: "How hard does your wallet shake Base?" });
+  const about = `${v.drop ? "Just a game: Base has announced no token. " : ""}As an earthquake, it would be a ${v.magnitude.toFixed(1)}: ${v.level}. ${v.ranks.map((r) => `${r.own[0].toUpperCase() + r.own.slice(1)}: ahead of ${r.ahead}`).join(". ")}. Compared with wallets on Base that are over a year old and have 5+ transactions.`;
+  return page({ title, picture, about, path: `/w/${code}`, who: v.who, ask: v.drop ? "How many would your wallet get?" : "How hard does your wallet shake Base?" });
 }
 
 function page({ title, picture, about, path, who, ask }) {

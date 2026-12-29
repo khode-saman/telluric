@@ -7,7 +7,7 @@
   "outputDirectory": "public",
   "functions": {
     "api/share.js": { "includeFiles": "site/assets/ranks.json" },
-    "api/card.js": { "includeFiles": "site/assets/{bricolage.ttf,land-dots.json,ranks.json}" }
+    "api/card.js": { "includeFiles": "site/assets/{bricolage.ttf,ranks.json}" }
   },
   "rewrites": [{ "source": "/t/:code", "destination": "/api/share?t=:code" }, { "source": "/w/:code", "destination": "/api/share?c=:code" }]
 }

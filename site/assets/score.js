@@ -1,9 +1,10 @@
 // Ranks and the worth of a wallet. Runs in the browser and on the server, so both always agree.
 import { PLATFORMS } from "./names.js";
+import { MOST, NEED, boast, tokens } from "./whatif.js";
 
 export const SLICES = 48;
 /** Raise this when the card's design changes, so saved copies of the old picture are not shown. */
-export const CARD = 4;
+export const CARD = 5;
 /** Our own names for magnitudes 4, 5, 6 and 7 or more. They are not seismology's classes. */
 export const LEVELS = ["ordinary", "strong", "major", "giant"];
 const mix = (a, b, t) => a + (b - a) * t;
@@ -35,7 +36,7 @@ const dollars = (n) => (n < 0.01 ? "< $0.01" : n.toLocaleString("en-US", { style
 
 /**
  * d: { who, count, fee (ETH), usd, first (YYYY-MM-DD), active (days), others (networks), built (contracts),
- *      shakes, quakes [[lat, lon, mag]], platform, slices [0-35] }
+ *      shakes, quakes [[lat, lon, mag]], platform, slices [0-35], and maybe points and part of the what-if game }
  */
 export function appraise(d, r) {
   const money = d.usd > 0 ? dollars(d.usd) : `${Number(d.fee.toPrecision(2))} ETH`;
@@ -67,16 +68,19 @@ export function appraise(d, r) {
   const level = LEVELS[Math.max(0, Math.min(3, Math.floor(Number(magnitude.toFixed(1))) - 4))];
   // Lead with the best rank. A wallet behind on all three gets its first year, which stays true on an old post.
   const best = ranks.reduce((a, b) => (b.share < a.share ? b : a)), all = big(r.wallets);
-  const headline = best.share < 0.5
+  const drop = d.points >= NEED ? { share: d.part, amount: tokens(d.points, d.part, r.wallets) } : null;
+  const proud = best.share < 0.5 ? `${{ age: "is older than", transactions: "is busier than", fees: "paid more fees than" }[best.key]} ${best.ahead} of ${all} wallets` : null;
+  const headline = drop ? ["My wallet would get", drop.amount.toLocaleString("en-US"), ["of 1 billion", drop.amount === 1 ? "token" : "tokens"]] : best.share < 0.5
     ? [`My Base wallet ${{ age: "is older than", transactions: "is busier than", fees: "paid more fees than" }[best.key]}`, best.ahead, [`of ${all}`, "wallets"]]
     : ["My Base wallet has been here since", d.first.slice(0, 4), ["and is still", "growing"]];
-  return { ...d, ranks, parts, worth, magnitude, level, headline, claim: `${headline[0]} ${headline[1]} ${headline[2].join(" ")}`, wallets: r.wallets, counted: r.date, all, money, date: date(d.first) };
+  return { ...d, ranks, parts, worth, magnitude, level, headline, drop, proud, claim: drop ? boast(drop.amount, drop.share) : `${headline[0]} ${headline[1]} ${headline[2].join(" ")}`, wallets: r.wallets, counted: r.date, all, money, date: date(d.first) };
 }
 
 const KNOWN = new Set(Object.values(PLATFORMS));
 const FIELDS = ["who", "count", "fee", "usd", "first", "active", "others", "built", "shakes", "quakes", "platform", "slices"];
 export function pack(d) {
   const v = FIELDS.map((k) => (k === "slices" ? d.slices.map((n) => n.toString(36)).join("") : k === "fee" || k === "usd" ? Number(d[k].toPrecision(4)) : d[k]));
+  if (d.points >= NEED) v.push(d.points, d.part);
   return btoa(JSON.stringify(v)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
 }
 /** Links can be typed by anyone, so nothing outside the expected shape is ever drawn. */
@@ -86,7 +90,9 @@ export function unpack(code) {
     const v = JSON.parse(atob(code.replaceAll("-", "+").replaceAll("_", "/")));
     const d = Object.fromEntries(FIELDS.map((k, i) => [k, v[i]]));
     const num = (x, hi, whole = true) => typeof x === "number" && x >= 0 && x <= hi && (!whole || Number.isInteger(x));
-    const ok = v.length === FIELDS.length && /^0x[0-9a-fA-F]{4}…[0-9a-fA-F]{4}$/.test((d.who = `0x${String(d.who).slice(0, 4)}…${String(d.who).slice(4)}`))
+    const game = v.length === FIELDS.length + 2;
+    if (game) [d.points, d.part] = v.slice(-2);
+    const ok = (v.length === FIELDS.length || (game && num(d.points, MOST) && d.points >= NEED && num(d.part, 30) && d.part > 0)) && /^0x[0-9a-fA-F]{4}…[0-9a-fA-F]{4}$/.test((d.who = `0x${String(d.who).slice(0, 4)}…${String(d.who).slice(4)}`))
       && num(d.count, 1e9) && d.count > 0 && num(d.fee, 1e5, false) && num(d.usd, 1e9, false) && /^20\d\d-\d\d-\d\d$/.test(d.first) && !Number.isNaN(Date.parse(d.first))
       && num(d.active, 1e4) && num(d.others, 9) && num(d.built, 1e6) && num(d.shakes, 1000)
       && Array.isArray(d.quakes) && d.quakes.length <= 6 && d.quakes.every((q) => Array.isArray(q) && Math.abs(q[0]) <= 90 && Math.abs(q[1]) <= 180 && q[2] >= 4 && q[2] < 10)

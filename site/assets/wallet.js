@@ -1,9 +1,10 @@
 import { $, el, brief, long, load } from "./lib.js";
 import { omen } from "./omen.js";
 import { whatif } from "./whatif-panel.js";
+import { SHARE, judge } from "./whatif.js";
 import { connect, resume, forget, explain } from "./chain.js";
 import { NODES, rpc } from "./live.js";
-import { planet, landDots, INK } from "./planet.js";
+import { planet, INK } from "./planet.js";
 import { drawCard, W, H } from "./card.js";
 import { SITE } from "./site.js";
 import { CARD, appraise, pack, tag, SLICES } from "./score.js";
@@ -159,14 +160,14 @@ function essence(w) {
 
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 /** The card tears itself open, then stays alive while it is on screen. */
-function perform(v, dots) {
+function perform(now) {
   const canvas = $("card"), ctx = canvas.getContext("2d");
-  if (still) return drawCard(ctx, v, { dots });
+  if (still) return () => drawCard(ctx, now(), {});
   let start = null, visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
   requestAnimationFrame(function frame(t) {
     start ??= t;
-    if (visible && !document.hidden) drawCard(ctx, v, { dots, p: Math.min(1, (t - start) / 3200), time: t - start });
+    if (visible && !document.hidden) drawCard(ctx, now(), { p: Math.min(1, (t - start) / 3200), time: t - start });
     requestAnimationFrame(frame);
   });
 }
@@ -222,17 +223,20 @@ function details(w) {
   bars("networks", w.nets.filter((n) => n[1] > 0), int);
 }
 
-function share(v, dots, code) {
-  const blob = () => { const c = el("canvas", { width: W, height: H }); drawCard(c.getContext("2d"), v, { dots }); return new Promise((ok) => c.toBlob(ok, "image/png")); };
+let printing;
+function share(v, code) {
+  const blob = () => { const c = el("canvas", { width: W, height: H }); drawCard(c.getContext("2d"), v, {}); return new Promise((ok) => c.toBlob(ok, "image/png")); };
   const link = `${SITE}/w/${code}`;
   // One link only: with two, X may show the card of the wrong one.
-  const text = `${v.claim.replace("Base", "@base")}.\nAs an earthquake, it would be a ${v.magnitude.toFixed(1)}: ${v.level}.\n\n${link}\n\nHow hard does yours shake?`;
+  const rest = v.drop ? `${v.proud ? `\nIt ${v.proud}.` : ""}\nJust a game: no such token has been announced.` : `\nAs an earthquake, it would be a ${v.magnitude.toFixed(1)}: ${v.level}.`;
+  const text = `${v.claim.replace("Base", "@base")}.${rest}\n\n${link}\n\n${v.drop ? "How many would yours get?" : "How hard does yours shake?"}`;
   $("native").hidden = !navigator.canShare?.({ files: [new File([], "a.png", { type: "image/png" })] });
   $("native").onclick = async () => { try { await navigator.share({ files: [new File([await blob()], "my-mark-on-base.png", { type: "image/png" })], text }); } catch (e) { if (e.name !== "AbortError") say("Sharing failed. Download the image instead."); } };
   $("copy").onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob() })]); say("Image copied."); } catch { say("This browser cannot copy images. Download it instead."); } };
   $("save").onclick = async () => { const url = URL.createObjectURL(await blob()); el("a", { href: url, download: "my-mark-on-base.png" }).click(); setTimeout(() => URL.revokeObjectURL(url), 2000); };
   $("x").href = "https://x.com/intent/post?" + new URLSearchParams({ text });
-  fetch(`/api/card?c=${code}&v=${CARD}-${v.counted}`).catch(() => {}); // printed now, so the post finds it ready
+  clearTimeout(printing);
+  printing = setTimeout(() => fetch(`/api/card?c=${code}&v=${CARD}-${v.counted}`).catch(() => {}), 700); // printed now, so the post finds it ready
 }
 
 async function start(known) {
@@ -247,15 +251,24 @@ async function start(known) {
     w.address = account;
     const whole = Boolean(w.ranks);
     if (whole) {
-      const dots = await landDots(), data = essence(w), code = pack(data), v = appraise({ ...data, who: brief(account) }, w.ranks);
+      const data = essence(w), plain = appraise({ ...data, who: brief(account) }, w.ranks), ready = w.price && w.contracts != null;
+      const lines = ready ? judge({ active: w.rhythm.active, gas: w.fee * w.price, contracts: w.contracts, strength: plain.magnitude, held: w.held }) : [];
+      data.points = lines.reduce((n, l) => n + l.got, 0);
+      let v, redraw;
+      const choose = (part) => {
+        data.part = part;
+        v = appraise({ ...data, who: brief(account) }, w.ranks);
+        $("card").ariaLabel = `${v.who}. ${v.claim}. As an earthquake, it would be a ${v.magnitude.toFixed(1)}: ${v.level}. ${v.ranks.map((r) => `${r.own}: ahead of ${r.ahead}`).join(", ")}.`;
+        share(v, pack(data));
+        redraw?.();
+      };
       await Promise.all([document.fonts.load("800 40px Bricolage"), document.fonts.load("400 20px Bricolage")]);
+      choose(SHARE);
       standing(v, w);
-      $("card").ariaLabel = `${v.who}. ${v.claim}. As an earthquake, it would be a ${v.magnitude.toFixed(1)}: ${v.level}. ${v.ranks.map((r) => `${r.own}: ahead of ${r.ahead}`).join(", ")}.`;
-      share(v, dots, code);
-      perform(v, dots);
-      const ready = w.price && w.contracts != null;
+      redraw = perform(() => v);
+      redraw?.();
       $("whatif").hidden = !ready;
-      if (ready) whatif($("whatif"), { who: tag(account), ranks: w.ranks, facts: { active: w.rhythm.active, gas: w.fee * w.price, contracts: w.contracts, strength: v.magnitude, held: w.held } });
+      if (ready) whatif($("whatif"), { lines, points: data.points, ranks: w.ranks, choose });
     }
     $("whole").hidden = !whole;
     if (!whole) $("whole").before($("omen"));
