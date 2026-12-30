@@ -44,6 +44,27 @@ async function balances(address) {
   return out;
 }
 
+/** How many different contracts the wallet called, counted up to 50. Null when Alchemy leaves any of them unanswered. */
+async function contracts(list) {
+  const all = [...new Set(list.map((t) => t.to).filter(Boolean))].slice(0, 400);
+  let n = 0;
+  for (let i = 0; i < all.length && n < 50; i += 25) {
+    let left = all.slice(i, i + 25);
+    for (let tries = 0; left.length; tries++) {
+      if (tries === 5) return null;
+      if (tries) await new Promise((ok) => setTimeout(ok, 250 * 2 ** tries));
+      const reply = await fetch(`https://base-mainnet.g.alchemy.com/v2/${KEY}`, {
+        method: "POST", headers: { "content-type": "application/json" }, signal: AbortSignal.timeout(15000),
+        body: JSON.stringify(left.map((a, id) => ({ jsonrpc: "2.0", id, method: "eth_getCode", params: [a, "latest"] }))),
+      }).then((r) => r.json()).catch(() => null);
+      const code = new Map((Array.isArray(reply) ? reply : []).filter((r) => typeof r.result === "string").map((r) => [left[r.id], r.result]));
+      n += [...code.values()].filter((c) => c.length > 2 && !c.startsWith("0xef0100")).length;
+      left = left.filter((a) => !code.has(a));
+    }
+  }
+  return Math.min(50, n);
+}
+
 const seconds = (t) => Math.floor(Date.parse(t.metadata.blockTimestamp) / 1000);
 const json = (body, status = 200, cache = "no-store") => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": cache } });
 
@@ -70,11 +91,12 @@ export async function GET(request) {
       seen.set(a, x);
     }
     const tokens = [...seen].map(([a, x]) => [a, x.symbol, x.hashes.size]).sort((a, b) => b[2] - a[2]).slice(0, 10);
+    const used = await contracts(sent.list);
     return json({
       txs: sent.list.map((t) => [t.hash, t.to, seconds(t)]),
       first: oldest ? seconds(oldest) : null,
-      more: sent.more, tokens, held,
-    }, 200, "public, s-maxage=600, stale-while-revalidate=3600");
+      more: sent.more, tokens, held, contracts: used,
+    }, 200, used === null ? "no-store" : "public, s-maxage=600, stale-while-revalidate=3600");
   } catch (e) {
     console.error(e.message.replaceAll(KEY, "***"));
     return json({ error: "upstream" }, 502);

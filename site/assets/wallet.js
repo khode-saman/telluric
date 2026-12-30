@@ -1,7 +1,7 @@
 import { $, el, brief, long, load } from "./lib.js";
 import { omen } from "./omen.js";
 import { whatif } from "./whatif-panel.js";
-import { SHARE, judge } from "./whatif.js";
+import { NEED, SHARE, judge } from "./whatif.js";
 import { connect, resume, forget, explain } from "./chain.js";
 import { lookup } from "./lookup.js";
 import { NODES, rpc } from "./live.js";
@@ -56,7 +56,9 @@ const STEADY = new Set(["0x4200000000000000000000000000000000000006", "0x833589f
 async function holdings(list, wei) {
   const ids = ["coingecko:ethereum", ...list.map(([a]) => "base:" + a)], coins = {};
   for (let i = 0; i < ids.length; i += 40) {
-    try { Object.assign(coins, (await fetch("https://coins.llama.fi/prices/current/" + ids.slice(i, i + 40).join(","), { signal: AbortSignal.timeout(9000) }).then((r) => r.json())).coins); } catch { /* unpriced */ }
+    for (let tries = 0; tries < 3; tries++) {
+      try { Object.assign(coins, (await fetch("https://coins.llama.fi/prices/current/" + ids.slice(i, i + 40).join(","), { signal: AbortSignal.timeout(9000) }).then((r) => r.json())).coins); break; } catch { await new Promise((ok) => setTimeout(ok, 600 * (tries + 1))); }
+    }
   }
   const byId = new Map(Object.entries(coins).map(([k, v]) => [k.toLowerCase(), v]));
   const price = byId.get("coingecko:ethereum")?.price ?? null;
@@ -72,20 +74,6 @@ async function quakesOn(day) {
     const j = await fetch(`https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&eventtype=earthquake&minmagnitude=4.5&orderby=magnitude&starttime=${day}&endtime=${next}`, { signal: AbortSignal.timeout(12000) }).then((r) => r.json());
     return j.features.map((f) => ({ mag: f.properties.mag, place: f.properties.place, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }));
   } catch { return null; }
-}
-
-/** How many different contracts were called, counted up to 50. */
-async function contracts(txs) {
-  const all = [...new Set(txs.map((t) => t[1]).filter(Boolean))].slice(0, 400);
-  let n = all.filter((a) => PLATFORMS[a]).length;
-  const rest = all.filter((a) => !PLATFORMS[a]);
-  for (let i = 0; i < rest.length && n < 50; i += BATCH) {
-    const ask = rest.slice(i, i + BATCH).map((a, id) => ({ jsonrpc: "2.0", id, method: "eth_getCode", params: [a, "latest"] }));
-    const reply = await rpc(NODES[0], ask, 9000).catch(() => rpc(NODES[1], ask, 9000));
-    if (!Array.isArray(reply) || reply.some((r) => typeof r.result !== "string")) throw new Error("no answer");
-    n += reply.filter((r) => r.result.length > 2 && !r.result.startsWith("0xef0100")).length;
-  }
-  return Math.min(50, n);
 }
 
 function rhythm(times) {
@@ -141,7 +129,7 @@ async function read(address) {
   w.built = history.txs.filter((t) => !t[1]).length;
   w.slices = new Array(SLICES).fill(0);
   for (const t of times) w.slices[Math.max(0, Math.min(SLICES - 1, Math.floor(((t - begin) / span) * SLICES)))]++;
-  w.contracts = await contracts(history.txs).catch(() => null);
+  w.contracts = history.contracts ?? null;
   step("Asking what the Earth was doing", 0.94);
   [w.quakes, w.ranks] = await Promise.all([quakesOn(w.first), fetch("/assets/ranks.json").then((r) => r.json())]);
   return w;
@@ -250,10 +238,12 @@ async function start(known) {
     const w = await read(account.toLowerCase());
     w.address = account;
     const whole = Boolean(w.ranks);
+    let short = "";
     if (whole) {
       const data = essence(w), ready = w.price && w.contracts != null;
       const lines = ready ? judge({ active: w.rhythm.active, gas: w.fee * w.price, contracts: w.contracts, age: (Date.now() - Date.parse(w.first)) / (365.25 * DAY * 1000), held: w.held }) : [];
       data.points = lines.reduce((n, l) => n + l.got, 0);
+      if (ready && data.points < NEED) short = String(data.points);
       let v, redraw;
       const choose = (part) => {
         data.part = part;
@@ -279,7 +269,9 @@ async function start(known) {
       if (me.provider) return question.show(me);
     }).catch(() => { $("omen").hidden = true; });
     details(w);
-    if (w.gap) say(w.gap === "not_configured" ? "Fees, platforms and tokens are not switched on yet." : "Your transaction history could not be read just now, so ranks and fees are missing. Try again in a minute.");
+    if (whole && !(w.price && w.contracts != null)) say("The token count is missing because one of our sources did not answer. Refresh the page in a minute to get it.");
+    else if (whole && short) say(`This wallet has ${short} of the ${NEED} points a share needs, so the card leads with its rank instead of tokens. The points are listed under the card.`);
+    else if (w.gap) say(w.gap === "not_configured" ? "Fees, platforms and tokens are not switched on yet." : "Your transaction history could not be read just now, so ranks and fees are missing. Try again in a minute.");
     else if (!whole && w.smart) say("This is a smart wallet, such as the one in the Base app. Others send its transactions for it, and we cannot count those yet, so there is no card. Try an ordinary wallet address.");
     else if (!whole) say("This address has not sent a transaction on Base yet, so there is nothing to rank.");
   } catch (e) { $("intro").hidden = false; say(explain(e)); }
