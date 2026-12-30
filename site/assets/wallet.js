@@ -3,6 +3,7 @@ import { omen } from "./omen.js";
 import { whatif } from "./whatif-panel.js";
 import { SHARE, judge } from "./whatif.js";
 import { connect, resume, forget, explain } from "./chain.js";
+import { lookup } from "./lookup.js";
 import { NODES, rpc } from "./live.js";
 import { planet, INK } from "./planet.js";
 import { drawCard, W, H } from "./card.js";
@@ -242,6 +243,7 @@ async function start(known) {
     say("");
     const me = known ?? (await connect()), { account } = me;
     $("whose").textContent = brief(account);
+    $("leave").hidden = !me.provider;
     $("intro").hidden = true;
     $("reading").hidden = false;
     planet($("planet"), { place: (w, h) => ({ cx: w / 2, cy: h / 2, r: Math.min(h * 0.38, w * 0.3) }) }).then((p) => { p.spin(0.05); const t = setInterval(() => ($("reading").hidden ? clearInterval(t) : p.tremor(14)), 900); });
@@ -271,7 +273,11 @@ async function start(known) {
     $("whole").hidden = !whole;
     if (!whole) $("whole").before($("omen"));
     $("result").hidden = false;
-    load().then((data) => omen($("omen"), { data, join: () => me, onward: "/play" }).show(me)).catch(() => { $("omen").hidden = true; });
+    load().then((data) => {
+      // An address that was only looked up cannot sign, so the question asks for a wallet when it is answered.
+      const question = omen($("omen"), { data, join: () => (me.provider ? me : connect()), onward: "/play" });
+      if (me.provider) return question.show(me);
+    }).catch(() => { $("omen").hidden = true; });
     details(w);
     if (w.gap) say(w.gap === "not_configured" ? "Fees, platforms and tokens are not switched on yet." : "Your transaction history could not be read just now, so ranks and fees are missing. Try again in a minute.");
     else if (!whole) say("This address has not sent a transaction on Base yet, so there is nothing to rank.");
@@ -282,4 +288,14 @@ let started = false;
 const once = (known) => { if (started) return; started = true; start(known).finally(() => { started = false; }); };
 $("connect").onclick = () => once();
 $("leave").onclick = forget;
-resume().then((known) => { if (known) once(known); }).catch(() => {});
+$("another").onclick = () => { location.href = "/wallet?another"; };
+$("look").onsubmit = async (e) => {
+  e.preventDefault();
+  if (started) return;
+  const go = $("look").querySelector("button");
+  go.disabled = true; say(""); $("wrong").textContent = "";
+  try { once({ account: await lookup($("who").value), provider: null }); } catch (x) { $("wrong").textContent = explain(x); }
+  go.disabled = false;
+};
+if (location.search === "?another") $("who").focus();
+else resume().then((known) => { if (known) once(known); }).catch(() => {});

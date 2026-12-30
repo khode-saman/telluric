@@ -5,7 +5,12 @@
 <div>
   <h1>What if Base had a token?</h1>
   <p class="lede">See how many of a billion imaginary tokens your wallet would get, how hard it shakes Base, and how it compares with the established wallets. It is only a game: Base has announced no token.</p>
-  <p class="gap2"><button class="big" id="connect">Connect wallet</button></p>
+  <form id="look" class="look gap2">
+    <label for="who">Paste any wallet address or Basename</label>
+    <div><input id="who" type="text" placeholder="0x… or alice.base.eth" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="big">Check</button></div>
+    <p id="wrong" role="alert"></p>
+  </form>
+  <p class="gap">No connection needed. If you prefer, <button class="plain" id="connect">connect your wallet</button> instead.</p>
   <p class="soft gap measure">Nothing to sign and nothing to pay. Your public address is looked up through Alchemy, public network nodes, DefiLlama and Sourcify.</p>
 </div>
 <figure><img src="/assets/example.png" width="1200" height="675" alt="Example of a finished image: a gold coin cracked between Earth and Base, with the imaginary tokens a wallet would get beside it and three bars comparing it with others"><figcaption>An example with made-up numbers. Yours is ready to share.</figcaption></figure>
@@ -17,7 +22,7 @@
   <progress id="bar" max="1" value="0"></progress>
 </div>
 <div id="result" hidden>
-  <p class="soft whose">Results for <strong id="whose"></strong> <button class="plain" id="leave">Disconnect</button></p>
+  <p class="soft whose">Results for <strong id="whose"></strong> <button class="plain" id="another">Check another address</button> <button class="plain" id="leave">Disconnect</button></p>
   <div id="whole">
   <canvas id="card" class="card" width="1200" height="675" role="img"></canvas>
   <p class="soft gap">The coin is struck from your history: your first day at the top, then clockwise to today, with longer rays where you were busier.</p>
