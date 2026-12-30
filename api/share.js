@@ -52,6 +52,7 @@ function page({ title, picture, about, path, who, ask }) {
   <div class="shared"><h1>${safe(ask)}</h1><a class="button big" href="/wallet">Measure my wallet</a></div>
 </main>
 <footer><p class="built"><span aria-hidden="true"></span>Built on Base</p><p class="soft">Ranks are estimates and the magnitude is a playful score, not a price. Not affiliated with Base.</p></footer>
+<script type="module" src="/assets/count.js"></script>
 </body>
 </html>`, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300, s-maxage=86400" } });
 }

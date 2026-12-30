@@ -3,6 +3,7 @@
 import { el, svg, short } from "./lib.js";
 import { client, write, explain, suffixOf } from "./chain.js";
 import { parseAbi, toHex } from "./viem.js";
+import { did } from "./count.js";
 import { BIG, DAY, iso, note, verdict } from "./answers.js";
 
 const ABI = parseAbi(["function checkIn() returns (uint32)", "function visitors(address) view returns (uint32 lastDay, uint32 streak, uint32 best, uint32 total)", "error AlreadyCheckedIn()"]);
@@ -57,6 +58,7 @@ export function omen(box, { data, join, done = () => {}, onward, result = () => 
       if (yes !== null) { mine()[day] = yes; keep(); kept = true; } // saved first, in case the page is closed while Base confirms
       const hash = await write(me, { address: data.contracts.addresses.DailyCheckIn, abi: ABI, functionName: "checkIn", note: toHex((yes === null ? "" : note(day, yes)) + (same ? own.note : "")), suffix: suffixOf(data.builderCode) });
       signed = true;
+      did("saved");
       status.textContent = "Signed on Base.";
       done();
       return { hash };

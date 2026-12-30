@@ -1,6 +1,7 @@
 import { $, el, brief, long, load } from "./lib.js";
 import { omen } from "./omen.js";
 import { outcome } from "./answers.js";
+import { did } from "./count.js";
 import { whatif } from "./whatif-panel.js";
 import { NEED, SHARE, judge } from "./whatif.js";
 import { connect, resume, forget, explain } from "./chain.js";
@@ -220,8 +221,9 @@ function share(v, code) {
   $("native").hidden = !navigator.canShare?.({ files: [new File([], "a.png", { type: "image/png" })] });
   $("native").onclick = async () => { try { await navigator.share({ files: [new File([await blob()], "my-mark-on-base.png", { type: "image/png" })], text }); } catch (e) { if (e.name !== "AbortError") say("Sharing failed. Download the image instead."); } };
   $("copy").onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob() })]); say("Image copied."); } catch { say("This browser cannot copy images. Download it instead."); } };
-  $("link").onclick = async () => { try { await navigator.clipboard.writeText(link); say("Your link is copied. It brings your own picture to any post."); } catch { say(link); } };
+  $("link").onclick = async () => { try { await navigator.clipboard.writeText(link); did("copied"); say("Your link is copied. It brings your own picture to any post."); } catch { say(link); } };
   $("save").onclick = async () => { const url = URL.createObjectURL(await blob()); el("a", { href: url, download: "my-mark-on-base.png" }).click(); setTimeout(() => URL.revokeObjectURL(url), 2000); };
+  $("x").onclick = () => did("posted");
   $("x").href = "https://x.com/intent/post?" + new URLSearchParams({ text });
   clearTimeout(printing);
   printing = setTimeout(() => fetch(`/api/card?c=${code}&v=${CARD}-${v.counted}`).catch(() => {}), 700); // printed now, so the post finds it ready
@@ -262,6 +264,7 @@ async function start(known) {
       if (ready) whatif($("whatif"), { lines, points: data.points, ranks: w.ranks, choose });
     }
     $("whole").hidden = !whole;
+    if (whole) did("checked");
     if (!whole) $("whole").before($("omen"));
     $("result").hidden = false;
     load().then((data) => {
