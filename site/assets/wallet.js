@@ -280,6 +280,7 @@ async function start(known) {
     }).catch(() => { $("omen").hidden = true; });
     details(w);
     if (w.gap) say(w.gap === "not_configured" ? "Fees, platforms and tokens are not switched on yet." : "Your transaction history could not be read just now, so ranks and fees are missing. Try again in a minute.");
+    else if (!whole && w.smart) say("This is a smart wallet, such as the one in the Base app. Others send its transactions for it, and we cannot count those yet, so there is no card. Try an ordinary wallet address.");
     else if (!whole) say("This address has not sent a transaction on Base yet, so there is nothing to rank.");
   } catch (e) { $("intro").hidden = false; say(explain(e)); }
   $("reading").hidden = true;
