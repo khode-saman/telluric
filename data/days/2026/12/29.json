@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-29",
+  "day": 20816,
+  "root": "0x665d647f9b9cf3b9f1ebcb0c90c840136eb35c61198d5c2f33eb1cfef0c685c8",
+  "metrics": {
+    "QUAKE_COUNT": 8,
+    "QUAKE_MAX_MAG": 530,
+    "KP_MAX": 400,
+    "KP_MEAN": 296,
+    "BASE_TX": 11712,
+    "BASE_LOAD": 1047,
+    "BASE_FEE": 5000,
+    "BASE_FEE_PEAK": 6291
+  },
+  "proofs": {
+    "BASE_FEE": [
+      "0x845fff70e68aefa6fd37343ddd050e185c8e5d3a18eccef18e0b797d7e2a86cd",
+      "0x1ce8bf7913b463489c484d650f9ec95925a8fca5688ae601a0ec774ea9cbd6a2",
+      "0x592728dcda21fed7b55a477ffe2a284b3f2059fdc0273e15a894e6518e38c7a0"
+    ],
+    "BASE_FEE_PEAK": [
+      "0x47221a4698c3f8c160517cc01c1f88f82a65b4e748ff5bde9ac12cc3569451d4",
+      "0x1ce8bf7913b463489c484d650f9ec95925a8fca5688ae601a0ec774ea9cbd6a2",
+      "0x592728dcda21fed7b55a477ffe2a284b3f2059fdc0273e15a894e6518e38c7a0"
+    ],
+    "BASE_LOAD": [
+      "0xcbcd4544c0f9cb291ef34870c32a6fb1a1ffbdaa13e47b15030b458d10149a41",
+      "0x9e994fd859b4ce133316384f8f9c2e10c96bc5dbf35f237916d683d45d1c74a4",
+      "0x592728dcda21fed7b55a477ffe2a284b3f2059fdc0273e15a894e6518e38c7a0"
+    ],
+    "BASE_TX": [
+      "0x6ed57012bcc4f52f5ee7d16a4220457b061e29f676867a0509fbd495b23e3d99",
+      "0x9e994fd859b4ce133316384f8f9c2e10c96bc5dbf35f237916d683d45d1c74a4",
+      "0x592728dcda21fed7b55a477ffe2a284b3f2059fdc0273e15a894e6518e38c7a0"
+    ],
+    "KP_MAX": [
+      "0xea87d623f2980910a263552eac2a355863452bce1018f51eb9ebfe5317237c32",
+      "0xcc0bf35a041e5cfcb48606320563b532774cfdd85289a13b6863e51a97dbbaee",
+      "0x154a018cb057b2a76eb643bcf4ff145f5aee249e89ea89aff643dbd297e4930e"
+    ],
+    "KP_MEAN": [
+      "0x940beb2c10e77a6e242506b72580bd61e615f051e3d58573c83a994a0d4a7d2a",
+      "0xcc0bf35a041e5cfcb48606320563b532774cfdd85289a13b6863e51a97dbbaee",
+      "0x154a018cb057b2a76eb643bcf4ff145f5aee249e89ea89aff643dbd297e4930e"
+    ],
+    "QUAKE_COUNT": [
+      "0x571ea131b5b7bebd8928a892b137c367c240d4befe7f1c818c14cc2090d68be5",
+      "0x3e02fe27fb53b3038366f887463d1e137812c1a20f74797d6b71fbfb9d06d8d5",
+      "0x154a018cb057b2a76eb643bcf4ff145f5aee249e89ea89aff643dbd297e4930e"
+    ],
+    "QUAKE_MAX_MAG": [
+      "0xac338013584b4cc485fdaf9f8bc4923b5ddc30379fc1aaccf618a6e016b17956",
+      "0x3e02fe27fb53b3038366f887463d1e137812c1a20f74797d6b71fbfb9d06d8d5",
+      "0x154a018cb057b2a76eb643bcf4ff145f5aee249e89ea89aff643dbd297e4930e"
+    ]
+  },
+  "quakes": [
+    {
+      "id": "us7000u93a",
+      "mag": 4.7,
+      "place": "Southwest Indian Ridge",
+      "time": 1798506494392,
+      "lat": -31.2929,
+      "lon": 58.3322,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u94w",
+      "mag": 5,
+      "place": "southern Mid-Atlantic Ridge",
+      "time": 1798519577367,
+      "lat": -14.2084,
+      "lon": -13.7961,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u96g",
+      "mag": 4.6,
+      "place": "6 km NNW of Cepitá, Colombia",
+      "time": 1798534221234,
+      "lat": 6.8046,
+      "lon": -72.9947,
+      "depth_km": 142.952
+    },
+    {
+      "id": "us7000u96k",
+      "mag": 4.6,
+      "place": "167 km SSW of Severo-Kuril’sk, Russia",
+      "time": 1798534751106,
+      "lat": 49.2113,
+      "lon": 155.5883,
+      "depth_km": 35
+    },
+    {
+      "id": "us7000u97g",
+      "mag": 5.3,
+      "place": "48 km E of ‘Ohonua, Tonga",
+      "time": 1798550261976,
+      "lat": -21.3759,
+      "lon": -174.4942,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u97x",
+      "mag": 4.5,
+      "place": "Bonin Islands, Japan region",
+      "time": 1798560216896,
+      "lat": 27.4162,
+      "lon": 142.87,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u983",
+      "mag": 5,
+      "place": "103 km W of Lata, Solomon Islands",
+      "time": 1798563713715,
+      "lat": -10.6589,
+      "lon": 164.8563,
+      "depth_km": 77.242
+    },
+    {
+      "id": "us7000u99t",
+      "mag": 4.9,
+      "place": "South Sandwich Islands region",
+      "time": 1798585964433,
+      "lat": -60.7182,
+      "lon": -25.9346,
+      "depth_km": 10
+    }
+  ],
+  "kp": [
+    2.0,
+    3.67,
+    4.0,
+    1.67,
+    2.33,
+    3.0,
+    3.0,
+    4.0
+  ],
+  "base": {
+    "first_block": 76560122,
+    "last_block": 76992121,
+    "sampled_blocks": 600
+  }
+}
