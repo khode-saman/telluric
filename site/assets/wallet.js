@@ -1,5 +1,6 @@
 import { $, el, brief, long, load } from "./lib.js";
 import { omen } from "./omen.js";
+import { outcome } from "./answers.js";
 import { whatif } from "./whatif-panel.js";
 import { NEED, SHARE, judge } from "./whatif.js";
 import { connect, resume, forget, explain } from "./chain.js";
@@ -238,13 +239,13 @@ async function start(known) {
     const w = await read(account.toLowerCase());
     w.address = account;
     const whole = Boolean(w.ranks);
-    let short = "";
+    let short = "", v;
     if (whole) {
       const data = essence(w), ready = w.price && w.contracts != null;
       const lines = ready ? judge({ active: w.rhythm.active, gas: w.fee * w.price, contracts: w.contracts, age: (Date.now() - Date.parse(w.first)) / (365.25 * DAY * 1000), held: w.held }) : [];
       data.points = lines.reduce((n, l) => n + l.got, 0);
       if (ready && data.points < NEED) short = String(data.points);
-      let v, redraw;
+      let redraw;
       const choose = (part) => {
         data.part = part;
         v = appraise({ ...data, who: brief(account) }, w.ranks);
@@ -265,7 +266,12 @@ async function start(known) {
     $("result").hidden = false;
     load().then((data) => {
       // An address that was only looked up cannot sign, so the question asks for a wallet when it is answered.
-      const question = omen($("omen"), { data, join: () => (me.provider ? me : connect()), onward: "/play" });
+      const question = omen($("omen"), { data, join: () => (me.provider ? me : connect()), onward: "/play",
+        result: () => (whole ? { account, who: brief(account), note: outcome(v), says: v.drop ? `${int(v.drop.amount)} of 1 billion imaginary tokens` : `Magnitude ${v.magnitude.toFixed(1)}: ${v.level}` } : null),
+        state: (signed) => { $("stamp").disabled = signed; $("stamp").textContent = signed ? "Signed today" : "Save my result on Base"; },
+      });
+      $("stamp").hidden = false;
+      $("stamp").onclick = question.save;
       if (me.provider) return question.show(me);
     }).catch(() => { $("omen").hidden = true; });
     details(w);

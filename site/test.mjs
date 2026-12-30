@@ -42,10 +42,12 @@ for (const f of readdirSync(new URL("data/days", root), { recursive: true }).fil
 console.log("drawings ok");
 
 // Tomorrow's question: a quake settles it at once, silence only after the day is over.
-import { DAY, verdict, note } from "./assets/answers.js";
+import { DAY, outcome, verdict, note } from "./assets/answers.js";
 assert.equal(note(20817, true), "M6+ on 2026-12-30: yes ");
 for (const [yes, quake, hours, want] of [[true, true, 5, "right"], [false, true, 5, "wrong"], [true, false, 24.5, "open"], [false, false, 24.5, "open"], [true, false, 26, "wrong"], [false, false, 26, "right"]])
   assert.equal(verdict(yes, quake, 20817, 20817 * DAY + hours * 3600000), want);
+assert.equal(outcome({ drop: { amount: 31, share: 12 } }), "what if Base had a token: 31 of 1000000000, with 12% shared (a game) ");
+assert.equal(outcome({ drop: null, magnitude: 4.84 }), "magnitude 4.8 (a game) ");
 console.log("answers ok");
 
 // The imaginary share-out: more never means less, short links survive, junk does not.

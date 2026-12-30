@@ -12,8 +12,12 @@ const name = (d) => new Date(d * DAY).toLocaleDateString("en-GB", { day: "numeri
 /** When a UTC day's answer is certain, on the visitor's own clock. */
 const known = (d) => new Date((d + 1) * DAY + 3600000).toLocaleString("en-GB", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 
-/** `join` returns the connected wallet, opening the wallet window if needed. `done` runs after a signature. */
-export function omen(box, { data, join, done = () => {}, onward }) {
+/**
+ * `join` returns the connected wallet, opening the wallet window if needed. `done` runs after a signature.
+ * `result` gives { account, note, says } when the page shows a wallet's result: it is signed along with the answer, but
+ * only by that wallet. `state` hears whether today is already signed.
+ */
+export function omen(box, { data, join, done = () => {}, onward, result = () => null, state = () => {} }) {
   let me = null, signed = false, busy = false, all = {};
   try { all = JSON.parse(localStorage.getItem(STORE)) ?? {}; } catch { /* storage blocked: answers last until the tab closes */ }
   const keep = () => { try { localStorage.setItem(STORE, JSON.stringify(all)); } catch { /* as above */ } };
@@ -24,6 +28,7 @@ export function omen(box, { data, join, done = () => {}, onward }) {
 
   function draw() {
     const day = today() + 1, answer = mine()[day];
+    state(signed);
     if (signed && answer != null) {
       left.replaceChildren(el("h2", {}, `You said ${answer ? "yes" : "no"}.`),
         el("p", {}, `If an earthquake of magnitude ${BIG} or more hits anywhere on ${name(day)}, ${answer ? "you are right" : "you are wrong"}. Come back after ${known(day)}, your time, to see.`),
@@ -37,25 +42,59 @@ export function omen(box, { data, join, done = () => {}, onward }) {
       el("p", { className: "omen-fine" }, signed ? "You have already signed today's diary. The next question opens at midnight UTC." : "Your answer is signed into today's diary on Base, where anyone can read it. You only pay Base's network fee, usually well under a cent."));
   }
 
-  async function send(day, yes) {
-    if (busy) return;
+  /** Signs today's diary. `yes` is null when only the result is saved. Returns the transaction, or why there is none. */
+  async function send(day, yes, saving = false) {
+    if (busy) return {};
     busy = true; draw();
     status.textContent = "Confirm in your wallet…";
     let kept = false;
     try {
       if (!me) { me = await join(); await look(); }
-      if (signed) throw new Error("You have already signed today.");
+      const own = result(), same = own?.account === me.account;
+      if (saving && !same) { me = null; throw new Error(`These are the results of ${own.who}, and you connected a different wallet. Connect that one, or check your own address first.`); }
+      if (signed) throw new Error("This wallet has already signed today. The next chance is after midnight UTC.");
       if (day !== today() + 1) throw new Error("A new day has begun. Please answer again.");
-      mine()[day] = yes; keep(); kept = true; // saved first, in case the page is closed while Base confirms
-      await write(me, { address: data.contracts.addresses.DailyCheckIn, abi: ABI, functionName: "checkIn", note: toHex(note(day, yes)), suffix: suffixOf(data.builderCode) });
+      if (yes !== null) { mine()[day] = yes; keep(); kept = true; } // saved first, in case the page is closed while Base confirms
+      const hash = await write(me, { address: data.contracts.addresses.DailyCheckIn, abi: ABI, functionName: "checkIn", note: toHex((yes === null ? "" : note(day, yes)) + (same ? own.note : "")), suffix: suffixOf(data.builderCode) });
       signed = true;
       status.textContent = "Signed on Base.";
       done();
+      return { hash };
     } catch (e) {
       if (kept) { delete mine()[day]; keep(); }
       status.textContent = explain(e);
+      return { trouble: status.textContent };
+    } finally { busy = false; draw(); }
+  }
+
+  /** The window behind "Save my result on Base". */
+  function save() {
+    const day = today() + 1, body = el("div", { className: "stamp" }), close = () => dialog.close();
+    const dialog = el("dialog", { className: "connect" }, el("div", { className: "crest" }, el("h2", { id: "stamp-title" }, "Save it on Base"), el("button", { type: "button", className: "shut", ariaLabel: "Close", onclick: close }, "×")), body);
+    dialog.setAttribute("aria-labelledby", "stamp-title");
+    dialog.onclose = () => dialog.remove();
+    dialog.onclick = (e) => { if (e.target === dialog) close(); };
+    const pick = (label, yes, look) => el("button", { type: "button", className: look, onclick: () => go(yes) }, label);
+    function ask(trouble) {
+      body.replaceChildren(...(trouble ? [el("p", { className: "trouble", role: "alert" }, trouble)] : []),
+        el("strong", {}, result().says),
+        el("p", {}, "This goes into today's public diary, with your address and the date. One question can go with it:"),
+        el("h3", {}, `Will an earthquake of magnitude ${BIG} or more hit anywhere on ${name(day)} (UTC)?`),
+        el("div", { className: "row" }, pick("Yes", true, "big"), pick("No", false, "big")),
+        pick("Save without answering", null, "plain"),
+        el("p", { className: "fine" }, "This is only a record: there is no token and nothing to claim. You pay just Base's network fee, usually well under a cent. One signature a day for each wallet."));
     }
-    busy = false; draw();
+    async function go(yes) {
+      body.replaceChildren(el("p", { role: "status" }, "Confirm in your wallet, then wait a few seconds…"));
+      const { hash, trouble } = await send(day, yes, true);
+      if (!hash) return ask(trouble || "Nothing was saved. Pick an option to try again.");
+      body.replaceChildren(el("strong", { role: "status" }, "Saved on Base."),
+        el("p", {}, yes === null ? "Come back tomorrow to answer the next earthquake question." : `You said ${yes ? "yes" : "no"}. Come back after ${known(day)}, your time, to see if you were right.`),
+        el("div", { className: "row" }, el("a", { className: "button", target: "_blank", rel: "noopener", href: `https://basescan.org/tx/${hash}` }, "See it on BaseScan"), el("button", { type: "button", onclick: close }, "Done")));
+    }
+    ask();
+    document.body.append(dialog);
+    dialog.showModal();
   }
 
   async function look() {
@@ -77,6 +116,7 @@ export function omen(box, { data, join, done = () => {}, onward }) {
   draw();
   setInterval(() => { if (!busy && me) look().then(draw).catch(() => {}); }, 60000);
   return {
+    save,
     async show(who) {
       me = who;
       try { await look(); } catch { /* the network is slow; signing checks again */ }
