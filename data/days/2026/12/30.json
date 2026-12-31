@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-30",
+  "day": 20817,
+  "root": "0x30cf0fc624ae71faf5553fb50e63baf364cbade2fdbf5a3e57713b4852715b60",
+  "metrics": {
+    "QUAKE_COUNT": 11,
+    "QUAKE_MAX_MAG": 600,
+    "KP_MAX": 433,
+    "KP_MEAN": 346,
+    "BASE_TX": 12372,
+    "BASE_LOAD": 1172,
+    "BASE_FEE": 5000,
+    "BASE_FEE_PEAK": 132056
+  },
+  "proofs": {
+    "BASE_FEE": [
+      "0x878baf9d81cb9480b807b93fe7ebea86aea7b3a44c4ec7bbf3bf014e4546aafc",
+      "0xc80e05c2a1ae6cb4fd595e5dd4197bf73b0e73cbef802d554e22be422ed09e95",
+      "0x9f43600c30c341481b4125a39fcfb9861c139114fa1f5754a22325c863a5f956"
+    ],
+    "BASE_FEE_PEAK": [
+      "0x579268905b85ab22ecd0d7114c908bd0c021aa122e81b23521e4468ce73a483d",
+      "0xc80e05c2a1ae6cb4fd595e5dd4197bf73b0e73cbef802d554e22be422ed09e95",
+      "0x9f43600c30c341481b4125a39fcfb9861c139114fa1f5754a22325c863a5f956"
+    ],
+    "BASE_LOAD": [
+      "0xe21cad186ec6e98288a3e16194f9d0df61753c190d4f7f8c04714deedb9aae08",
+      "0xe4b3fe36bb008159cacf38efc6b12d98aeba692de4c00c024a823467c9539c16",
+      "0x9f43600c30c341481b4125a39fcfb9861c139114fa1f5754a22325c863a5f956"
+    ],
+    "BASE_TX": [
+      "0x9809e5be860ee471d2ca805a04841be0f2009974b4d4bdb12f9101e9a1e085e8",
+      "0xe4b3fe36bb008159cacf38efc6b12d98aeba692de4c00c024a823467c9539c16",
+      "0x9f43600c30c341481b4125a39fcfb9861c139114fa1f5754a22325c863a5f956"
+    ],
+    "KP_MAX": [
+      "0xa1a933b3e62512c7fede71ba17b5e42ac801044f0a72b1920b73cd9121e79968",
+      "0xd74dc9274e23886602c9ad277b169504caae3855b386db90ded4199fa190cfaf",
+      "0xac40ad9318c652278ebe4ff33590b94611aa8fffb180c4b6e77a71e0c568a117"
+    ],
+    "KP_MEAN": [
+      "0xe6094b6c72f997f89a051ec2bc9cea0ec31313b98a6d408792928b08bb8af305",
+      "0xd74dc9274e23886602c9ad277b169504caae3855b386db90ded4199fa190cfaf",
+      "0xac40ad9318c652278ebe4ff33590b94611aa8fffb180c4b6e77a71e0c568a117"
+    ],
+    "QUAKE_COUNT": [
+      "0x35b6392362c697732664230b8117c5970d60553ac27d2d4e8c87998bb022a27e",
+      "0x99440ddfa7ff72262d724875f1a0f3c2adead732cbb6d4978453499f6224d15d",
+      "0xac40ad9318c652278ebe4ff33590b94611aa8fffb180c4b6e77a71e0c568a117"
+    ],
+    "QUAKE_MAX_MAG": [
+      "0x98d7727823325913194d2bb621864cec169f389405eb88a02e114b5e6938ef3f",
+      "0x99440ddfa7ff72262d724875f1a0f3c2adead732cbb6d4978453499f6224d15d",
+      "0xac40ad9318c652278ebe4ff33590b94611aa8fffb180c4b6e77a71e0c568a117"
+    ]
+  },
+  "quakes": [
+    {
+      "id": "us7000u9ah",
+      "mag": 5.1,
+      "place": "13 km SSE of Aomori, Japan",
+      "time": 1798596849215,
+      "lat": 40.7188,
+      "lon": 140.8193,
+      "depth_km": 10.321
+    },
+    {
+      "id": "us7000u9an",
+      "mag": 5,
+      "place": "West Chile Rise",
+      "time": 1798602490847,
+      "lat": -40.9735,
+      "lon": -86.1878,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u9ay",
+      "mag": 5.1,
+      "place": "88 km S of Lata, Solomon Islands",
+      "time": 1798604567732,
+      "lat": -11.523,
+      "lon": 165.6935,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u9d2",
+      "mag": 6,
+      "place": "50 km WNW of San Antonio de los Cobres, Argentina",
+      "time": 1798636121538,
+      "lat": -23.9806,
+      "lon": -66.7402,
+      "depth_km": 186.875
+    },
+    {
+      "id": "us7000u9d9",
+      "mag": 4.6,
+      "place": "11 km N of Cortes, Philippines",
+      "time": 1798639867320,
+      "lat": 9.3879,
+      "lon": 126.1867,
+      "depth_km": 78.414
+    },
+    {
+      "id": "us7000u9df",
+      "mag": 4.6,
+      "place": "28 km S of Palaióchora, Greece",
+      "time": 1798644418186,
+      "lat": 34.9781,
+      "lon": 23.6644,
+      "depth_km": 52.553
+    },
+    {
+      "id": "us7000u9ec",
+      "mag": 4.8,
+      "place": "232 km ENE of Neiafu, Tonga",
+      "time": 1798654982959,
+      "lat": -17.577,
+      "lon": -172.0961,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u9ey",
+      "mag": 5.1,
+      "place": "South Indian Ocean",
+      "time": 1798660610098,
+      "lat": -12.6749,
+      "lon": 88.2862,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u9f6",
+      "mag": 5.4,
+      "place": "62 km NNE of Hihifo, Tonga",
+      "time": 1798662318091,
+      "lat": -15.3972,
+      "lon": -173.6792,
+      "depth_km": 105.919
+    },
+    {
+      "id": "us7000u9fb",
+      "mag": 4.5,
+      "place": "5 km N of Ahuehuepan, Mexico",
+      "time": 1798663306170,
+      "lat": 18.0594,
+      "lon": -99.496,
+      "depth_km": 72.831
+    },
+    {
+      "id": "us7000u9fv",
+      "mag": 4.6,
+      "place": "central Mid-Atlantic Ridge",
+      "time": 1798665899949,
+      "lat": -0.1716,
+      "lon": -18.1903,
+      "depth_km": 10
+    }
+  ],
+  "kp": [
+    4.33,
+    3.33,
+    3.33,
+    4.0,
+    3.0,
+    3.67,
+    3.33,
+    2.67
+  ],
+  "base": {
+    "first_block": 76992122,
+    "last_block": 77424121,
+    "sampled_blocks": 600
+  }
+}
