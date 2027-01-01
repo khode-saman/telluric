@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-31",
+  "day": 20818,
+  "root": "0x036d8bf406eb3fa0f83b7d52bda97af98770e65a1bd25895cb1b59e6a4bd7746",
+  "metrics": {
+    "QUAKE_COUNT": 8,
+    "QUAKE_MAX_MAG": 600,
+    "KP_MAX": 367,
+    "KP_MEAN": 304,
+    "BASE_TX": 12061,
+    "BASE_LOAD": 1312,
+    "BASE_FEE": 5000,
+    "BASE_FEE_PEAK": 9545
+  },
+  "proofs": {
+    "BASE_FEE": [
+      "0x4176e08429909be1eb5acc57116d4bdca6a210fc040193bf9090bfb7242c5b0b",
+      "0x81fde61c46c940cde4f0507163b62dabac7f112485d281bb5bb6abfc2dbdd32d",
+      "0xb7b4442913ae9ea961168f0c88cc41de84d26fe34bf830c2af31cabd1a81c7da"
+    ],
+    "BASE_FEE_PEAK": [
+      "0x8636a325c6e399985e81e7e91daeabcb2e78e6a2be085472f8fa3b4224fecfc0",
+      "0x81fde61c46c940cde4f0507163b62dabac7f112485d281bb5bb6abfc2dbdd32d",
+      "0xb7b4442913ae9ea961168f0c88cc41de84d26fe34bf830c2af31cabd1a81c7da"
+    ],
+    "BASE_LOAD": [
+      "0xecfe0e46776bec28f2bfe96b02f361b1b7ca62de4541c8e7af761eceb1274ca5",
+      "0x9b29746bcb75ccc536b4d1f2a656c3bcc25c0770c15129f217d3b5ee2baa33f8",
+      "0xb7b4442913ae9ea961168f0c88cc41de84d26fe34bf830c2af31cabd1a81c7da"
+    ],
+    "BASE_TX": [
+      "0xafa7eabea1e107e392853752f5a68a576861205be0a50171a6f3d31a1f310d4a",
+      "0x9b29746bcb75ccc536b4d1f2a656c3bcc25c0770c15129f217d3b5ee2baa33f8",
+      "0xb7b4442913ae9ea961168f0c88cc41de84d26fe34bf830c2af31cabd1a81c7da"
+    ],
+    "KP_MAX": [
+      "0x166266ce97c61f079ac9ead9b06bfd48c20e37c5904fdca6d3cf22f8d88ebef6",
+      "0x7fb31084f6f81f18e5026d856a023f41dec10f5bffbd26fc3f7f826ae3e6aff5",
+      "0xab64194768c37784fad3cbc41a00ec0c4abe2ca95cee0e0bf746d1c130bfc1c8"
+    ],
+    "KP_MEAN": [
+      "0x4f47b31cae8128a7554ab1a9b861b48f789c738110c810bde8965850ff31cedf",
+      "0x7fb31084f6f81f18e5026d856a023f41dec10f5bffbd26fc3f7f826ae3e6aff5",
+      "0xab64194768c37784fad3cbc41a00ec0c4abe2ca95cee0e0bf746d1c130bfc1c8"
+    ],
+    "QUAKE_COUNT": [
+      "0x268e710519915ab3a00f3d1e64a2240365d22c6c9d781976dd2ae835f7d0866d",
+      "0x6e34c8c2af42b9403d23c986ddee4ad6fe86809a7e8d419e315dbce49d232fb6",
+      "0xab64194768c37784fad3cbc41a00ec0c4abe2ca95cee0e0bf746d1c130bfc1c8"
+    ],
+    "QUAKE_MAX_MAG": [
+      "0xace5d48162e183b90b2844c4947d3801f4c87d2628db9907d69c9e11bcd042ae",
+      "0x6e34c8c2af42b9403d23c986ddee4ad6fe86809a7e8d419e315dbce49d232fb6",
+      "0xab64194768c37784fad3cbc41a00ec0c4abe2ca95cee0e0bf746d1c130bfc1c8"
+    ]
+  },
+  "quakes": [
+    {
+      "id": "us7000u9hn",
+      "mag": 4.6,
+      "place": "273 km E of Levuka, Fiji",
+      "time": 1798677372002,
+      "lat": -17.9585,
+      "lon": -178.1052,
+      "depth_km": 626.047
+    },
+    {
+      "id": "us7000u9hu",
+      "mag": 4.5,
+      "place": "Southwest Indian Ridge",
+      "time": 1798682764773,
+      "lat": -31.2906,
+      "lon": 58.3831,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u9hv",
+      "mag": 6,
+      "place": "144 km S of Boyolangu, Indonesia",
+      "time": 1798683420127,
+      "lat": -9.4194,
+      "lon": 111.8264,
+      "depth_km": 67
+    },
+    {
+      "id": "us7000u9jb",
+      "mag": 4.6,
+      "place": "15 km SSW of Methóni, Greece",
+      "time": 1798692578826,
+      "lat": 36.693,
+      "lon": 21.6329,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u9k0",
+      "mag": 4.7,
+      "place": "23 km ESE of Flor de Cacao, Mexico",
+      "time": 1798699459787,
+      "lat": 16.0463,
+      "lon": -90.2528,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u9kz",
+      "mag": 5.1,
+      "place": "248 km ESE of Biak, Indonesia",
+      "time": 1798717024620,
+      "lat": -2.1748,
+      "lon": 138.0829,
+      "depth_km": 25.572
+    },
+    {
+      "id": "us7000u9l8",
+      "mag": 4.7,
+      "place": "73 km SW of Lixoúri, Greece",
+      "time": 1798722165928,
+      "lat": 37.7929,
+      "lon": 19.781,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u9p8",
+      "mag": 4.8,
+      "place": "92 km SSE of Lakatoro, Vanuatu",
+      "time": 1798757262370,
+      "lat": -16.8127,
+      "lon": 167.8677,
+      "depth_km": 72.812
+    }
+  ],
+  "kp": [
+    3.33,
+    3.33,
+    2.33,
+    3.67,
+    2.67,
+    3.67,
+    3.0,
+    2.33
+  ],
+  "base": {
+    "first_block": 77424122,
+    "last_block": 77856121,
+    "sampled_blocks": 600
+  }
+}
