@@ -1,147 +1,183 @@
 {
-  "date": "2026-12-31",
-  "day": 20818,
-  "root": "0x036d8bf406eb3fa0f83b7d52bda97af98770e65a1bd25895cb1b59e6a4bd7746",
+  "date": "2027-01-01",
+  "day": 20819,
+  "root": "0x122b87ecea71ff5c3534f5b088dc28d9203f98b7e7f3b76447e4c6f0f2fe116e",
   "metrics": {
-    "QUAKE_COUNT": 8,
-    "QUAKE_MAX_MAG": 600,
-    "KP_MAX": 367,
-    "KP_MEAN": 304,
-    "BASE_TX": 12061,
-    "BASE_LOAD": 1312,
+    "QUAKE_COUNT": 12,
+    "QUAKE_MAX_MAG": 540,
+    "KP_MAX": 400,
+    "KP_MEAN": 283,
+    "BASE_TX": 10150,
+    "BASE_LOAD": 1141,
     "BASE_FEE": 5000,
-    "BASE_FEE_PEAK": 9545
+    "BASE_FEE_PEAK": 10023
   },
   "proofs": {
     "BASE_FEE": [
-      "0x4176e08429909be1eb5acc57116d4bdca6a210fc040193bf9090bfb7242c5b0b",
-      "0x81fde61c46c940cde4f0507163b62dabac7f112485d281bb5bb6abfc2dbdd32d",
-      "0xb7b4442913ae9ea961168f0c88cc41de84d26fe34bf830c2af31cabd1a81c7da"
+      "0x4dab3636ea6dbd34064a7bd849a367ed3b45b54de7c7166f715da40ce767d9bd",
+      "0x139ff1733313b88fc028593e05df65eb50a7e22b81b5332d35ad6939f6e8e9f8",
+      "0x7a6a4f06b35c6c36f3fe3b6b341cd5af83fcbdd6da888fc5d4546a486bc965f9"
     ],
     "BASE_FEE_PEAK": [
-      "0x8636a325c6e399985e81e7e91daeabcb2e78e6a2be085472f8fa3b4224fecfc0",
-      "0x81fde61c46c940cde4f0507163b62dabac7f112485d281bb5bb6abfc2dbdd32d",
-      "0xb7b4442913ae9ea961168f0c88cc41de84d26fe34bf830c2af31cabd1a81c7da"
+      "0xd36e32ed3168fcaa5124cf38a82c4da3f81deacacdb850ac61c8686719e26568",
+      "0x139ff1733313b88fc028593e05df65eb50a7e22b81b5332d35ad6939f6e8e9f8",
+      "0x7a6a4f06b35c6c36f3fe3b6b341cd5af83fcbdd6da888fc5d4546a486bc965f9"
     ],
     "BASE_LOAD": [
-      "0xecfe0e46776bec28f2bfe96b02f361b1b7ca62de4541c8e7af761eceb1274ca5",
-      "0x9b29746bcb75ccc536b4d1f2a656c3bcc25c0770c15129f217d3b5ee2baa33f8",
-      "0xb7b4442913ae9ea961168f0c88cc41de84d26fe34bf830c2af31cabd1a81c7da"
+      "0x192e64a1443753ed34170dd2d919bf5e17ed987cf6ac81ced8ff8dcbcaca393b",
+      "0x3869da847f2cbad9fa511bbffe34be4bbef316a4f5ee228548c1cbdba3832c8f",
+      "0x7a6a4f06b35c6c36f3fe3b6b341cd5af83fcbdd6da888fc5d4546a486bc965f9"
     ],
     "BASE_TX": [
-      "0xafa7eabea1e107e392853752f5a68a576861205be0a50171a6f3d31a1f310d4a",
-      "0x9b29746bcb75ccc536b4d1f2a656c3bcc25c0770c15129f217d3b5ee2baa33f8",
-      "0xb7b4442913ae9ea961168f0c88cc41de84d26fe34bf830c2af31cabd1a81c7da"
+      "0xc5620b403d24a546603db10dad5f7ee8db6c4a6d97b6f651e85688d7b453fd1e",
+      "0x3869da847f2cbad9fa511bbffe34be4bbef316a4f5ee228548c1cbdba3832c8f",
+      "0x7a6a4f06b35c6c36f3fe3b6b341cd5af83fcbdd6da888fc5d4546a486bc965f9"
     ],
     "KP_MAX": [
-      "0x166266ce97c61f079ac9ead9b06bfd48c20e37c5904fdca6d3cf22f8d88ebef6",
-      "0x7fb31084f6f81f18e5026d856a023f41dec10f5bffbd26fc3f7f826ae3e6aff5",
-      "0xab64194768c37784fad3cbc41a00ec0c4abe2ca95cee0e0bf746d1c130bfc1c8"
+      "0xafafe6e917771994a72d3ed0d9f62cf91d34275252a8605f64ece60757ac0fab",
+      "0xe7c3825ba45675a4b260e344c391638689bf98b9b30a29555e0c30085b21aadf",
+      "0x3db83b83a90f8ec9d1331b9a04ca4d849a3321701028dbb643eea2297a7d563e"
     ],
     "KP_MEAN": [
-      "0x4f47b31cae8128a7554ab1a9b861b48f789c738110c810bde8965850ff31cedf",
-      "0x7fb31084f6f81f18e5026d856a023f41dec10f5bffbd26fc3f7f826ae3e6aff5",
-      "0xab64194768c37784fad3cbc41a00ec0c4abe2ca95cee0e0bf746d1c130bfc1c8"
+      "0x2046de4502c795b7143198fb73515ee3a1c7faa7f0502c75cb5c7f0898b86b41",
+      "0xe7c3825ba45675a4b260e344c391638689bf98b9b30a29555e0c30085b21aadf",
+      "0x3db83b83a90f8ec9d1331b9a04ca4d849a3321701028dbb643eea2297a7d563e"
     ],
     "QUAKE_COUNT": [
-      "0x268e710519915ab3a00f3d1e64a2240365d22c6c9d781976dd2ae835f7d0866d",
-      "0x6e34c8c2af42b9403d23c986ddee4ad6fe86809a7e8d419e315dbce49d232fb6",
-      "0xab64194768c37784fad3cbc41a00ec0c4abe2ca95cee0e0bf746d1c130bfc1c8"
+      "0xfa13aea76515c4a72ddf1977ee8281f989d4f17e010c684bc2464b7f630151ae",
+      "0x29e04ab373fa270572119ffe9eb0b16df74d7288cdd4058c1189acd70645d7ea",
+      "0x3db83b83a90f8ec9d1331b9a04ca4d849a3321701028dbb643eea2297a7d563e"
     ],
     "QUAKE_MAX_MAG": [
-      "0xace5d48162e183b90b2844c4947d3801f4c87d2628db9907d69c9e11bcd042ae",
-      "0x6e34c8c2af42b9403d23c986ddee4ad6fe86809a7e8d419e315dbce49d232fb6",
-      "0xab64194768c37784fad3cbc41a00ec0c4abe2ca95cee0e0bf746d1c130bfc1c8"
+      "0xa6a6e3b107664eed26961dcdb2aecedc208a309f2a0845e087c70f8ccf2fce39",
+      "0x29e04ab373fa270572119ffe9eb0b16df74d7288cdd4058c1189acd70645d7ea",
+      "0x3db83b83a90f8ec9d1331b9a04ca4d849a3321701028dbb643eea2297a7d563e"
     ]
   },
   "quakes": [
     {
-      "id": "us7000u9hn",
-      "mag": 4.6,
-      "place": "273 km E of Levuka, Fiji",
-      "time": 1798677372002,
-      "lat": -17.9585,
-      "lon": -178.1052,
-      "depth_km": 626.047
-    },
-    {
-      "id": "us7000u9hu",
-      "mag": 4.5,
-      "place": "Southwest Indian Ridge",
-      "time": 1798682764773,
-      "lat": -31.2906,
-      "lon": 58.3831,
-      "depth_km": 10
-    },
-    {
-      "id": "us7000u9hv",
-      "mag": 6,
-      "place": "144 km S of Boyolangu, Indonesia",
-      "time": 1798683420127,
-      "lat": -9.4194,
-      "lon": 111.8264,
-      "depth_km": 67
-    },
-    {
-      "id": "us7000u9jb",
-      "mag": 4.6,
-      "place": "15 km SSW of Methóni, Greece",
-      "time": 1798692578826,
-      "lat": 36.693,
-      "lon": 21.6329,
-      "depth_km": 10
-    },
-    {
-      "id": "us7000u9k0",
-      "mag": 4.7,
-      "place": "23 km ESE of Flor de Cacao, Mexico",
-      "time": 1798699459787,
-      "lat": 16.0463,
-      "lon": -90.2528,
-      "depth_km": 10
-    },
-    {
-      "id": "us7000u9kz",
+      "id": "us7000u9qg",
       "mag": 5.1,
-      "place": "248 km ESE of Biak, Indonesia",
-      "time": 1798717024620,
-      "lat": -2.1748,
-      "lon": 138.0829,
-      "depth_km": 25.572
-    },
-    {
-      "id": "us7000u9l8",
-      "mag": 4.7,
-      "place": "73 km SW of Lixoúri, Greece",
-      "time": 1798722165928,
-      "lat": 37.7929,
-      "lon": 19.781,
+      "place": "Macquarie Island region",
+      "time": 1798785889406,
+      "lat": -57.3748,
+      "lon": 157.412,
       "depth_km": 10
     },
     {
-      "id": "us7000u9p8",
-      "mag": 4.8,
-      "place": "92 km SSE of Lakatoro, Vanuatu",
-      "time": 1798757262370,
-      "lat": -16.8127,
-      "lon": 167.8677,
-      "depth_km": 72.812
+      "id": "us7000u9qi",
+      "mag": 5,
+      "place": "southeast of the Loyalty Islands",
+      "time": 1798786455215,
+      "lat": -22.9587,
+      "lon": 172.7618,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u9qv",
+      "mag": 4.5,
+      "place": "297 km ESE of Katobu, Indonesia",
+      "time": 1798790221222,
+      "lat": -5.5896,
+      "lon": 125.3039,
+      "depth_km": 9.654
+    },
+    {
+      "id": "us7000u9qy",
+      "mag": 4.6,
+      "place": "257 km WNW of Houma, Tonga",
+      "time": 1798791712777,
+      "lat": -20.3165,
+      "lon": -177.6007,
+      "depth_km": 483.218
+    },
+    {
+      "id": "us7000u9si",
+      "mag": 4.5,
+      "place": "south of the Fiji Islands",
+      "time": 1798825149120,
+      "lat": -23.5374,
+      "lon": 179.9625,
+      "depth_km": 543.112
+    },
+    {
+      "id": "us7000u9sx",
+      "mag": 4.5,
+      "place": "92 km SE of Vilyuchinsk, Russia",
+      "time": 1798832621417,
+      "lat": 52.2598,
+      "lon": 159.2178,
+      "depth_km": 74.549
+    },
+    {
+      "id": "us7000u9sy",
+      "mag": 4.5,
+      "place": "9 km N of Coihueco, Chile",
+      "time": 1798833314614,
+      "lat": -36.5458,
+      "lon": -71.8433,
+      "depth_km": 82.156
+    },
+    {
+      "id": "us7000u9t0",
+      "mag": 5.2,
+      "place": "117 km SSE of Pangai, Tonga",
+      "time": 1798835732406,
+      "lat": -20.7776,
+      "lon": -173.8909,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u9t8",
+      "mag": 4.5,
+      "place": "8 km SSE of Piedecuesta, Colombia",
+      "time": 1798838211422,
+      "lat": 6.9137,
+      "lon": -73.0178,
+      "depth_km": 142.272
+    },
+    {
+      "id": "us7000u9td",
+      "mag": 4.9,
+      "place": "202 km NW of Oula Xiuma, China",
+      "time": 1798840072440,
+      "lat": 35.4575,
+      "lon": 99.4624,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u9tn",
+      "mag": 5.4,
+      "place": "80 km WNW of Kirakira, Solomon Islands",
+      "time": 1798843413385,
+      "lat": -10.2383,
+      "lon": 161.2215,
+      "depth_km": 48.88
+    },
+    {
+      "id": "us7000u9tz",
+      "mag": 4.9,
+      "place": "19 km NNE of Nanxi, China",
+      "time": 1798847111201,
+      "lat": 28.9925,
+      "lon": 105.0858,
+      "depth_km": 10
     }
   ],
   "kp": [
-    3.33,
-    3.33,
-    2.33,
-    3.67,
     2.67,
-    3.67,
-    3.0,
-    2.33
+    2.67,
+    2.67,
+    2.0,
+    2.0,
+    3.33,
+    4.0,
+    3.33
   ],
   "base": {
-    "first_block": 77424122,
-    "last_block": 77856121,
+    "first_block": 77856122,
+    "last_block": 78288121,
     "sampled_blocks": 600
   },
-  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"hsl(256,45%,12%)\"/><ellipse cx=\"200\" cy=\"200\" rx=\"139\" ry=\"116\" transform=\"rotate(82 200 200)\" fill=\"none\" stroke=\"hsl(312,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"124\" ry=\"86\" transform=\"rotate(128 200 200)\" fill=\"none\" stroke=\"hsl(274,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"62\" ry=\"102\" transform=\"rotate(23 200 200)\" fill=\"none\" stroke=\"hsl(263,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"120\" ry=\"53\" transform=\"rotate(112 200 200)\" fill=\"none\" stroke=\"hsl(307,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"64\" ry=\"148\" transform=\"rotate(33 200 200)\" fill=\"none\" stroke=\"hsl(307,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"126\" ry=\"133\" transform=\"rotate(21 200 200)\" fill=\"none\" stroke=\"hsl(309,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"94\" ry=\"85\" transform=\"rotate(54 200 200)\" fill=\"none\" stroke=\"hsl(315,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"144\" ry=\"67\" transform=\"rotate(165 200 200)\" fill=\"none\" stroke=\"hsl(309,80%,65%)\" stroke-opacity=\".5\"/><rect x=\"194\" y=\"8\" width=\"12\" height=\"12\" fill=\"#00f\" stroke=\"#fff\" transform=\"rotate(0 200 200)\"/><rect x=\"194\" y=\"8\" width=\"12\" height=\"12\" fill=\"#00f\" stroke=\"#fff\" transform=\"rotate(180 200 200)\"/><circle cx=\"200\" cy=\"200\" r=\"40\" fill=\"hsl(76,90%,60%)\"/></svg>"
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"hsl(260,45%,12%)\"/><ellipse cx=\"200\" cy=\"200\" rx=\"123\" ry=\"98\" transform=\"rotate(46 200 200)\" fill=\"none\" stroke=\"hsl(291,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"174\" ry=\"79\" transform=\"rotate(53 200 200)\" fill=\"none\" stroke=\"hsl(317,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"124\" ry=\"31\" transform=\"rotate(150 200 200)\" fill=\"none\" stroke=\"hsl(276,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"136\" ry=\"53\" transform=\"rotate(149 200 200)\" fill=\"none\" stroke=\"hsl(268,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"121\" ry=\"36\" transform=\"rotate(45 200 200)\" fill=\"none\" stroke=\"hsl(286,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"104\" ry=\"77\" transform=\"rotate(121 200 200)\" fill=\"none\" stroke=\"hsl(305,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"179\" ry=\"124\" transform=\"rotate(26 200 200)\" fill=\"none\" stroke=\"hsl(305,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"157\" ry=\"144\" transform=\"rotate(4 200 200)\" fill=\"none\" stroke=\"hsl(304,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"147\" ry=\"133\" transform=\"rotate(147 200 200)\" fill=\"none\" stroke=\"hsl(298,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"106\" ry=\"54\" transform=\"rotate(100 200 200)\" fill=\"none\" stroke=\"hsl(303,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"60\" ry=\"144\" transform=\"rotate(139 200 200)\" fill=\"none\" stroke=\"hsl(299,80%,65%)\" stroke-opacity=\".5\"/><ellipse cx=\"200\" cy=\"200\" rx=\"133\" ry=\"36\" transform=\"rotate(97 200 200)\" fill=\"none\" stroke=\"hsl(299,80%,65%)\" stroke-opacity=\".5\"/><rect x=\"194\" y=\"8\" width=\"12\" height=\"12\" fill=\"#00f\" stroke=\"#fff\" transform=\"rotate(0 200 200)\"/><rect x=\"194\" y=\"8\" width=\"12\" height=\"12\" fill=\"#00f\" stroke=\"#fff\" transform=\"rotate(180 200 200)\"/><circle cx=\"200\" cy=\"200\" r=\"37\" fill=\"hsl(80,90%,60%)\"/></svg>"
 }

@@ -1,0 +1,182 @@
+{
+  "date": "2027-01-01",
+  "day": 20819,
+  "root": "0x122b87ecea71ff5c3534f5b088dc28d9203f98b7e7f3b76447e4c6f0f2fe116e",
+  "metrics": {
+    "QUAKE_COUNT": 12,
+    "QUAKE_MAX_MAG": 540,
+    "KP_MAX": 400,
+    "KP_MEAN": 283,
+    "BASE_TX": 10150,
+    "BASE_LOAD": 1141,
+    "BASE_FEE": 5000,
+    "BASE_FEE_PEAK": 10023
+  },
+  "proofs": {
+    "BASE_FEE": [
+      "0x4dab3636ea6dbd34064a7bd849a367ed3b45b54de7c7166f715da40ce767d9bd",
+      "0x139ff1733313b88fc028593e05df65eb50a7e22b81b5332d35ad6939f6e8e9f8",
+      "0x7a6a4f06b35c6c36f3fe3b6b341cd5af83fcbdd6da888fc5d4546a486bc965f9"
+    ],
+    "BASE_FEE_PEAK": [
+      "0xd36e32ed3168fcaa5124cf38a82c4da3f81deacacdb850ac61c8686719e26568",
+      "0x139ff1733313b88fc028593e05df65eb50a7e22b81b5332d35ad6939f6e8e9f8",
+      "0x7a6a4f06b35c6c36f3fe3b6b341cd5af83fcbdd6da888fc5d4546a486bc965f9"
+    ],
+    "BASE_LOAD": [
+      "0x192e64a1443753ed34170dd2d919bf5e17ed987cf6ac81ced8ff8dcbcaca393b",
+      "0x3869da847f2cbad9fa511bbffe34be4bbef316a4f5ee228548c1cbdba3832c8f",
+      "0x7a6a4f06b35c6c36f3fe3b6b341cd5af83fcbdd6da888fc5d4546a486bc965f9"
+    ],
+    "BASE_TX": [
+      "0xc5620b403d24a546603db10dad5f7ee8db6c4a6d97b6f651e85688d7b453fd1e",
+      "0x3869da847f2cbad9fa511bbffe34be4bbef316a4f5ee228548c1cbdba3832c8f",
+      "0x7a6a4f06b35c6c36f3fe3b6b341cd5af83fcbdd6da888fc5d4546a486bc965f9"
+    ],
+    "KP_MAX": [
+      "0xafafe6e917771994a72d3ed0d9f62cf91d34275252a8605f64ece60757ac0fab",
+      "0xe7c3825ba45675a4b260e344c391638689bf98b9b30a29555e0c30085b21aadf",
+      "0x3db83b83a90f8ec9d1331b9a04ca4d849a3321701028dbb643eea2297a7d563e"
+    ],
+    "KP_MEAN": [
+      "0x2046de4502c795b7143198fb73515ee3a1c7faa7f0502c75cb5c7f0898b86b41",
+      "0xe7c3825ba45675a4b260e344c391638689bf98b9b30a29555e0c30085b21aadf",
+      "0x3db83b83a90f8ec9d1331b9a04ca4d849a3321701028dbb643eea2297a7d563e"
+    ],
+    "QUAKE_COUNT": [
+      "0xfa13aea76515c4a72ddf1977ee8281f989d4f17e010c684bc2464b7f630151ae",
+      "0x29e04ab373fa270572119ffe9eb0b16df74d7288cdd4058c1189acd70645d7ea",
+      "0x3db83b83a90f8ec9d1331b9a04ca4d849a3321701028dbb643eea2297a7d563e"
+    ],
+    "QUAKE_MAX_MAG": [
+      "0xa6a6e3b107664eed26961dcdb2aecedc208a309f2a0845e087c70f8ccf2fce39",
+      "0x29e04ab373fa270572119ffe9eb0b16df74d7288cdd4058c1189acd70645d7ea",
+      "0x3db83b83a90f8ec9d1331b9a04ca4d849a3321701028dbb643eea2297a7d563e"
+    ]
+  },
+  "quakes": [
+    {
+      "id": "us7000u9qg",
+      "mag": 5.1,
+      "place": "Macquarie Island region",
+      "time": 1798785889406,
+      "lat": -57.3748,
+      "lon": 157.412,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u9qi",
+      "mag": 5,
+      "place": "southeast of the Loyalty Islands",
+      "time": 1798786455215,
+      "lat": -22.9587,
+      "lon": 172.7618,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u9qv",
+      "mag": 4.5,
+      "place": "297 km ESE of Katobu, Indonesia",
+      "time": 1798790221222,
+      "lat": -5.5896,
+      "lon": 125.3039,
+      "depth_km": 9.654
+    },
+    {
+      "id": "us7000u9qy",
+      "mag": 4.6,
+      "place": "257 km WNW of Houma, Tonga",
+      "time": 1798791712777,
+      "lat": -20.3165,
+      "lon": -177.6007,
+      "depth_km": 483.218
+    },
+    {
+      "id": "us7000u9si",
+      "mag": 4.5,
+      "place": "south of the Fiji Islands",
+      "time": 1798825149120,
+      "lat": -23.5374,
+      "lon": 179.9625,
+      "depth_km": 543.112
+    },
+    {
+      "id": "us7000u9sx",
+      "mag": 4.5,
+      "place": "92 km SE of Vilyuchinsk, Russia",
+      "time": 1798832621417,
+      "lat": 52.2598,
+      "lon": 159.2178,
+      "depth_km": 74.549
+    },
+    {
+      "id": "us7000u9sy",
+      "mag": 4.5,
+      "place": "9 km N of Coihueco, Chile",
+      "time": 1798833314614,
+      "lat": -36.5458,
+      "lon": -71.8433,
+      "depth_km": 82.156
+    },
+    {
+      "id": "us7000u9t0",
+      "mag": 5.2,
+      "place": "117 km SSE of Pangai, Tonga",
+      "time": 1798835732406,
+      "lat": -20.7776,
+      "lon": -173.8909,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u9t8",
+      "mag": 4.5,
+      "place": "8 km SSE of Piedecuesta, Colombia",
+      "time": 1798838211422,
+      "lat": 6.9137,
+      "lon": -73.0178,
+      "depth_km": 142.272
+    },
+    {
+      "id": "us7000u9td",
+      "mag": 4.9,
+      "place": "202 km NW of Oula Xiuma, China",
+      "time": 1798840072440,
+      "lat": 35.4575,
+      "lon": 99.4624,
+      "depth_km": 10
+    },
+    {
+      "id": "us7000u9tn",
+      "mag": 5.4,
+      "place": "80 km WNW of Kirakira, Solomon Islands",
+      "time": 1798843413385,
+      "lat": -10.2383,
+      "lon": 161.2215,
+      "depth_km": 48.88
+    },
+    {
+      "id": "us7000u9tz",
+      "mag": 4.9,
+      "place": "19 km NNE of Nanxi, China",
+      "time": 1798847111201,
+      "lat": 28.9925,
+      "lon": 105.0858,
+      "depth_km": 10
+    }
+  ],
+  "kp": [
+    2.67,
+    2.67,
+    2.67,
+    2.0,
+    2.0,
+    3.33,
+    4.0,
+    3.33
+  ],
+  "base": {
+    "first_block": 77856122,
+    "last_block": 78288121,
+    "sampled_blocks": 600
+  }
+}
